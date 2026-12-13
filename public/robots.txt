@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://the-memorable-trip-frontend.pages.dev/sitemap.xml
+Sitemap: https://thememorabletrip.com/sitemap.xml
