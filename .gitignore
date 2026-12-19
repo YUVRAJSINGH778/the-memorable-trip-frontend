@@ -16,3 +16,14 @@ pnpm-debug.log*
 .idea/
 
 coverage/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+
+# Customer data and temporary files
+*.csv
+*.xlsx
+scratch/
+tmp/

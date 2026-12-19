@@ -1,0 +1,68 @@
+import { test, expect } from './support';
+
+const PAGES = {
+  '/': 'Discover Northeast India.',
+  '/destinations': 'Discover Northeast India',
+  '/destinations/meghalaya': 'Meghalaya',
+  '/destinations/assam-guwahati': 'Assam & Guwahati',
+  '/destinations/sikkim': 'Sikkim',
+  '/itineraries': 'Sample Northeast Itineraries',
+  '/itineraries/5-day-meghalaya-wonder': '5-Day Meghalaya',
+  '/itineraries/6-day-assam-meghalaya-harmony': '6-Day Assam',
+  '/itineraries/7-day-sikkim-himalayan-grandeur': '7-Day Sikkim',
+  '/plan-trip': 'Plan Your Custom Northeast Journey',
+  '/about': 'Our Philosophy',
+  '/contact': 'Connect With Our Northeast Travel Specialists',
+  '/privacy-policy': 'Privacy Policy',
+  '/terms': 'Terms of Service',
+  '/no-such-page': 'Path Not Found',
+};
+
+// The site's own content must appear even when no backend is available
+test.beforeEach(({ page }) => page.route('**/api/**', (route) => route.abort()));
+
+for (const [address, heading] of Object.entries(PAGES)) {
+  test(`${address} displays correctly`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(address);
+
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(heading);
+    for (const image of await page.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect(page.locator('body')).not.toContainText(/TravelTriangle|Owner Verification|Memories From Our Travelers/);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('the main menu opens each page at the top', async ({ page }) => {
+  await page.goto('/');
+  for (const [name, path] of [['Destinations', '/destinations'], ['Sample Itineraries', '/itineraries'], ['About Us', '/about'], ['Contact', '/contact']]) {
+    await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+    const openMenu = page.getByRole('button', { name: 'Open main menu' });
+    if (await openMenu.isVisible()) await openMenu.click();
+    await page.locator('header').getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(path);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  }
+  await page.goBack();
+  await expect(page).toHaveURL('/about');
+});
+
+test('modern browsers receive WebP photos and every photo is credited', async ({ page }) => {
+  await page.goto('/destinations');
+  const photos = page.locator('main img');
+  await expect(photos).toHaveCount(3);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((img) => img.currentSrc)).toContain('.webp');
+  }
+
+  const credits = page.locator('footer details');
+  await credits.getByText('Photo credits').click();
+  await expect(credits.getByRole('listitem')).toHaveCount(4);
+  await expect(credits.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveCount(3);
+});

@@ -1,0 +1,56 @@
+# The Memorable Trip: website
+
+The public website, built with React and Vite. **This repository is public: never add credentials, customer data or internal documents.**
+
+## Start it on your computer
+
+Needs Node.js 22.12 or newer (`.nvmrc` names the version used for testing).
+
+```
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. Requests to `/api` go to a backend on http://localhost:8080. Without one, the site shows its built-in content and the forms offer WhatsApp instead.
+
+## Tests
+
+| Command | What it runs |
+|---|---|
+| `npm test` | Unit and component tests |
+| `npx playwright install chromium firefox` | Downloads the test browsers, once |
+| `npm run test:e2e` | Browser tests in Chromium, Firefox and two phone sizes |
+| `npm run test:e2e -- --project=firefox` | One browser only |
+| `npm run build` | Production build in `dist` |
+| `npm audit` | Known vulnerabilities |
+
+The tests block every other website, so they cannot send a real message.
+
+**Full-stack test.** Start the backend with a *temporary* database and `FRONTEND_ORIGINS=http://localhost:4173`, then, in PowerShell:
+
+```powershell
+$env:E2E_FULL_STACK = "1"; $env:API_PROXY_TARGET = "http://localhost:8080"; npm run test:e2e -- --project=full-stack
+```
+
+It saves one test enquiry. Never point it at a real database.
+
+## Settings
+
+| Variable | Purpose |
+|---|---|
+| `VITE_API_BASE_URL` | Backend address for a production build. Blank uses the same address as the site |
+| `VITE_WHATSAPP_NUMBER` | Replaces the official number in `src/config/contact.js`. Normally blank |
+
+Anything starting with `VITE_` is visible to every visitor. Never put a secret there.
+
+## Photographs
+
+Each photo and its credit is listed in `src/data/destinationPhotos.js`. Do not remove the credits: the licences require them. To prepare a new photo (needs Python with Pillow):
+
+```
+python -I scripts/optimize-photo.py original.jpg name 800 1200 1600 2400
+```
+
+## Deployment
+
+Cloudflare Pages builds the `main` branch of this repository. Pushing to `main` publishes the site.
