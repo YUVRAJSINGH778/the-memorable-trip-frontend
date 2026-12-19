@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AlertCircle, MessageCircle, RefreshCw, Copy, Check } from 'lucide-react';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
-import { BUSINESS_CONFIG } from '../../config/contact';
+import { useSite } from '../../services/siteContent';
 
 /** Shown when an enquiry was not confirmed as saved. Offers WhatsApp, retry and copy. */
 export const EnquiryFailure = ({ message, enquiryText, onRetry, isRetrying }) => {
+  const { contact } = useSite().sections;
   const [copyState, setCopyState] = useState('idle'); // 'idle', 'copied', 'failed'
   const panelRef = useRef(null);
 
@@ -70,9 +71,9 @@ export const EnquiryFailure = ({ message, enquiryText, onRetry, isRetrying }) =>
 
       <p className="text-xs text-charcoal/70">
         You can also call{' '}
-        <a href={`tel:+${BUSINESS_CONFIG.phoneRaw}`} className="font-semibold text-forest underline">{BUSINESS_CONFIG.phoneDisplay}</a>
+        <a href={`tel:+${contact.phoneRaw}`} className="font-semibold text-forest underline">{contact.phoneDisplay}</a>
         {' '}or email{' '}
-        <a href={`mailto:${BUSINESS_CONFIG.email}`} className="font-semibold text-forest underline break-all">{BUSINESS_CONFIG.email}</a>.
+        <a href={`mailto:${contact.email}`} className="font-semibold text-forest underline break-all">{contact.email}</a>.
       </p>
     </div>
   );

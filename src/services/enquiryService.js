@@ -35,6 +35,34 @@ const toEnquiryError = (err) => {
   );
 };
 
+const KEY_STORAGE = 'tmt_enquiry_key';
+
+const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+
+/**
+ * The same enquiry keeps the same key, also after a reload. If the first attempt was saved but its reply
+ * got lost, the backend recognises the key and returns that enquiry instead of saving a second one.
+ */
+const submissionKey = (body) => {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(KEY_STORAGE));
+    if (stored?.body === body) return stored.key;
+    const key = newKey();
+    sessionStorage.setItem(KEY_STORAGE, JSON.stringify({ key, body }));
+    return key;
+  } catch {
+    return newKey(); // Storage unavailable: the backend still recognises identical enquiries
+  }
+};
+
+const forgetKey = () => {
+  try {
+    sessionStorage.removeItem(KEY_STORAGE);
+  } catch {
+    // Nothing stored
+  }
+};
+
 export const enquiryService = {
   /**
    * Resolves only when the backend confirms the enquiry was saved (it returns the
@@ -43,7 +71,9 @@ export const enquiryService = {
   async submitEnquiry(enquiryPayload) {
     let response;
     try {
-      response = await apiClient.post('/api/public/enquiries', enquiryPayload);
+      response = await apiClient.post('/api/public/enquiries', enquiryPayload, {
+        headers: { 'Idempotency-Key': submissionKey(JSON.stringify(enquiryPayload)) },
+      });
     } catch (err) {
       console.warn('Enquiry submission failed:', err.message);
       throw toEnquiryError(err);
@@ -51,6 +81,7 @@ export const enquiryService = {
     if (!response?.id || !response?.reference) {
       throw toEnquiryError(new Error('Backend did not confirm the enquiry'));
     }
+    forgetKey();
     return response;
   }
 };

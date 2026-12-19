@@ -16,8 +16,10 @@ export { expect };
 /** Answers enquiry submissions with the given replies in order; the last one repeats. */
 export const enquiryReplies = async (page, ...replies) => {
   const received = [];
+  received.keys = [];
   await page.route('**/api/public/enquiries', async (route) => {
     received.push(route.request().postDataJSON());
+    received.keys.push(route.request().headers()['idempotency-key']);
     const reply = replies[Math.min(received.length, replies.length) - 1];
     if (reply === 'connection lost') return route.abort();
     if (reply.delay) await new Promise((resolve) => setTimeout(resolve, reply.delay));

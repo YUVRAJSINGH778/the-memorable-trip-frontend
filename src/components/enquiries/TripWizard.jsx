@@ -7,6 +7,7 @@ import enquiryService from '../../services/enquiryService';
 import { buildWhatsAppUrl, getEnquirySuccessMessage, getEnquiryFallbackMessage } from '../../utils/whatsapp';
 import { saveDraft, loadDraft, clearDraft } from '../../utils/enquiryDraft';
 import EnquiryFailure from './EnquiryFailure';
+import SpamTrap from './SpamTrap';
 
 const INITIAL_FORM_DATA = {
   destinations: [],
@@ -31,6 +32,7 @@ const INITIAL_FORM_DATA = {
   phone: '',
   preferredContactMethod: 'WHATSAPP', // 'WHATSAPP', 'CALL', 'EMAIL'
   consentAgreed: false,
+  website: '',
 };
 
 const DESTINATION_OPTIONS = [
@@ -218,13 +220,13 @@ export const TripWizard = ({ initialDestination = '' }) => {
         budgetFlexibility: formData.budgetFlexibility,
         hotelPreference: formData.hotelPreference,
         interests: formData.travelInterests.join(', '),
-        // The backend has no travel month field yet, so it is sent with the requests
-        specialRequests: [
-          !hasFixedDates && formData.approximateMonth ? `Preferred travel month: ${formData.approximateMonth}` : '',
-          formData.specialRequests,
-        ].filter(Boolean).join('\n'),
+        travelMonth: hasFixedDates ? '' : formData.approximateMonth,
+        specialRequests: formData.specialRequests,
         preferredContactMethod: formData.preferredContactMethod,
         enquirySource: 'WEBSITE_WIZARD',
+        sourcePage: window.location.pathname + window.location.search,
+        consentGiven: formData.consentAgreed,
+        website: formData.website,
       };
 
       const result = await enquiryService.submitEnquiry(payload);
@@ -806,6 +808,8 @@ export const TripWizard = ({ initialDestination = '' }) => {
                 })}
               </div>
             </div>
+
+            <SpamTrap value={formData.website} onChange={(website) => updateField('website', website)} />
 
             <div className="pt-2">
               <label className="flex items-start gap-3 cursor-pointer">

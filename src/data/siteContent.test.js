@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DESTINATION_PHOTOS, findPhoto } from './destinationPhotos';
+import { DESTINATION_PHOTOS } from './destinationPhotos';
 import { DESTINATIONS_DATA, SAMPLE_ITINERARIES_DATA } from './mockData';
 
 const inPublic = (address) => existsSync(`public${address}`);
@@ -15,7 +15,7 @@ describe('photographs', () => {
 
   it('shown for destinations are all credited', () => {
     DESTINATIONS_DATA.flatMap((item) => [item.heroImage, item.cardImage, ...item.gallery])
-      .forEach((src) => expect(findPhoto(src), src).toBeDefined());
+      .forEach((src) => expect(DESTINATION_PHOTOS.map((photo) => photo.src)).toContain(src));
   });
 });
 

@@ -16,7 +16,11 @@ test('a saved enquiry shows the reference from the backend', async ({ page }) =>
     email: TRAVELLER.email,
     phone: TRAVELLER.phone,
     preferredDestinations: 'assam',
-    specialRequests: 'Preferred travel month: March 2027\nVegetarian food & slow pace #1',
+    travelMonth: 'March 2027',
+    specialRequests: 'Vegetarian food & slow pace #1',
+    sourcePage: '/plan-trip?dest=assam-guwahati',
+    consentGiven: true,
+    website: '',
   });
 });
 
@@ -48,6 +52,9 @@ test('retrying after a failure sends the same details and then succeeds', async 
   await expect(success(page)).toBeVisible();
   expect(received).toHaveLength(2);
   expect(received[1]).toEqual(received[0]);
+  // The same key lets the backend recognise the repeat
+  expect(received.keys[0]).toMatch(/^[\w-]{20,}$/);
+  expect(received.keys[1]).toBe(received.keys[0]);
 
   await page.goto('/plan-trip');
   await expect(page.getByText('Step 1 of 6')).toBeVisible();
@@ -109,7 +116,7 @@ test('the contact form keeps the message after a failure and confirms a saved on
   await enquiryReplies(page, NO_BACKEND, SAVED);
   await page.goto('/contact');
   const form = page.locator('main form');
-  await form.locator('input[type=text]').fill(TRAVELLER.name);
+  await form.locator('input[type=text]').first().fill(TRAVELLER.name);
   await form.locator('input[type=email]').fill(TRAVELLER.email);
   await form.locator('textarea').fill('Is June good for waterfalls?');
   await form.getByRole('button', { name: 'Send Message' }).click();

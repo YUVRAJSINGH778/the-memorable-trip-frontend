@@ -13,7 +13,11 @@ export const authService = {
     return await apiClient.get('/api/auth/me');
   },
 
+  /** Ends the session on the server too, so the token cannot be used again. */
   logout() {
+    if (apiClient.getToken()) {
+      apiClient.post('/api/auth/logout').catch((err) => console.warn('The server did not confirm the sign-out:', err.message));
+    }
     apiClient.setToken(null);
   },
 

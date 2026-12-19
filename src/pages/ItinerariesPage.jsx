@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, ChevronRight, Info } from 'lucide-react';
 import itineraryService from '../services/itineraryService';
+import { useSite } from '../services/siteContent';
 
 export const ItinerariesPage = () => {
+  const page = useSite().sections.itinerariesPage;
   const [itineraries, setItineraries] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -17,19 +19,19 @@ export const ItinerariesPage = () => {
     <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       {/* Header */}
       <div className="max-w-3xl">
-        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">Inspiration Blueprints</span>
+        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">{page.eyebrow}</span>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark mt-2 mb-4">
-          Sample Northeast Itineraries
+          {page.heading}
         </h1>
         <p className="text-base sm:text-lg text-charcoal/80 leading-relaxed font-light">
-          Illustrative travel schedules designed to showcase the natural flow, driving durations, and iconic highlights of Northeast India. Use these blueprints as inspiration for your personalized journey.
+          {page.text}
         </p>
 
         {/* Disclaimer Callout */}
         <div className="mt-6 p-4 bg-ivory rounded-xl border border-gold/40 flex items-start gap-3 text-xs sm:text-sm text-charcoal/85">
           <Info className="w-5 h-5 text-gold-dark shrink-0 mt-0.5" />
           <span>
-            <strong>Note on Customization:</strong> These sample itineraries are non-binding planning guides rather than fixed-package purchases. Your final itinerary, preferred hotels, transport vehicle, and quotation will be tailored specifically around your schedule and interests.
+            <strong>{page.noteTitle}</strong> {page.note}
           </span>
         </div>
       </div>

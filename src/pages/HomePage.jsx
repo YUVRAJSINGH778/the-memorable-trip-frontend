@@ -6,13 +6,16 @@ import {
 } from 'lucide-react';
 import destinationService from '../services/destinationService';
 import itineraryService from '../services/itineraryService';
-import { TESTIMONIALS_DATA, FAQS_DATA } from '../data/mockData';
 import { buildWhatsAppUrl, getGeneralTripMessage } from '../utils/whatsapp';
-import { HOME_HERO_PHOTO } from '../data/destinationPhotos';
+import { useSite } from '../services/siteContent';
 import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
 
+const POINT_ICONS = [ShieldCheck, HeartHandshake, Sparkles, PhoneCall];
+
 export const HomePage = () => {
+  const { sections: { home }, banners, faqs, reviews } = useSite();
+  const hero = banners.find((banner) => banner.placement === 'home-hero') ?? banners[0];
   const [destinations, setDestinations] = useState([]);
   const [itineraries, setItineraries] = useState([]);
   const [openFaq, setOpenFaq] = useState(null);
@@ -32,30 +35,30 @@ export const HomePage = () => {
       <section className="relative min-h-[85vh] flex items-center justify-center bg-forest-dark overflow-hidden">
         {/* Scenic Background with Overlay */}
         <DestinationImage
-          src={HOME_HERO_PHOTO.src}
+          src={hero.image}
           sizes="100vw"
           loading="eager"
           className="absolute inset-0 w-full h-full object-cover opacity-40 transform scale-105 transition-transform duration-10000 hover:scale-100"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/60 to-forest-dark/80" />
-        <PhotoCredit src={HOME_HERO_PHOTO.src} />
+        <PhotoCredit src={hero.image} />
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 pb-16">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-light/60 border border-gold/40 text-gold-light text-xs uppercase tracking-widest font-semibold mb-6 animate-fade-in">
             <Sparkles className="w-3.5 h-3.5 text-gold" />
-            <span>Northeast India Personalized Travel Specialist</span>
+            <span>{hero.badge}</span>
           </div>
 
           {/* Headline */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold text-ivory tracking-tight leading-tight sm:leading-none mb-6">
-            Discover Northeast India. <br />
-            <span className="italic text-gold font-normal">Your Journey, Your Way.</span>
+            {hero.heading} <br />
+            <span className="italic text-gold font-normal">{hero.accent}</span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-lg sm:text-xl text-ivory/85 max-w-2xl mx-auto font-light leading-relaxed mb-10">
-            No rigid group departures or cookie-cutter packages. We craft bespoke journeys across the living root bridges of Meghalaya, wild safaris of Assam, and sacred peaks of Sikkim.
+            {hero.body}
           </p>
 
           {/* CTAs */}
@@ -92,12 +95,12 @@ export const HomePage = () => {
       {/* 2. THE THREE EXPERIENCES (HYBRID MODEL) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">A Different Way to Travel</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.approach.eyebrow}</span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
-            Tailor-Made Rather Than Pre-Packaged
+            {home.approach.heading}
           </h2>
           <p className="text-charcoal/70 mt-3 text-base">
-            Every traveler is unique. We provide destination insight and sample itineraries as inspiration, then tailor every detail around your preferences.
+            {home.approach.text}
           </p>
         </div>
 
@@ -107,13 +110,13 @@ export const HomePage = () => {
               <div className="w-12 h-12 bg-forest/10 rounded-xl flex items-center justify-center text-forest mb-6">
                 <MapPin className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-forest-dark mb-3">1. Explore Destinations</h3>
+              <h3 className="text-xl font-serif font-bold text-forest-dark mb-3">{home.approach.destinations.title}</h3>
               <p className="text-sm text-charcoal/70 leading-relaxed mb-6">
-                Deep-dive into Meghalaya's rainforests, Assam's rhino sanctuaries, and Sikkim's mountain monasteries with practical seasonal advice.
+                {home.approach.destinations.text}
               </p>
             </div>
             <Link to="/destinations" className="text-forest font-semibold text-sm inline-flex items-center gap-1.5 hover:text-gold transition-colors">
-              <span>View destination guides</span>
+              <span>{home.approach.destinations.link}</span>
               <ChevronRight size={16} />
             </Link>
           </div>
@@ -123,13 +126,13 @@ export const HomePage = () => {
               <div className="w-12 h-12 bg-gold/15 rounded-xl flex items-center justify-center text-gold-dark mb-6">
                 <Calendar className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-forest-dark mb-3">2. Discover Sample Itineraries</h3>
+              <h3 className="text-xl font-serif font-bold text-forest-dark mb-3">{home.approach.itineraries.title}</h3>
               <p className="text-sm text-charcoal/70 leading-relaxed mb-6">
-                Get inspired by our 5, 6, and 7-day handcrafted illustrative itineraries. Use them as starting points for your own dream journey.
+                {home.approach.itineraries.text}
               </p>
             </div>
             <Link to="/itineraries" className="text-forest font-semibold text-sm inline-flex items-center gap-1.5 hover:text-gold transition-colors">
-              <span>Browse itinerary blueprints</span>
+              <span>{home.approach.itineraries.link}</span>
               <ChevronRight size={16} />
             </Link>
           </div>
@@ -139,16 +142,16 @@ export const HomePage = () => {
               <div className="w-12 h-12 bg-gold rounded-xl flex items-center justify-center text-forest-dark mb-6">
                 <Compass className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-ivory mb-3">3. Plan Your Custom Trip</h3>
+              <h3 className="text-xl font-serif font-bold text-ivory mb-3">{home.approach.customTrip.title}</h3>
               <p className="text-sm text-ivory/80 leading-relaxed mb-6">
-                Share your dates, budget, group size, and interests. Our Northeast planning desk will design your private itinerary and transparent quotation.
+                {home.approach.customTrip.text}
               </p>
             </div>
             <Link 
               to="/plan-trip" 
               className="relative z-10 w-full py-3 px-4 rounded-xl bg-gold hover:bg-gold-dark text-forest-dark font-bold text-sm text-center transition-colors shadow-md"
             >
-              Start Planning Now
+              {home.approach.customTrip.link}
             </Link>
           </div>
         </div>
@@ -159,13 +162,13 @@ export const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">Northeast Highlights</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.destinations.eyebrow}</span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
-                Unrivaled Northeast Destinations
+                {home.destinations.heading}
               </h2>
             </div>
             <Link to="/destinations" className="text-forest font-semibold text-sm inline-flex items-center gap-1 mt-4 sm:mt-0 hover:text-gold">
-              <span>Explore all destinations</span>
+              <span>{home.destinations.link}</span>
               <ChevronRight size={16} />
             </Link>
           </div>
@@ -222,12 +225,12 @@ export const HomePage = () => {
       {/* 4. SAMPLE ITINERARIES INSPIRATION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">Curated Itinerary Blueprints</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.itineraries.eyebrow}</span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
-            Sample Journeys to Inspire You
+            {home.itineraries.heading}
           </h2>
           <p className="text-charcoal/70 mt-3 text-sm sm:text-base">
-            These illustrative travel blueprints showcase our favorite regional routes. Every timing, stop, and stay will be calibrated to your exact travel pace.
+            {home.itineraries.text}
           </p>
         </div>
 
@@ -286,55 +289,30 @@ export const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold">The Memorable Trip Philosophy</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold">{home.philosophy.eyebrow}</span>
               <h2 className="text-3xl sm:text-5xl font-serif font-bold text-ivory mt-2 mb-6 leading-tight">
-                Every Journey Is Personal. <br />
-                <span className="text-gold italic font-normal">Every Memory Is Yours.</span>
+                {home.philosophy.heading} <br />
+                <span className="text-gold italic font-normal">{home.philosophy.accent}</span>
               </h2>
               <p className="text-ivory/80 leading-relaxed mb-8 text-base">
-                Northeast India is not a destination for rushed checklists. Its misty valleys, sacred monoliths, and indigenous tribal heritage reveal themselves when you travel with intention, respectful pacing, and trusted local guidance.
+                {home.philosophy.text}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2.5 text-gold font-semibold text-base">
-                    <ShieldCheck className="w-5 h-5" />
-                    <span>Verified Hill Drivers</span>
-                  </div>
-                  <p className="text-xs text-ivory/70 leading-relaxed">
-                    Experienced, courteous mountain chauffeurs who know Northeast winding terrains in all weather conditions.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2.5 text-gold font-semibold text-base">
-                    <HeartHandshake className="w-5 h-5" />
-                    <span>Hand-Selected Stays</span>
-                  </div>
-                  <p className="text-xs text-ivory/70 leading-relaxed">
-                    From colonial tea garden bungalows in Assam to scenic boutique valley retreats in Shillong and Pelling.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2.5 text-gold font-semibold text-base">
-                    <Sparkles className="w-5 h-5" />
-                    <span>Zero Forced Shopping</span>
-                  </div>
-                  <p className="text-xs text-ivory/70 leading-relaxed">
-                    No commercial tourist traps or artificial commission detours. Your precious holiday time is fully yours.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2.5 text-gold font-semibold text-base">
-                    <PhoneCall className="w-5 h-5" />
-                    <span>Dedicated Trip Concierge</span>
-                  </div>
-                  <p className="text-xs text-ivory/70 leading-relaxed">
-                    Direct WhatsApp & phone coordination before departure, during hill transit, and throughout your stay.
-                  </p>
-                </div>
+                {home.philosophy.points.map((point, index) => {
+                  const Icon = POINT_ICONS[index % POINT_ICONS.length];
+                  return (
+                    <div key={point.title} className="space-y-2">
+                      <div className="flex items-center gap-2.5 text-gold font-semibold text-base">
+                        <Icon className="w-5 h-5" />
+                        <span>{point.title}</span>
+                      </div>
+                      <p className="text-xs text-ivory/70 leading-relaxed">
+                        {point.text}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -342,15 +320,15 @@ export const HomePage = () => {
             <div className="relative rounded-2xl overflow-hidden border border-gold/40 shadow-elevated p-8 bg-forest">
               <div className="text-gold text-4xl font-serif mb-4 font-bold">“</div>
               <p className="text-ivory text-lg font-serif italic leading-relaxed mb-6">
-                Our approach is simple: listen closely to how you like to travel, recommend only what we have experienced firsthand in the Northeast, and support you from your first enquiry until you return safely home.
+                {home.philosophy.quote}
               </p>
               <div className="flex items-center gap-4 pt-4 border-t border-forest-light/60">
                 <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center text-gold font-bold font-serif text-lg">
                   TMT
                 </div>
                 <div>
-                  <h4 className="font-semibold text-ivory text-sm">Travel Operations Desk</h4>
-                  <p className="text-xs text-gold-light">The Memorable Trip — Northeast India</p>
+                  <h4 className="font-semibold text-ivory text-sm">{home.philosophy.quoteName}</h4>
+                  <p className="text-xs text-gold-light">{home.philosophy.quoteRole}</p>
                 </div>
               </div>
             </div>
@@ -361,44 +339,23 @@ export const HomePage = () => {
       {/* 6. HOW THE PLANNING PROCESS WORKS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">Simple & Transparent</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.process.eyebrow}</span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
-            Your Custom Journey in 4 Steps
+            {home.process.heading}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            {
-              step: '01',
-              title: 'Tell Us Your Style',
-              desc: 'Fill out our 6-step enquiry wizard with your target dates, travel companions, comfort level, and preferred Northeast regions.'
-            },
-            {
-              step: '02',
-              title: 'Expert Consultation',
-              desc: 'Our Northeast trip specialist reviews road times, seasonal weather, and connects over WhatsApp or phone to refine details.'
-            },
-            {
-              step: '03',
-              title: 'Tailored Itinerary & Quote',
-              desc: 'Receive a transparent day-by-day itinerary with verified hotel categories, vehicle options, and permit notes.'
-            },
-            {
-              step: '04',
-              title: 'Unforgettable Journey',
-              desc: 'Travel with confidence with our local hill drivers and on-trip WhatsApp support throughout your Northeast holiday.'
-            }
-          ].map((item) => (
-            <div key={item.step} className="bg-white p-6 rounded-2xl border border-neutral-border shadow-soft relative">
+          {home.process.steps.map((item, index) => (
+            <div key={item.title} className="bg-white p-6 rounded-2xl border border-neutral-border shadow-soft relative">
               <span className="text-3xl font-serif font-bold text-gold/40 block mb-3">
-                {item.step}
+                {String(index + 1).padStart(2, '0')}
               </span>
               <h3 className="text-lg font-serif font-bold text-forest-dark mb-2">
                 {item.title}
               </h3>
               <p className="text-xs text-charcoal/70 leading-relaxed">
-                {item.desc}
+                {item.text}
               </p>
             </div>
           ))}
@@ -406,25 +363,25 @@ export const HomePage = () => {
       </section>
 
       {/* 7. TESTIMONIALS: shown only when confirmed entries exist */}
-      {TESTIMONIALS_DATA.length > 0 && (
+      {reviews.length > 0 && (
         <section className="bg-ivory-subtle py-16 border-y border-neutral-border/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">Traveler Stories</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.reviews.eyebrow}</span>
               <h2 className="text-3xl font-serif font-bold text-forest-dark mt-2">
-                Memories From Our Travelers
+                {home.reviews.heading}
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {TESTIMONIALS_DATA.map((t) => (
+              {reviews.map((t) => (
                 <div key={t.id} className="bg-white p-6 rounded-2xl border border-neutral-border shadow-soft flex flex-col justify-between">
                   <p className="text-sm text-charcoal/80 italic leading-relaxed mb-6">
                     "{t.quote}"
                   </p>
                   <div className="pt-4 border-t border-neutral-border">
                     <h4 className="font-semibold text-forest-dark text-sm">{t.author}</h4>
-                    <p className="text-xs text-neutral-grey">{t.location} &bull; {t.tripType}</p>
+                    <p className="text-xs text-neutral-grey">{[t.location, t.tripType].filter(Boolean).join(' • ')}</p>
                   </div>
                 </div>
               ))}
@@ -436,14 +393,14 @@ export const HomePage = () => {
       {/* 8. FAQS ACCORDION */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">Got Questions?</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.faqs.eyebrow}</span>
           <h2 className="text-3xl font-serif font-bold text-forest-dark mt-2">
-            Frequently Asked Questions
+            {home.faqs.heading}
           </h2>
         </div>
 
         <div className="space-y-4">
-          {FAQS_DATA.map((faq, index) => {
+          {faqs.map((faq, index) => {
             const isOpen = openFaq === index;
             return (
               <div key={index} className="bg-white rounded-xl border border-neutral-border overflow-hidden transition-all">
@@ -472,12 +429,12 @@ export const HomePage = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-forest-dark rounded-3xl p-8 sm:p-14 text-center text-ivory shadow-elevated border border-gold/40 relative overflow-hidden">
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-            <span className="text-xs uppercase tracking-widest text-gold font-semibold">Your Northeast Adventure Awaits</span>
+            <span className="text-xs uppercase tracking-widest text-gold font-semibold">{home.closing.eyebrow}</span>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold text-ivory">
-              Ready to Craft Your Custom Northeast Itinerary?
+              {home.closing.heading}
             </h2>
             <p className="text-ivory/80 text-sm sm:text-base leading-relaxed">
-              Tell us your preferred destinations and travel dates. Receive a personalized, non-binding itinerary proposal within 24 business hours.
+              {home.closing.text}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -485,7 +442,7 @@ export const HomePage = () => {
                 to="/plan-trip"
                 className="w-full sm:w-auto px-8 py-4 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-sm uppercase tracking-wider shadow-lg transition-transform hover:scale-105"
               >
-                Plan Your Custom Trip Now
+                {home.closing.link}
               </Link>
               <a
                 href={buildWhatsAppUrl(getGeneralTripMessage())}
@@ -494,7 +451,7 @@ export const HomePage = () => {
                 className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-transform hover:scale-105"
               >
                 <MessageCircle size={18} />
-                <span>Chat with an Expert on WhatsApp</span>
+                <span>{home.closing.whatsapp}</span>
               </a>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { test, expect } from './support';
 
-const STAFF = { id: 1, name: 'Test Staff', email: 'owner@example.test', role: 'ROLE_ADMIN' };
+const STAFF = { id: 1, name: 'Test Staff', email: 'owner@example.test', role: 'MANAGER' };
 
 const signedIn = async (page) => {
   await page.addInitScript(() => localStorage.setItem('tmt_admin_token', 'test-token'));
@@ -16,7 +16,7 @@ for (const address of ['/admin', '/admin/dashboard', '/admin/enquiries', '/admin
 
 test('an expired login is refused', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('tmt_admin_token', 'expired'));
-  await page.route('**/api/auth/me', (route) => route.fulfill({ status: 403 }));
+  await page.route('**/api/auth/me', (route) => route.fulfill({ status: 401 }));
   await page.goto('/admin/enquiries');
   await expect(page).toHaveURL('/admin/login');
 });

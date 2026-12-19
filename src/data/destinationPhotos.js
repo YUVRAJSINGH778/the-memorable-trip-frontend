@@ -11,6 +11,7 @@ const WIDTHS = [800, 1200, 1600, 2400];
 const photo = (name, details) => ({
   src: `/assets/destinations/${name}.jpg`,
   srcSet: WIDTHS.map((width) => `/assets/destinations/${name}-${width}.webp ${width}w`).join(', '),
+  srcSetType: 'image/webp',
   changes: CHANGES,
   ...details,
 });
@@ -51,6 +52,3 @@ export const DESTINATION_PHOTOS = [
     licence: CC0,
   }),
 ];
-
-/** Known photo for an image address, or undefined (for example, a photo uploaded by an administrator). */
-export const findPhoto = (src) => DESTINATION_PHOTOS.find((entry) => entry.src === src);

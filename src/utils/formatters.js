@@ -27,18 +27,14 @@ export const getStatusBadgeClass = (status) => {
       return 'bg-blue-100 text-blue-800 border-blue-200';
     case 'CONTACTED':
       return 'bg-amber-100 text-amber-800 border-amber-200';
-    case 'FOLLOW_UP_REQUIRED':
+    case 'FOLLOW_UP':
       return 'bg-purple-100 text-purple-800 border-purple-200';
-    case 'QUOTATION_PREPARATION':
-      return 'bg-indigo-100 text-indigo-800 border-indigo-200';
     case 'QUOTATION_SENT':
       return 'bg-teal-100 text-teal-800 border-teal-200';
     case 'CONFIRMED':
       return 'bg-emerald-100 text-emerald-800 border-emerald-200';
     case 'CLOSED':
       return 'bg-gray-100 text-gray-700 border-gray-300';
-    case 'CANCELLED':
-      return 'bg-rose-100 text-rose-800 border-rose-200';
     default:
       return 'bg-gray-100 text-gray-800 border-gray-200';
   }

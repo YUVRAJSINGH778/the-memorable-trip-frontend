@@ -9,8 +9,7 @@ import { formatDate, formatCurrency, getStatusBadgeClass } from '../utils/format
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const STATUSES = [
-  'ALL', 'NEW', 'CONTACTED', 'FOLLOW_UP_REQUIRED', 
-  'QUOTATION_PREPARATION', 'QUOTATION_SENT', 'CONFIRMED', 'CLOSED', 'CANCELLED'
+  'ALL', 'NEW', 'CONTACTED', 'FOLLOW_UP', 'QUOTATION_SENT', 'CONFIRMED', 'CLOSED'
 ];
 
 export const AdminEnquiriesPage = () => {
@@ -83,13 +82,8 @@ export const AdminEnquiriesPage = () => {
         note: newNote.trim(),
         followUpDate: followUpDate || null,
       };
-      await adminService.addFollowUpNote(selectedEnquiry.id, notePayload);
-      
-      const updatedNotes = [
-        ...(selectedEnquiry.notes || []),
-        { id: Date.now(), note: newNote.trim(), createdAt: new Date().toISOString() }
-      ];
-      setSelectedEnquiry(prev => ({ ...prev, notes: updatedNotes }));
+      const saved = await adminService.addFollowUpNote(selectedEnquiry.id, notePayload);
+      setSelectedEnquiry(prev => ({ ...prev, notes: [...(prev.notes || []), saved] }));
       setNewNote('');
       setFollowUpDate('');
     } catch (err) {
@@ -104,8 +98,9 @@ export const AdminEnquiriesPage = () => {
     setQuotationList([]);
     setQuotationError(null);
     try {
-      const quotes = await adminService.getQuotations(enquiry.id);
-      setQuotationList(quotes || []);
+      const details = await adminService.getEnquiryById(enquiry.id);
+      setSelectedEnquiry(prev => (prev?.id === enquiry.id ? details : prev));
+      setQuotationList(details.quotations || []);
     } catch (err) {
       setQuotationError(err.message);
     }
@@ -124,9 +119,8 @@ export const AdminEnquiriesPage = () => {
         validUntil: quoteForm.validUntil || null,
       };
       const created = await adminService.createQuotation(selectedEnquiry.id, payload);
-      setQuotationList(prev => [...prev, created]);
+      setQuotationList(prev => [created, ...prev]);
       setShowQuoteModal(false);
-      handleStatusChange(selectedEnquiry.id, 'QUOTATION_PREPARATION');
     } catch (err) {
       alert('Failed to create quotation record: ' + err.message);
     }
@@ -230,7 +224,7 @@ export const AdminEnquiriesPage = () => {
                     </td>
                     <td className="py-3.5 px-4 font-medium text-forest-dark">{enq.preferredDestinations}</td>
                     <td className="py-3.5 px-4 text-charcoal">
-                      {enq.departureDate ? `${formatDate(enq.departureDate)}` : 'Flexible Dates'}
+                      {enq.departureDate ? `${formatDate(enq.departureDate)}` : enq.travelMonth || 'Flexible Dates'}
                     </td>
                     <td className="py-3.5 px-4 font-semibold text-forest">
                       ₹{Number(enq.budgetAmount || 0).toLocaleString('en-IN')}
@@ -336,7 +330,7 @@ export const AdminEnquiriesPage = () => {
                 <div>
                   <span className="text-neutral-grey block">Dates</span>
                   <span className="font-semibold text-charcoal">
-                    {selectedEnquiry.departureDate ? `${formatDate(selectedEnquiry.departureDate)} to ${formatDate(selectedEnquiry.returnDate)}` : 'Flexible'}
+                    {selectedEnquiry.departureDate ? `${formatDate(selectedEnquiry.departureDate)} to ${formatDate(selectedEnquiry.returnDate)}` : selectedEnquiry.travelMonth || 'Flexible'}
                   </span>
                 </div>
                 <div>
@@ -384,7 +378,7 @@ export const AdminEnquiriesPage = () => {
                 </div>
 
                 {quotationError ? (
-                  <p role="alert" className="text-xs text-rose-700">Quotations could not be loaded: {quotationError}</p>
+                  <p role="alert" className="text-xs text-rose-700">Notes and quotations could not be loaded: {quotationError}</p>
                 ) : quotationList.length === 0 ? (
                   <p className="text-xs text-neutral-grey italic">No quotations issued yet for this enquiry.</p>
                 ) : (
@@ -392,7 +386,7 @@ export const AdminEnquiriesPage = () => {
                     {quotationList.map((q, idx) => (
                       <div key={idx} className="p-3 rounded-xl border border-neutral-border bg-white text-xs space-y-1">
                         <div className="flex justify-between font-bold text-forest-dark">
-                          <span>Quote #{q.id || idx + 1}</span>
+                          <span>Quote {q.revision} ({q.status})</span>
                           <span className="text-forest">₹{Number(q.amount).toLocaleString('en-IN')}</span>
                         </div>
                         <p className="text-charcoal/80 text-[11px]">{q.itinerarySummary || 'Custom Itinerary Package'}</p>

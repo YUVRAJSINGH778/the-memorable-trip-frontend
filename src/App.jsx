@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { loadSite, useSite } from './services/siteContent';
 
 // Common Components
 import Navbar from './components/common/Navbar';
@@ -51,6 +52,12 @@ const PublicLayout = () => {
 };
 
 export function App() {
+  // Shows the new content everywhere, including links built outside components
+  useSite();
+  React.useEffect(() => {
+    loadSite();
+  }, []);
+
   return (
     <AuthProvider>
       <BrowserRouter>

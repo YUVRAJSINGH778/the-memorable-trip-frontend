@@ -4,12 +4,14 @@ import enquiryService from '../services/enquiryService';
 import { buildWhatsAppUrl, getGeneralTripMessage, getEnquiryFallbackMessage } from '../utils/whatsapp';
 import { saveDraft, loadDraft, clearDraft } from '../utils/enquiryDraft';
 import EnquiryFailure from '../components/enquiries/EnquiryFailure';
-import { BUSINESS_CONFIG } from '../config/contact';
+import SpamTrap from '../components/enquiries/SpamTrap';
+import { useSite } from '../services/siteContent';
 
 const DRAFT_KEY = 'contact';
-const EMPTY_FORM = { name: '', email: '', phone: '', message: '' };
+const EMPTY_FORM = { name: '', email: '', phone: '', message: '', website: '' };
 
 export const ContactPage = () => {
+  const { contact, contactPage: page } = useSite().sections;
   const [draft] = useState(() => loadDraft(DRAFT_KEY));
   const [formData, setFormData] = useState({ ...EMPTY_FORM, ...draft });
   // Once a submission has failed, keep the saved copy in step with later edits
@@ -31,13 +33,12 @@ export const ContactPage = () => {
       const saved = await enquiryService.submitEnquiry({
         customerName: formData.name,
         email: formData.email,
-        phone: formData.phone || 'Not provided',
+        phone: formData.phone,
         specialRequests: formData.message,
         preferredDestinations: 'General Contact Inquiry',
         enquirySource: 'CONTACT_PAGE',
-        adultsCount: 1,
-        budgetAmount: 0,
-        currency: 'INR',
+        sourcePage: window.location.pathname,
+        website: formData.website,
       });
       setKeepDraft(false);
       clearDraft(DRAFT_KEY);
@@ -54,12 +55,12 @@ export const ContactPage = () => {
   return (
     <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-24">
       <div className="max-w-3xl">
-        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">Get In Touch</span>
+        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">{page.eyebrow}</span>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark mt-2 mb-4">
-          Connect With Our Northeast Travel Specialists
+          {page.heading}
         </h1>
         <p className="text-base sm:text-lg text-charcoal/80 leading-relaxed font-light">
-          Have questions about road conditions, seasonal weather, or customized itineraries? Reach out through our planning form, direct WhatsApp, or email.
+          {page.text}
         </p>
       </div>
 
@@ -67,9 +68,9 @@ export const ContactPage = () => {
         {/* Contact Info Column */}
         <div className="lg:col-span-5 space-y-8">
           <div className="bg-forest-dark text-ivory rounded-3xl p-8 space-y-6 border border-gold/30 shadow-elevated">
-            <h2 className="text-2xl font-serif font-bold text-ivory">Planning Desk</h2>
+            <h2 className="text-2xl font-serif font-bold text-ivory">{page.deskHeading}</h2>
             <p className="text-xs sm:text-sm text-ivory/80 leading-relaxed">
-              Our travel managers are available to assist you with tailored itinerary designs across Northeast India.
+              {page.deskText}
             </p>
 
             <div className="space-y-4 pt-2">
@@ -77,8 +78,8 @@ export const ContactPage = () => {
                 <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <div>
                   <span className="text-xs text-ivory/60 block">Email Inquiries</span>
-                  <a href={`mailto:${BUSINESS_CONFIG.email}`} className="text-sm font-medium hover:text-gold transition-colors">
-                    {BUSINESS_CONFIG.email}
+                  <a href={`mailto:${contact.email}`} className="text-sm font-medium hover:text-gold transition-colors">
+                    {contact.email}
                   </a>
                 </div>
               </div>
@@ -87,8 +88,8 @@ export const ContactPage = () => {
                 <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <div>
                   <span className="text-xs text-ivory/60 block">Direct Telephone</span>
-                  <a href={`tel:${BUSINESS_CONFIG.phoneDisplay.replace(/[^0-9+]/g, '')}`} className="text-sm font-medium hover:text-gold transition-colors">
-                    {BUSINESS_CONFIG.phoneDisplay}
+                  <a href={`tel:${contact.phoneDisplay.replace(/[^0-9+]/g, '')}`} className="text-sm font-medium hover:text-gold transition-colors">
+                    {contact.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -97,8 +98,8 @@ export const ContactPage = () => {
                 <Clock className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <div>
                   <span className="text-xs text-ivory/60 block">Operating Hours (IST)</span>
-                  <span className="text-sm">Monday – Saturday: 9:30 AM – 7:00 PM</span>
-                  <span className="text-xs text-gold-light block mt-0.5">Emergency on-trip WhatsApp support: 24/7</span>
+                  <span className="text-sm">{contact.operatingHours}</span>
+                  <span className="text-xs text-gold-light block mt-0.5">{contact.emergencySupport}</span>
                 </div>
               </div>
 
@@ -106,7 +107,7 @@ export const ContactPage = () => {
                 <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <div>
                   <span className="text-xs text-ivory/60 block">Operations Center</span>
-                  <span className="text-sm">Northeast Regional Operations & Dispatch Desk</span>
+                  <span className="text-sm">{contact.operationsCenter}</span>
                 </div>
               </div>
             </div>
@@ -127,9 +128,9 @@ export const ContactPage = () => {
 
         {/* Quick Message Form */}
         <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-neutral-border shadow-soft">
-          <h2 className="text-2xl font-serif font-bold text-forest-dark mb-2">Send a Message</h2>
+          <h2 className="text-2xl font-serif font-bold text-forest-dark mb-2">{page.formHeading}</h2>
           <p className="text-xs sm:text-sm text-charcoal/70 mb-6">
-            Share a brief note and our travel coordinator will respond via your preferred channel.
+            {page.formText}
           </p>
 
           {status.success ? (
@@ -208,6 +209,8 @@ export const ContactPage = () => {
                   className="w-full px-4 py-2.5 rounded-xl border border-neutral-border text-sm focus:ring-2 focus:ring-forest focus:outline-none"
                 />
               </div>
+
+              <SpamTrap value={formData.website} onChange={(website) => setFormData({ ...formData, website })} />
 
               <button
                 type="submit"

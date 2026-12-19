@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Shield, Heart } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { PhotoCreditsList } from './PhotoCredits';
-import { BUSINESS_CONFIG } from '../../config/contact';
+import { useSite } from '../../services/siteContent';
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { contact, footer } = useSite().sections;
 
   return (
     <footer className="bg-forest-dark text-ivory/80 pt-16 pb-12 border-t border-forest-light/30">
@@ -16,34 +17,26 @@ export const Footer = () => {
           <div className="lg:col-span-2 space-y-4">
             <BrandLogo variant="light" size="large" />
             <p className="text-sm text-ivory/70 leading-relaxed max-w-sm">
-              Discover Northeast India. Your Journey, Your Way. Tailor-made, slow travel experiences across Meghalaya, Assam, Sikkim, and the Eastern Himalayas.
+              {footer.about}
             </p>
-            {BUSINESS_CONFIG.partnership.footerNote && (
+            {footer.partnerNote && (
               <div className="pt-2 text-xs text-gold/80 italic">
-                {BUSINESS_CONFIG.partnership.footerNote}
+                {footer.partnerNote}
               </div>
             )}
           </div>
 
           {/* Northeast Destinations */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">Destinations</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.destinationsHeading}</h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/destinations/meghalaya" className="hover:text-gold transition-colors">
-                  Meghalaya (Sohra & Dawki)
-                </Link>
-              </li>
-              <li>
-                <Link to="/destinations/assam-guwahati" className="hover:text-gold transition-colors">
-                  Assam & Guwahati (Kaziranga)
-                </Link>
-              </li>
-              <li>
-                <Link to="/destinations/sikkim" className="hover:text-gold transition-colors">
-                  Sikkim (Gangtok & Pelling)
-                </Link>
-              </li>
+              {footer.destinationLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="hover:text-gold transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link to="/destinations" className="text-gold/90 hover:underline inline-block pt-1">
                   View All Destinations &rarr;
@@ -54,7 +47,7 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">Custom Travel</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.travelHeading}</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/plan-trip" className="hover:text-gold transition-colors font-medium text-ivory">
@@ -81,23 +74,23 @@ export const Footer = () => {
 
           {/* Contact Details */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">Connect</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.contactHeading}</h4>
             <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold shrink-0" />
-                <a href={`mailto:${BUSINESS_CONFIG.email}`} className="hover:text-gold transition-colors">
-                  {BUSINESS_CONFIG.email}
+                <a href={`mailto:${contact.email}`} className="hover:text-gold transition-colors">
+                  {contact.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-gold shrink-0" />
-                <a href={`tel:${BUSINESS_CONFIG.phoneDisplay.replace(/[^0-9+]/g, '')}`} className="hover:text-gold transition-colors">
-                  {BUSINESS_CONFIG.phoneDisplay}
+                <a href={`tel:${contact.phoneDisplay.replace(/[^0-9+]/g, '')}`} className="hover:text-gold transition-colors">
+                  {contact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-xs text-ivory/60 pt-1">
                 <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                <span>{BUSINESS_CONFIG.locations.operations}</span>
+                <span>{footer.operations}</span>
               </li>
             </ul>
           </div>
@@ -105,7 +98,7 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/60 gap-4">
-          <p>&copy; {currentYear} THE MEMORABLE TRIP. All rights reserved. Every journey is personal.</p>
+          <p>&copy; {currentYear} {footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <Link to="/privacy-policy" className="hover:text-ivory transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-ivory transition-colors">Terms of Service</Link>

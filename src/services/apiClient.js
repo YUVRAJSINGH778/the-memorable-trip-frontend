@@ -51,9 +51,11 @@ class ApiClient {
       // Handle HTTP error responses
       if (!response.ok) {
         let details = [];
+        let answeredByBackend = false;
         let errorMessage = `HTTP Error ${response.status}: ${response.statusText}`;
         try {
           const errorJson = await response.json();
+          answeredByBackend = true;
           if (Array.isArray(errorJson.details)) {
             details = errorJson.details;
           }
@@ -69,6 +71,7 @@ class ApiClient {
         const err = new Error(errorMessage);
         err.status = response.status;
         err.details = details;
+        err.answeredByBackend = answeredByBackend;
         throw err;
       }
 

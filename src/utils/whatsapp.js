@@ -5,10 +5,10 @@
  * It is not an automated server-side message dispatch.
  */
 
-import { BUSINESS_CONFIG } from '../config/contact';
+import { getSite } from '../services/siteContent';
 
-// Default business WhatsApp number: configured from VITE_WHATSAPP_NUMBER or centralized BUSINESS_CONFIG
-export const DEFAULT_WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || BUSINESS_CONFIG.phoneRaw;
+// The business number: VITE_WHATSAPP_NUMBER if set, otherwise the one in the contact details
+const businessNumber = () => import.meta.env.VITE_WHATSAPP_NUMBER || getSite().sections.contact.phoneRaw;
 
 /**
  * Normalizes phone numbers (removes spaces, +, dashes)
@@ -25,7 +25,7 @@ export const cleanPhoneNumber = (phone) => {
  * @param {string} [phone] 
  * @returns {string} URL
  */
-export const buildWhatsAppUrl = (message, phone = DEFAULT_WHATSAPP_NUMBER) => {
+export const buildWhatsAppUrl = (message, phone = businessNumber()) => {
   const sanitized = cleanPhoneNumber(phone);
   const encodedText = encodeURIComponent(message.trim());
   return `https://wa.me/${sanitized}?text=${encodedText}`;

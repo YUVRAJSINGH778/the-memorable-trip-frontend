@@ -33,9 +33,8 @@ export const AdminDestinationsPage = () => {
   }, []);
 
   const handleTogglePublish = async (dest) => {
-    const updated = { ...dest, published: !dest.published };
     try {
-      await adminService.updateDestination(dest.id, updated);
+      const updated = await adminService.updateDestination(dest.id, { published: !dest.published, version: dest.version });
       setDestinations(prev => prev.map(d => d.id === dest.id ? updated : d));
     } catch (err) {
       alert(`"${dest.name}" was not changed: ${err.message}`);

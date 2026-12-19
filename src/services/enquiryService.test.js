@@ -59,3 +59,26 @@ describe('submitEnquiry', () => {
     vi.useRealTimers();
   });
 });
+
+describe('repeated submissions', () => {
+  const sentKeys = () => fetch.mock.calls.map(([, options]) => options.headers['Idempotency-Key']);
+
+  it('keep their key until saved, so a lost reply cannot create a second enquiry', async () => {
+    serverReturns(reply(503));
+    await enquiryService.submitEnquiry({ email: 'a' }).catch(() => {});
+    await enquiryService.submitEnquiry({ email: 'a' }).catch(() => {});
+    await enquiryService.submitEnquiry({ email: 'b' }).catch(() => {});
+    const [first, repeated, changed] = sentKeys();
+    expect(first).toMatch(/^[0-9a-f]{32}$/);
+    expect(repeated).toBe(first);
+    expect(changed).not.toBe(first);
+  });
+
+  it('get a new key after a saved enquiry', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(reply(201, { id: 1, reference: 'TMT-1' }))));
+    await enquiryService.submitEnquiry({ email: 'c' });
+    await enquiryService.submitEnquiry({ email: 'c' });
+    const [first, second] = sentKeys();
+    expect(second).not.toBe(first);
+  });
+});
