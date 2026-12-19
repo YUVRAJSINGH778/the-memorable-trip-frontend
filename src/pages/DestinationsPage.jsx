@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, Compass, ChevronRight } from 'lucide-react';
 import destinationService from '../services/destinationService';
+import DestinationImage from '../components/common/DestinationImage';
 
 export const DestinationsPage = () => {
   const [destinations, setDestinations] = useState([]);
@@ -34,9 +35,10 @@ export const DestinationsPage = () => {
             <div key={dest.id} className="bg-white rounded-2xl overflow-hidden border border-neutral-border shadow-soft hover:shadow-elevated transition-all flex flex-col justify-between group">
               <div>
                 <div className="relative h-64 overflow-hidden">
-                  <img
+                  <DestinationImage
                     src={dest.cardImage || dest.heroImage}
                     alt={dest.name}
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-4 right-4 bg-forest-dark/85 backdrop-blur-sm text-gold px-3 py-1 rounded-full text-xs font-semibold border border-gold/30">

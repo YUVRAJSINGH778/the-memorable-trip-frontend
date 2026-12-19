@@ -4,6 +4,7 @@ import {
   Send, CheckCircle, X, AlertCircle, RefreshCw, Phone, Mail 
 } from 'lucide-react';
 import adminService from '../services/adminService';
+import AdminLoadError from '../components/admin/AdminLoadError';
 import { formatDate, formatCurrency, getStatusBadgeClass } from '../utils/formatters';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
@@ -15,6 +16,7 @@ const STATUSES = [
 export const AdminEnquiriesPage = () => {
   const [enquiries, setEnquiries] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [search, setSearch] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('ALL');
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
@@ -27,6 +29,7 @@ export const AdminEnquiriesPage = () => {
   // Quotation Modal & Form
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [quotationList, setQuotationList] = useState([]);
+  const [quotationError, setQuotationError] = useState(null);
   const [quoteForm, setQuoteForm] = useState({
     amount: '',
     currency: 'INR',
@@ -38,6 +41,7 @@ export const AdminEnquiriesPage = () => {
 
   const loadEnquiries = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const params = {};
       if (selectedStatus !== 'ALL') params.status = selectedStatus;
@@ -46,56 +50,8 @@ export const AdminEnquiriesPage = () => {
       const res = await adminService.getEnquiries(params);
       setEnquiries(res?.content || res || []);
     } catch (err) {
-      console.warn('Backend call failed, loading fallback enquiries:', err.message);
-      // Fallback demo enquiries
-      setEnquiries([
-        {
-          id: 1,
-          reference: 'TMT-104928',
-          customerName: 'Aditi Sharma',
-          email: 'aditi.sharma@example.com',
-          phone: '+91 98765 11223',
-          startingCity: 'Bengaluru',
-          preferredDestinations: 'Meghalaya',
-          departureDate: '2026-11-15',
-          returnDate: '2026-11-20',
-          adultsCount: 2,
-          childrenCount: 0,
-          budgetAmount: 65000,
-          currency: 'INR',
-          hotelPreference: 'boutique_heritage',
-          interests: 'Living Root Bridges, River Boating (Dawki), Local Organic Cuisine',
-          specialRequests: 'Celebrating 5th anniversary. Quiet rooms preferred.',
-          status: 'NEW',
-          createdAt: new Date().toISOString(),
-          notes: [
-            { id: 101, note: 'Initial enquiry submitted via website wizard.', createdAt: new Date().toISOString() }
-          ]
-        },
-        {
-          id: 2,
-          reference: 'TMT-104927',
-          customerName: 'Vikram Mukherjee',
-          email: 'vikram.m@example.com',
-          phone: '+91 98200 44556',
-          startingCity: 'Kolkata',
-          preferredDestinations: 'Assam & Guwahati',
-          departureDate: '2026-12-05',
-          returnDate: '2026-12-11',
-          adultsCount: 4,
-          childrenCount: 1,
-          budgetAmount: 140000,
-          currency: 'INR',
-          hotelPreference: 'luxury',
-          interests: 'Wildlife & Rhino Safaris, Boutique Tea Estates',
-          specialRequests: 'Need Jeep Safari slot booked for Bagori range.',
-          status: 'FOLLOW_UP_REQUIRED',
-          createdAt: new Date(Date.now() - 86400000).toISOString(),
-          notes: [
-            { id: 102, note: 'Called client, discussed 6-day Kaziranga & Shillong combo. Client to confirm dates.', createdAt: new Date().toISOString() }
-          ]
-        }
-      ]);
+      setEnquiries([]);
+      setLoadError(err.message);
     } finally {
       setLoading(false);
     }
@@ -145,11 +101,13 @@ export const AdminEnquiriesPage = () => {
 
   const openEnquiryDetails = async (enquiry) => {
     setSelectedEnquiry(enquiry);
+    setQuotationList([]);
+    setQuotationError(null);
     try {
       const quotes = await adminService.getQuotations(enquiry.id);
       setQuotationList(quotes || []);
-    } catch {
-      setQuotationList([]);
+    } catch (err) {
+      setQuotationError(err.message);
     }
   };
 
@@ -166,7 +124,7 @@ export const AdminEnquiriesPage = () => {
         validUntil: quoteForm.validUntil || null,
       };
       const created = await adminService.createQuotation(selectedEnquiry.id, payload);
-      setQuotationList(prev => [...prev, created || { ...payload, id: Date.now(), createdAt: new Date().toISOString(), status: 'DRAFT' }]);
+      setQuotationList(prev => [...prev, created]);
       setShowQuoteModal(false);
       handleStatusChange(selectedEnquiry.id, 'QUOTATION_PREPARATION');
     } catch (err) {
@@ -223,6 +181,14 @@ export const AdminEnquiriesPage = () => {
         </div>
       </div>
 
+      {loadError && (
+        <AdminLoadError
+          title="Enquiries could not be loaded. New enquiries may be waiting."
+          message={loadError}
+          onRetry={loadEnquiries}
+        />
+      )}
+
       {/* Enquiries Table */}
       <div className="bg-white rounded-2xl border border-neutral-border shadow-soft overflow-hidden">
         <div className="overflow-x-auto">
@@ -243,7 +209,11 @@ export const AdminEnquiriesPage = () => {
               {enquiries.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-neutral-grey">
-                    No travel enquiries match the selected filters.
+                    {loading
+                      ? 'Loading enquiries...'
+                      : loadError
+                        ? 'Enquiries could not be loaded.'
+                        : 'No travel enquiries match the selected filters.'}
                   </td>
                 </tr>
               ) : (
@@ -413,7 +383,9 @@ export const AdminEnquiriesPage = () => {
                   </button>
                 </div>
 
-                {quotationList.length === 0 ? (
+                {quotationError ? (
+                  <p role="alert" className="text-xs text-rose-700">Quotations could not be loaded: {quotationError}</p>
+                ) : quotationList.length === 0 ? (
                   <p className="text-xs text-neutral-grey italic">No quotations issued yet for this enquiry.</p>
                 ) : (
                   <div className="space-y-2">

@@ -42,6 +42,18 @@ export const getGeneralTripMessage = (destinationName = '') => {
 };
 
 /**
+ * Prepares the full enquiry as text, for customers sending it on WhatsApp
+ * when the online form could not be submitted. Blank fields are left out.
+ * @param {Array<[string, string|number]>} fields label and value pairs
+ */
+export const getEnquiryFallbackMessage = (fields) => {
+  const lines = fields
+    .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
+    .map(([label, value]) => `${label}: ${value}`);
+  return ['Hello The Memorable Trip team, I would like to send this enquiry from your website.', '', ...lines].join('\n');
+};
+
+/**
  * Prepares prefilled text after custom enquiry submission
  */
 export const getEnquirySuccessMessage = (reference, destination, name) => {

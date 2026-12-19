@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, MapPin, Heart, Shield, CheckCircle } from 'lucide-react';
-import BrandLogo from '../components/common/BrandLogo';
+import { BUSINESS_CONFIG } from '../config/contact';
 
 export const AboutPage = () => {
   return (
@@ -28,12 +28,6 @@ export const AboutPage = () => {
         <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed">
           Standard tour packages often schedule excessive daily driving and superficial stopovers. At THE MEMORABLE TRIP, we design journeys around comfortable transit pacing, verified hill chauffeurs, vetted boutique accommodations, and genuine cultural respect.
         </p>
-
-        {/* Business Owner Placeholder Notice as requested by spec */}
-        <div className="mt-6 p-4 bg-ivory rounded-xl border border-gold/40 text-xs text-charcoal/70">
-          <strong className="text-forest-dark block font-semibold mb-1">[Owner Verification Notice]</strong>
-          Specific corporate registration certificates, founding dates, and executive team bios will be updated directly by the agency management. We do not publish fabricated awards or unsubstantiated partner endorsements.
-        </div>
       </div>
 
       {/* Core Values */}
@@ -70,11 +64,13 @@ export const AboutPage = () => {
       </div>
 
       {/* Partnership Note */}
-      <div className="bg-ivory rounded-2xl p-6 border border-neutral-border text-center max-w-2xl mx-auto">
-        <p className="text-xs text-charcoal/70 leading-relaxed">
-          * THE MEMORABLE TRIP has a verified partner association with TravelTriangle, subject to applicable platform terms and agreements.
-        </p>
-      </div>
+      {BUSINESS_CONFIG.partnership.aboutNote && (
+        <div className="bg-ivory rounded-2xl p-6 border border-neutral-border text-center max-w-2xl mx-auto">
+          <p className="text-xs text-charcoal/70 leading-relaxed">
+            {BUSINESS_CONFIG.partnership.aboutNote}
+          </p>
+        </div>
+      )}
 
       {/* CTA */}
       <div className="text-center pt-4">

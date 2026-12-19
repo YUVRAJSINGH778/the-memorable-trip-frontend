@@ -9,11 +9,8 @@ export const DESTINATIONS_DATA = [
     heroImage: "/assets/destinations/meghalaya.jpg",
     cardImage: "/assets/destinations/meghalaya.jpg",
     fallbackImage: "/assets/destinations/default-fallback.svg",
-    imageAlt: "Lush green waterfall and rainforest gorge in Meghalaya",
     gallery: [
-      "/assets/destinations/meghalaya.jpg",
-      "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=800&q=80"
+      "/assets/destinations/meghalaya.jpg"
     ],
     suggestedDuration: "5 to 7 Days",
     bestTimeToVisit: "October to April (Mild weather & crystal water) or July to September (Peak waterfall volume)",
@@ -52,11 +49,8 @@ export const DESTINATIONS_DATA = [
     heroImage: "/assets/destinations/assam.jpg",
     cardImage: "/assets/destinations/assam.jpg",
     fallbackImage: "/assets/destinations/default-fallback.svg",
-    imageAlt: "Lush green rolling tea gardens and landscape of Assam and Brahmaputra valley",
     gallery: [
-      "/assets/destinations/assam.jpg",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=800&q=80"
+      "/assets/destinations/assam.jpg"
     ],
     suggestedDuration: "4 to 6 Days",
     bestTimeToVisit: "November to April (Kaziranga safari season is open and weather is pleasant)",
@@ -95,11 +89,8 @@ export const DESTINATIONS_DATA = [
     heroImage: "/assets/destinations/sikkim.jpg",
     cardImage: "/assets/destinations/sikkim.jpg",
     fallbackImage: "/assets/destinations/default-fallback.svg",
-    imageAlt: "Majestic snow-capped Himalayan mountain peaks and alpine vistas of Sikkim",
     gallery: [
-      "/assets/destinations/sikkim.jpg",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80"
+      "/assets/destinations/sikkim.jpg"
     ],
     suggestedDuration: "6 to 8 Days",
     bestTimeToVisit: "March to May (Blooming flowers & orchids) and October to mid-December (Clear Himalayan peak views)",
@@ -292,29 +283,10 @@ export const SAMPLE_ITINERARIES_DATA = [
   }
 ];
 
-export const TESTIMONIALS_DATA = [
-  {
-    id: 1,
-    quote: "Our Meghalaya trip was planned with such attention to detail. The private driver was courteous and knowledgeable, and the riverside stay in Dawki was magical.",
-    author: "Aditi & Rahul S.",
-    location: "Bengaluru",
-    tripType: "Couples Meghalaya Journey"
-  },
-  {
-    id: 2,
-    quote: "Traveling with two kids to Kaziranga and Shillong could have been stressful, but The Memorable Trip team tailored the pace perfectly. The rhino safari was the highlight of our year!",
-    author: "Dr. Vikram M. & Family",
-    location: "Mumbai",
-    tripType: "Family Assam & Meghalaya Tour"
-  },
-  {
-    id: 3,
-    quote: "No cookie-cutter packages. They listened to what we wanted in Sikkim and arranged permits seamlessly. True local knowledge of Northeast India.",
-    author: "Sneha P.",
-    location: "New Delhi",
-    tripType: "Custom Sikkim Exploration"
-  }
-];
+// Published testimonials. Add an entry only after the owner has confirmed it is genuine.
+// The homepage section stays hidden while this list is empty.
+// Entry format: { id, quote, author, location, tripType }
+export const TESTIMONIALS_DATA = [];
 
 export const FAQS_DATA = [
   {

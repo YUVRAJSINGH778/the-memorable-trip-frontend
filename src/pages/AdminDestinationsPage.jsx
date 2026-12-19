@@ -1,24 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, Eye, EyeOff, MapPin, Calendar, CheckCircle } from 'lucide-react';
-import destinationService from '../services/destinationService';
-import itineraryService from '../services/itineraryService';
 import adminService from '../services/adminService';
+import AdminLoadError from '../components/admin/AdminLoadError';
+import DestinationImage from '../components/common/DestinationImage';
 
 export const AdminDestinationsPage = () => {
   const [destinations, setDestinations] = useState([]);
   const [itineraries, setItineraries] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [activeTab, setActiveTab] = useState('destinations'); // 'destinations' or 'itineraries'
 
   const loadContent = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [dList, iList] = await Promise.all([
-        destinationService.getAllDestinations(),
-        itineraryService.getAllItineraries(),
+        adminService.getDestinations(),
+        adminService.getItineraries(),
       ]);
       setDestinations(dList || []);
       setItineraries(iList || []);
+    } catch (err) {
+      setLoadError(err.message);
     } finally {
       setLoading(false);
     }
@@ -33,9 +37,8 @@ export const AdminDestinationsPage = () => {
     try {
       await adminService.updateDestination(dest.id, updated);
       setDestinations(prev => prev.map(d => d.id === dest.id ? updated : d));
-    } catch {
-      // Optimistic local toggle for UI preview
-      setDestinations(prev => prev.map(d => d.id === dest.id ? updated : d));
+    } catch (err) {
+      alert(`"${dest.name}" was not changed: ${err.message}`);
     }
   };
 
@@ -69,6 +72,11 @@ export const AdminDestinationsPage = () => {
         </div>
       </div>
 
+      {loadError && (
+        <AdminLoadError title="Content could not be loaded." message={loadError} onRetry={loadContent} />
+      )}
+      {loading && <p className="text-sm text-neutral-grey">Loading content...</p>}
+
       {/* Destinations List */}
       {activeTab === 'destinations' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -76,9 +84,10 @@ export const AdminDestinationsPage = () => {
             <div key={dest.id} className="bg-white rounded-2xl border border-neutral-border p-5 shadow-soft flex flex-col justify-between">
               <div>
                 <div className="relative h-40 rounded-xl overflow-hidden mb-4">
-                  <img
+                  <DestinationImage
                     src={dest.cardImage || dest.heroImage}
                     alt={dest.name}
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-2.5 right-2.5 bg-forest-dark/90 text-ivory text-[10px] px-2.5 py-1 rounded-full font-semibold border border-gold/40">

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Shield, Heart } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { PhotoCreditsList } from './PhotoCredits';
 import { BUSINESS_CONFIG } from '../../config/contact';
 
 export const Footer = () => {
@@ -17,9 +18,11 @@ export const Footer = () => {
             <p className="text-sm text-ivory/70 leading-relaxed max-w-sm">
               Discover Northeast India. Your Journey, Your Way. Tailor-made, slow travel experiences across Meghalaya, Assam, Sikkim, and the Eastern Himalayas.
             </p>
-            <div className="pt-2 text-xs text-gold/80 italic">
-              * Partnership with TravelTriangle, subject to applicable platform agreements.
-            </div>
+            {BUSINESS_CONFIG.partnership.footerNote && (
+              <div className="pt-2 text-xs text-gold/80 italic">
+                {BUSINESS_CONFIG.partnership.footerNote}
+              </div>
+            )}
           </div>
 
           {/* Northeast Destinations */}
@@ -112,6 +115,8 @@ export const Footer = () => {
             </Link>
           </div>
         </div>
+
+        <PhotoCreditsList />
       </div>
     </footer>
   );

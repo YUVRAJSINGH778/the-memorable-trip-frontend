@@ -7,6 +7,8 @@ import {
 import destinationService from '../services/destinationService';
 import itineraryService from '../services/itineraryService';
 import { buildWhatsAppUrl, getGeneralTripMessage } from '../utils/whatsapp';
+import DestinationImage from '../components/common/DestinationImage';
+import { PhotoCredit } from '../components/common/PhotoCredits';
 
 export const DestinationDetailPage = () => {
   const { slug } = useParams();
@@ -56,11 +58,15 @@ export const DestinationDetailPage = () => {
     <div className="space-y-16 pb-20">
       {/* 1. HERO BANNER */}
       <div className="relative min-h-[55vh] flex items-center bg-forest-dark overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-45"
-          style={{ backgroundImage: `url('${destination.heroImage}')` }}
+        <DestinationImage
+          src={destination.heroImage}
+          alt={destination.name}
+          sizes="100vw"
+          loading="eager"
+          className="absolute inset-0 w-full h-full object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/50 to-forest-dark/70" />
+        <PhotoCredit src={destination.heroImage} />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-ivory">
           <Link to="/destinations" className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:underline mb-4">

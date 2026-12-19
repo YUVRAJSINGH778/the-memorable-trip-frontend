@@ -8,7 +8,9 @@ import destinationService from '../services/destinationService';
 import itineraryService from '../services/itineraryService';
 import { TESTIMONIALS_DATA, FAQS_DATA } from '../data/mockData';
 import { buildWhatsAppUrl, getGeneralTripMessage } from '../utils/whatsapp';
-import { BUSINESS_CONFIG } from '../config/contact';
+import { HOME_HERO_PHOTO } from '../data/destinationPhotos';
+import DestinationImage from '../components/common/DestinationImage';
+import { PhotoCredit } from '../components/common/PhotoCredits';
 
 export const HomePage = () => {
   const [destinations, setDestinations] = useState([]);
@@ -29,11 +31,14 @@ export const HomePage = () => {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[85vh] flex items-center justify-center bg-forest-dark overflow-hidden">
         {/* Scenic Background with Overlay */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-40 transform scale-105 transition-transform duration-10000 hover:scale-100"
-          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=2000&q=85')` }}
+        <DestinationImage
+          src={HOME_HERO_PHOTO.src}
+          sizes="100vw"
+          loading="eager"
+          className="absolute inset-0 w-full h-full object-cover opacity-40 transform scale-105 transition-transform duration-10000 hover:scale-100"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/60 to-forest-dark/80" />
+        <PhotoCredit src={HOME_HERO_PHOTO.src} />
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 pb-16">
           {/* Badge */}
@@ -169,15 +174,11 @@ export const HomePage = () => {
             {destinations.map((dest) => (
               <div key={dest.id} className="group bg-white rounded-2xl overflow-hidden border border-neutral-border shadow-soft hover:shadow-elevated transition-all flex flex-col">
                 <div className="relative h-64 overflow-hidden bg-forest-dark">
-                  <img
-                    src={dest.cardImage || dest.heroImage || BUSINESS_CONFIG.images.fallback}
-                    alt={dest.imageAlt || `${dest.name} travel destination in Northeast India`}
+                  <DestinationImage
+                    src={dest.cardImage || dest.heroImage}
+                    alt={dest.name}
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = BUSINESS_CONFIG.images.fallback;
-                    }}
                   />
                   <div className="absolute top-4 right-4 bg-forest-dark/80 backdrop-blur-sm text-gold px-3 py-1 rounded-full text-xs font-semibold border border-gold/30">
                     {dest.suggestedDuration}
@@ -404,31 +405,33 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* 7. GENUINE TESTIMONIALS */}
-      <section className="bg-ivory-subtle py-16 border-y border-neutral-border/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">Traveler Stories</span>
-            <h2 className="text-3xl font-serif font-bold text-forest-dark mt-2">
-              Memories From Our Travelers
-            </h2>
-          </div>
+      {/* 7. TESTIMONIALS: shown only when confirmed entries exist */}
+      {TESTIMONIALS_DATA.length > 0 && (
+        <section className="bg-ivory-subtle py-16 border-y border-neutral-border/60">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">Traveler Stories</span>
+              <h2 className="text-3xl font-serif font-bold text-forest-dark mt-2">
+                Memories From Our Travelers
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {TESTIMONIALS_DATA.map((t) => (
-              <div key={t.id} className="bg-white p-6 rounded-2xl border border-neutral-border shadow-soft flex flex-col justify-between">
-                <p className="text-sm text-charcoal/80 italic leading-relaxed mb-6">
-                  "{t.quote}"
-                </p>
-                <div className="pt-4 border-t border-neutral-border">
-                  <h4 className="font-semibold text-forest-dark text-sm">{t.author}</h4>
-                  <p className="text-xs text-neutral-grey">{t.location} &bull; {t.tripType}</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {TESTIMONIALS_DATA.map((t) => (
+                <div key={t.id} className="bg-white p-6 rounded-2xl border border-neutral-border shadow-soft flex flex-col justify-between">
+                  <p className="text-sm text-charcoal/80 italic leading-relaxed mb-6">
+                    "{t.quote}"
+                  </p>
+                  <div className="pt-4 border-t border-neutral-border">
+                    <h4 className="font-semibold text-forest-dark text-sm">{t.author}</h4>
+                    <p className="text-xs text-neutral-grey">{t.location} &bull; {t.tripType}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 8. FAQS ACCORDION */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

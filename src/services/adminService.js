@@ -38,6 +38,14 @@ export const adminService = {
   },
 
   // Destinations & Itineraries Admin
+  async getDestinations() {
+    return await apiClient.get('/api/admin/destinations');
+  },
+
+  async getItineraries() {
+    return await apiClient.get('/api/admin/itineraries');
+  },
+
   async createDestination(destinationData) {
     return await apiClient.post('/api/admin/destinations', destinationData);
   },

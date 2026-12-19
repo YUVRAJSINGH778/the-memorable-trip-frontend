@@ -92,7 +92,7 @@ export const AdminLoginPage = () => {
 
         <div className="mt-8 pt-6 border-t border-neutral-border text-center">
           <p className="text-xs text-neutral-grey mb-3">
-            Protected agency system. Default dev admin credentials configured via backend seed.
+            Protected agency system. Authorized staff only.
           </p>
           <a href="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:underline">
             <ArrowLeft size={12} /> Back to Public Website

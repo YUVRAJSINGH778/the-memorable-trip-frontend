@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Compass, Calendar, Users, DollarSign, Sliders, Send, 
   CheckCircle, ArrowRight, ArrowLeft, AlertCircle, Phone, MessageSquare, Mail 
 } from 'lucide-react';
 import enquiryService from '../../services/enquiryService';
-import { buildWhatsAppUrl, getEnquirySuccessMessage } from '../../utils/whatsapp';
+import { buildWhatsAppUrl, getEnquirySuccessMessage, getEnquiryFallbackMessage } from '../../utils/whatsapp';
+import { saveDraft, loadDraft, clearDraft } from '../../utils/enquiryDraft';
+import EnquiryFailure from './EnquiryFailure';
 
 const INITIAL_FORM_DATA = {
   destinations: [],
@@ -45,15 +47,66 @@ const INTEREST_OPTIONS = [
   'River Boating (Dawki)', 'Honeymoon & Romantic Retreat', 'Local Organic Cuisine', 'Slow Travel'
 ];
 
+// Destination page slugs that differ from the option ids above
+const SLUG_TO_OPTION = { 'assam-guwahati': 'assam' };
+
+const toDestinationOption = (slug) => {
+  const id = SLUG_TO_OPTION[slug] || slug;
+  return DESTINATION_OPTIONS.some(option => option.id === id) ? id : null;
+};
+
+const DRAFT_KEY = 'trip_wizard';
+
+const formatDestinations = (data) =>
+  data.destinations.join(', ') + (data.otherDestination ? ` (${data.otherDestination})` : '');
+
+// Builds the WhatsApp text so that every answer reaches the team
+const buildFallbackText = (data) => {
+  const hasFixedDates = data.dateFlexibility === 'fixed';
+  return getEnquiryFallbackMessage([
+    ['Name', data.customerName],
+    ['Phone', data.phone],
+    ['Email', data.email],
+    ['Preferred contact', data.preferredContactMethod],
+    ['Destinations', formatDestinations(data)],
+    ['Starting city', data.startingCity],
+    ['Dates', hasFixedDates ? `${data.departureDate} to ${data.returnDate}` : data.dateFlexibility.replace('_', ' ')],
+    ['Travel month', hasFixedDates ? '' : data.approximateMonth],
+    ['Adults', data.adultsCount],
+    ['Children', data.childrenCount || ''],
+    ['Children ages', data.childrenCount > 0 ? data.childrenAges : ''],
+    ['Budget', `${data.currency} ${Number(data.budgetAmount).toLocaleString('en-IN')} (${data.budgetBasis.replace('_', ' ')}, ${data.budgetFlexibility})`],
+    ['Stay style', data.hotelPreference.replace('_', ' ')],
+    ['Interests', data.travelInterests.join(', ')],
+    ['Special requests', data.specialRequests],
+  ]);
+};
+
 export const TripWizard = ({ initialDestination = '' }) => {
-  const [step, setStep] = useState(1);
-  const [formData, setFormData] = useState({
-    ...INITIAL_FORM_DATA,
-    destinations: initialDestination ? [initialDestination] : [],
-  });
+  const [draft] = useState(() => loadDraft(DRAFT_KEY));
+  const [restored, setRestored] = useState(Boolean(draft));
+  const [step, setStep] = useState(draft ? 6 : 1);
+  const initialOption = toDestinationOption(initialDestination);
+  const emptyForm = { ...INITIAL_FORM_DATA, destinations: initialOption ? [initialOption] : [] };
+  const [formData, setFormData] = useState(draft ? { ...INITIAL_FORM_DATA, ...draft } : emptyForm);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] = useState(null);
+
+  // Once a submission has failed, keep the saved copy in step with later edits
+  const [keepDraft, setKeepDraft] = useState(Boolean(draft));
+  useEffect(() => {
+    if (keepDraft) saveDraft(DRAFT_KEY, formData);
+  }, [keepDraft, formData]);
+
+  const discardDraft = () => {
+    setKeepDraft(false);
+    clearDraft(DRAFT_KEY);
+    setFormData(emptyForm);
+    setErrors({});
+    setRestored(false);
+    setStep(1);
+  };
 
   const updateField = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -144,15 +197,17 @@ export const TripWizard = ({ initialDestination = '' }) => {
     if (!validateStep(6)) return;
 
     setIsSubmitting(true);
+    setRestored(false);
+    const hasFixedDates = formData.dateFlexibility === 'fixed';
     try {
       const payload = {
         customerName: formData.customerName.trim(),
         email: formData.email.trim(),
         phone: formData.phone.trim(),
         startingCity: formData.startingCity.trim(),
-        preferredDestinations: formData.destinations.join(', ') + (formData.otherDestination ? ` (${formData.otherDestination})` : ''),
-        departureDate: formData.departureDate || null,
-        returnDate: formData.returnDate || null,
+        preferredDestinations: formatDestinations(formData),
+        departureDate: (hasFixedDates && formData.departureDate) || null,
+        returnDate: (hasFixedDates && formData.returnDate) || null,
         dateFlexibility: formData.dateFlexibility,
         adultsCount: Number(formData.adultsCount),
         childrenCount: Number(formData.childrenCount || 0),
@@ -163,23 +218,30 @@ export const TripWizard = ({ initialDestination = '' }) => {
         budgetFlexibility: formData.budgetFlexibility,
         hotelPreference: formData.hotelPreference,
         interests: formData.travelInterests.join(', '),
-        specialRequests: formData.specialRequests,
+        // The backend has no travel month field yet, so it is sent with the requests
+        specialRequests: [
+          !hasFixedDates && formData.approximateMonth ? `Preferred travel month: ${formData.approximateMonth}` : '',
+          formData.specialRequests,
+        ].filter(Boolean).join('\n'),
         preferredContactMethod: formData.preferredContactMethod,
         enquirySource: 'WEBSITE_WIZARD',
       };
 
       const result = await enquiryService.submitEnquiry(payload);
+      setKeepDraft(false);
+      clearDraft(DRAFT_KEY);
       setSubmissionResult(result);
     } catch (err) {
-      setErrors({ form: err.message || 'Unable to submit your enquiry. Please check the details and try again.' });
+      setKeepDraft(true);
+      setErrors({ form: err.message });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  // Render Success screen if submitted
+  // Render Success screen only after the backend confirmed the saved enquiry
   if (submissionResult) {
-    const reference = submissionResult.reference || 'TMT-NEW';
+    const { reference } = submissionResult;
     const whatsappUrl = buildWhatsAppUrl(
       getEnquirySuccessMessage(reference, formData.destinations.join(', '), formData.customerName)
     );
@@ -193,7 +255,7 @@ export const TripWizard = ({ initialDestination = '' }) => {
           Your Journey Plan Is In Motion!
         </h2>
         <p className="text-charcoal/80 mb-6">
-          Thank you, <strong className="text-forest-dark">{formData.customerName}</strong>. Our Northeast travel planning specialist has received your requirements and is curating a personalized itinerary proposal for you.
+          Thank you, <strong className="text-forest-dark">{formData.customerName}</strong>. Our Northeast travel planning team has received your requirements and will prepare a personalized itinerary proposal for you.
         </p>
 
         <div className="bg-ivory rounded-xl p-5 border border-neutral-border mb-8 inline-block w-full text-left">
@@ -228,7 +290,7 @@ export const TripWizard = ({ initialDestination = '' }) => {
           </a>
 
           <p className="text-xs text-neutral-grey">
-            A confirmation has also been directed to your email address: <strong>{formData.email}</strong>. Our team will reach out within 24 business hours.
+            Please keep your reference number. Our team will contact you using the details you provided: <strong>{formData.email}</strong>, <strong>{formData.phone}</strong>.
           </p>
         </div>
       </div>
@@ -277,9 +339,20 @@ export const TripWizard = ({ initialDestination = '' }) => {
       {/* Form Content */}
       <div className="p-6 sm:p-8">
         {errors.form && (
-          <div className="mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-3 text-rose-800 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>{errors.form}</span>
+          <EnquiryFailure
+            message={errors.form}
+            enquiryText={buildFallbackText(formData)}
+            onRetry={handleSubmit}
+            isRetrying={isSubmitting}
+          />
+        )}
+
+        {restored && !errors.form && (
+          <div className="mb-6 p-4 bg-ivory border border-gold/40 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-charcoal">
+            <span>We kept your unsent enquiry. Please check it and submit again.</span>
+            <button type="button" onClick={discardDraft} className="text-forest font-semibold underline text-left shrink-0">
+              Start a new enquiry
+            </button>
           </div>
         )}
 
@@ -641,6 +714,7 @@ export const TripWizard = ({ initialDestination = '' }) => {
               </label>
               <textarea
                 rows={3}
+                maxLength={1000}
                 placeholder="e.g. Prefer relaxed pace without long daily drives, vegetarian food only, celebrating 5th wedding anniversary."
                 value={formData.specialRequests}
                 onChange={(e) => updateField('specialRequests', e.target.value)}

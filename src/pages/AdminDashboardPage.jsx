@@ -5,6 +5,7 @@ import {
   MapPin, ArrowUpRight, AlertCircle, RefreshCw 
 } from 'lucide-react';
 import adminService from '../services/adminService';
+import AdminLoadError from '../components/admin/AdminLoadError';
 import { formatDate, getStatusBadgeClass } from '../utils/formatters';
 
 export const AdminDashboardPage = () => {
@@ -20,16 +21,19 @@ export const AdminDashboardPage = () => {
       'Sikkim': 0,
     }
   });
+  const [hasMetrics, setHasMetrics] = useState(false);
   const [recentEnquiries, setRecentEnquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const loadDashboardData = async () => {
     setLoading(true);
+    setError(null);
     try {
       const metricsData = await adminService.getMetrics();
       if (metricsData) {
         setMetrics(metricsData);
+        setHasMetrics(true);
       }
       const enquiriesData = await adminService.getEnquiries({ page: 0, size: 5 });
       setRecentEnquiries(enquiriesData?.content || enquiriesData || []);
@@ -62,6 +66,14 @@ export const AdminDashboardPage = () => {
         </button>
       </div>
 
+      {error && (
+        <AdminLoadError
+          title="Some dashboard data could not be loaded. Please try again before relying on this page."
+          message={error}
+          onRetry={loadDashboardData}
+        />
+      )}
+
       {/* Metric Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-neutral-border shadow-soft">
@@ -69,7 +81,7 @@ export const AdminDashboardPage = () => {
             <span className="text-xs uppercase font-semibold">Total Leads</span>
             <Inbox size={16} className="text-forest" />
           </div>
-          <div className="text-3xl font-serif font-bold text-forest-dark">{metrics.totalEnquiries}</div>
+          <div className="text-3xl font-serif font-bold text-forest-dark">{hasMetrics ? metrics.totalEnquiries : '—'}</div>
           <p className="text-[11px] text-neutral-grey mt-1">All-time enquiries</p>
         </div>
 
@@ -78,7 +90,7 @@ export const AdminDashboardPage = () => {
             <span className="text-xs uppercase font-semibold">New Unread</span>
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse" />
           </div>
-          <div className="text-3xl font-serif font-bold text-blue-900">{metrics.newEnquiries}</div>
+          <div className="text-3xl font-serif font-bold text-blue-900">{hasMetrics ? metrics.newEnquiries : '—'}</div>
           <p className="text-[11px] text-blue-600 mt-1">Require initial review</p>
         </div>
 
@@ -87,7 +99,7 @@ export const AdminDashboardPage = () => {
             <span className="text-xs uppercase font-semibold">Follow-Up Due</span>
             <Clock size={16} className="text-purple-600" />
           </div>
-          <div className="text-3xl font-serif font-bold text-purple-900">{metrics.followUpRequired}</div>
+          <div className="text-3xl font-serif font-bold text-purple-900">{hasMetrics ? metrics.followUpRequired : '—'}</div>
           <p className="text-[11px] text-purple-600 mt-1">Contact scheduled</p>
         </div>
 
@@ -96,7 +108,7 @@ export const AdminDashboardPage = () => {
             <span className="text-xs uppercase font-semibold">Quotes Sent</span>
             <Send size={16} className="text-teal-600" />
           </div>
-          <div className="text-3xl font-serif font-bold text-teal-900">{metrics.quotationsSent}</div>
+          <div className="text-3xl font-serif font-bold text-teal-900">{hasMetrics ? metrics.quotationsSent : '—'}</div>
           <p className="text-[11px] text-teal-600 mt-1">Proposals under review</p>
         </div>
 
@@ -105,7 +117,7 @@ export const AdminDashboardPage = () => {
             <span className="text-xs uppercase font-semibold">Confirmed</span>
             <CheckCircle2 size={16} className="text-emerald-600" />
           </div>
-          <div className="text-3xl font-serif font-bold text-emerald-900">{metrics.confirmedBookings}</div>
+          <div className="text-3xl font-serif font-bold text-emerald-900">{hasMetrics ? metrics.confirmedBookings : '—'}</div>
           <p className="text-[11px] text-emerald-600 mt-1">Booked journeys</p>
         </div>
       </div>
@@ -117,7 +129,7 @@ export const AdminDashboardPage = () => {
           {Object.entries(metrics.destinationsBreakdown || {}).map(([dest, count]) => (
             <div key={dest} className="p-4 rounded-xl bg-ivory border border-neutral-border">
               <span className="text-xs text-neutral-grey font-medium block">{dest}</span>
-              <span className="text-2xl font-bold text-forest-dark mt-1 block">{count}</span>
+              <span className="text-2xl font-bold text-forest-dark mt-1 block">{hasMetrics ? count : '—'}</span>
               <span className="text-[11px] text-gold-dark mt-0.5 block">enquiries requested</span>
             </div>
           ))}

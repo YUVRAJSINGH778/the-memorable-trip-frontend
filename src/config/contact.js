@@ -15,6 +15,11 @@ export const BUSINESS_CONFIG = {
   locations: {
     operations: 'Northeast Regional Operations & Dispatch Desk (Guwahati & Shillong)',
   },
+  // Partner statements stay hidden while empty. Fill in only with supporting evidence.
+  partnership: {
+    footerNote: '',
+    aboutNote: '',
+  },
   images: {
     fallback: '/assets/destinations/default-fallback.svg',
     meghalaya: '/assets/destinations/meghalaya.jpg',

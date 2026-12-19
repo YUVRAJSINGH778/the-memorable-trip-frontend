@@ -1,17 +1,23 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, MessageCircle, Clock, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Mail, Phone, MapPin, MessageCircle, Clock, Send, CheckCircle } from 'lucide-react';
 import enquiryService from '../services/enquiryService';
-import { buildWhatsAppUrl, getGeneralTripMessage } from '../utils/whatsapp';
+import { buildWhatsAppUrl, getGeneralTripMessage, getEnquiryFallbackMessage } from '../utils/whatsapp';
+import { saveDraft, loadDraft, clearDraft } from '../utils/enquiryDraft';
+import EnquiryFailure from '../components/enquiries/EnquiryFailure';
 import { BUSINESS_CONFIG } from '../config/contact';
 
+const DRAFT_KEY = 'contact';
+const EMPTY_FORM = { name: '', email: '', phone: '', message: '' };
+
 export const ContactPage = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  });
-  const [status, setStatus] = useState({ submitting: false, success: false, error: null });
+  const [draft] = useState(() => loadDraft(DRAFT_KEY));
+  const [formData, setFormData] = useState({ ...EMPTY_FORM, ...draft });
+  // Once a submission has failed, keep the saved copy in step with later edits
+  const [keepDraft, setKeepDraft] = useState(Boolean(draft));
+  useEffect(() => {
+    if (keepDraft) saveDraft(DRAFT_KEY, formData);
+  }, [keepDraft, formData]);
+  const [status, setStatus] = useState({ submitting: false, success: false, error: null, reference: null });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,9 +26,9 @@ export const ContactPage = () => {
       return;
     }
 
-    setStatus({ submitting: true, success: false, error: null });
+    setStatus(prev => ({ ...prev, submitting: true }));
     try {
-      await enquiryService.submitEnquiry({
+      const saved = await enquiryService.submitEnquiry({
         customerName: formData.name,
         email: formData.email,
         phone: formData.phone || 'Not provided',
@@ -33,10 +39,13 @@ export const ContactPage = () => {
         budgetAmount: 0,
         currency: 'INR',
       });
-      setStatus({ submitting: false, success: true, error: null });
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      setKeepDraft(false);
+      clearDraft(DRAFT_KEY);
+      setStatus({ submitting: false, success: true, error: null, reference: saved.reference });
+      setFormData(EMPTY_FORM);
     } catch (err) {
-      setStatus({ submitting: false, success: false, error: err.message || 'Unable to send message.' });
+      setKeepDraft(true);
+      setStatus({ submitting: false, success: false, error: err.message });
     }
   };
 
@@ -128,16 +137,26 @@ export const ContactPage = () => {
               <CheckCircle className="w-10 h-10 text-emerald-600 mx-auto" />
               <h3 className="text-lg font-serif font-bold text-emerald-900">Message Received</h3>
               <p className="text-xs sm:text-sm text-emerald-800">
-                Thank you! Your message has been routed to our Northeast planning desk. We will be in touch shortly.
+                Thank you! Your message has reached our Northeast planning desk. We will be in touch shortly.
+              </p>
+              <p className="text-xs sm:text-sm text-emerald-800">
+                Your reference: <strong>#{status.reference}</strong>
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {status.error && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-center gap-2">
-                  <AlertCircle size={14} />
-                  <span>{status.error}</span>
-                </div>
+                <EnquiryFailure
+                  message={status.error}
+                  enquiryText={getEnquiryFallbackMessage([
+                    ['Name', formData.name],
+                    ['Phone', formData.phone],
+                    ['Email', formData.email],
+                    ['Message', formData.message],
+                  ])}
+                  onRetry={handleSubmit}
+                  isRetrying={status.submitting}
+                />
               )}
 
               <div>
@@ -181,6 +200,7 @@ export const ContactPage = () => {
                 <label className="block text-xs font-semibold text-charcoal mb-1">Your Message or Query *</label>
                 <textarea
                   rows={4}
+                  maxLength={1000}
                   required
                   placeholder="Tell us what Northeast destinations or travel questions you have in mind..."
                   value={formData.message}

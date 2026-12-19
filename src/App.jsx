@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 
 // Common Components
@@ -29,9 +29,9 @@ import AdminDestinationsPage from './pages/AdminDestinationsPage';
 
 // Scroll to top helper
 function ScrollToTop() {
-  const { pathname } = React.useMemo(() => window.location, []);
+  const { pathname } = useLocation();
   React.useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
   return null;
 }

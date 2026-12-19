@@ -50,9 +50,13 @@ class ApiClient {
 
       // Handle HTTP error responses
       if (!response.ok) {
+        let details = [];
         let errorMessage = `HTTP Error ${response.status}: ${response.statusText}`;
         try {
           const errorJson = await response.json();
+          if (Array.isArray(errorJson.details)) {
+            details = errorJson.details;
+          }
           if (errorJson.message) {
             errorMessage = errorJson.message;
           } else if (errorJson.errors && Array.isArray(errorJson.errors)) {
@@ -64,6 +68,7 @@ class ApiClient {
 
         const err = new Error(errorMessage);
         err.status = response.status;
+        err.details = details;
         throw err;
       }
 
@@ -76,7 +81,9 @@ class ApiClient {
     } catch (err) {
       clearTimeout(timeout);
       if (err.name === 'AbortError') {
-        throw new Error('Request timed out. Please check your connection and try again.');
+        const timeoutError = new Error('Request timed out. Please check your connection and try again.');
+        timeoutError.isTimeout = true;
+        throw timeoutError;
       }
       throw err;
     }
