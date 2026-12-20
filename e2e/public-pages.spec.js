@@ -38,6 +38,14 @@ for (const [address, heading] of Object.entries(PAGES)) {
   });
 }
 
+test('nothing sticks out of the page on small laptops and tablets', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [768, 1024, 1100, 1180, 1280]) {
+    await page.setViewportSize({ width, height: 720 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width} pixels`).toBeLessThanOrEqual(width);
+  }
+});
+
 test('the main menu opens each page at the top', async ({ page }) => {
   await page.goto('/');
   for (const [name, path] of [['Destinations', '/destinations'], ['Sample Itineraries', '/itineraries'], ['About Us', '/about'], ['Contact', '/contact']]) {

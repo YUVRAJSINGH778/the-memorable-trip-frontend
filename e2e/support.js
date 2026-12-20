@@ -33,20 +33,32 @@ export const NO_BACKEND = { status: 405 };
 
 export const TRAVELLER = { name: 'Test Traveller', email: 'traveller@example.test', phone: '+91 90000 00000' };
 
+/** The page glides to each new step. Like a person, wait until it stands still before clicking. */
+const standsStill = (page) => page.waitForFunction(() => new Promise((resolve) => {
+  const before = window.scrollY;
+  setTimeout(() => resolve(window.scrollY === before), 150);
+}));
+
 /** Completes the trip planner up to, but not including, the final submit. */
 export const completeWizard = async (page, { requests = 'Vegetarian food & slow pace #1' } = {}) => {
   await page.goto('/plan-trip?dest=assam-guwahati');
-  const next = page.getByRole('button', { name: 'Next' });
+  let step = 1;
+  const next = async () => {
+    await standsStill(page);
+    await page.getByRole('button', { name: 'Next' }).click();
+    step += 1;
+    await expect(page.getByText(`Step ${step} of 6`)).toBeVisible();
+  };
   await page.getByPlaceholder(/Guwahati \(GAU\)/).fill('Delhi');
-  await next.click();
+  await next();
   await page.getByRole('button', { name: 'Flexible in Month' }).click();
   await page.getByPlaceholder(/November 2026/).fill('March 2027');
-  await next.click();
-  await next.click();
-  await next.click();
+  await next();
+  await next();
+  await next();
   await page.getByRole('button', { name: 'Slow Travel' }).click();
   await page.getByPlaceholder(/Prefer relaxed pace/).fill(requests);
-  await next.click();
+  await next();
   await page.getByPlaceholder('e.g. Ananya Sharma').fill(TRAVELLER.name);
   await page.getByPlaceholder('name@example.com').fill(TRAVELLER.email);
   await page.getByPlaceholder('+91 98765 43210').fill(TRAVELLER.phone);
