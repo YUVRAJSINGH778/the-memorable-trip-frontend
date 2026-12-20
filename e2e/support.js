@@ -40,8 +40,9 @@ const standsStill = (page) => page.waitForFunction(() => new Promise((resolve) =
 }));
 
 /** Completes the trip planner up to, but not including, the final submit. */
-export const completeWizard = async (page, { requests = 'Vegetarian food & slow pace #1' } = {}) => {
-  await page.goto('/plan-trip?dest=assam-guwahati');
+export const completeWizard = async (page, { requests = 'Vegetarian food & slow pace #1', path = '/plan-trip?dest=assam-guwahati', destination, email = TRAVELLER.email } = {}) => {
+  await page.goto(path);
+  if (destination) await page.getByRole('button', { name: destination }).click();
   let step = 1;
   const next = async () => {
     await standsStill(page);
@@ -60,7 +61,7 @@ export const completeWizard = async (page, { requests = 'Vegetarian food & slow 
   await page.getByPlaceholder(/Prefer relaxed pace/).fill(requests);
   await next();
   await page.getByPlaceholder('e.g. Ananya Sharma').fill(TRAVELLER.name);
-  await page.getByPlaceholder('name@example.com').fill(TRAVELLER.email);
+  await page.getByPlaceholder('name@example.com').fill(email);
   await page.getByPlaceholder('+91 98765 43210').fill(TRAVELLER.phone);
   await page.getByRole('checkbox').check();
 };

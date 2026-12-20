@@ -128,3 +128,22 @@ test('the contact form keeps the message after a failure and confirms a saved on
   await expect(page.getByText('Message Received')).toBeVisible();
   await expect(page.getByText('#TMT-123456')).toBeVisible();
 });
+
+test('the pulse around the WhatsApp button takes no clicks from the buttons near it', async ({ page }) => {
+  await page.goto('/plan-trip');
+  const link = page.getByRole('link', { name: /Chat with our Northeast Travel Expert/ });
+  await expect(link).toBeVisible();
+  // The pulse grows to twice the size of the button every second. Watch the space beside the button for longer than that
+  const hits = await link.evaluate(async (button) => {
+    const box = button.getBoundingClientRect();
+    const found = { beside: 0, button: 0 };
+    for (const end = performance.now() + 2500; performance.now() < end;) {
+      await new Promise(requestAnimationFrame);
+      if (button.contains(document.elementFromPoint(box.left - 12, box.top + box.height / 2))) found.beside += 1;
+      if (button.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2))) found.button += 1;
+    }
+    return found;
+  });
+  expect(hits.beside).toBe(0);
+  expect(hits.button).toBeGreaterThan(0);
+});

@@ -38,7 +38,7 @@ It saves one test enquiry. Never point it at a real database.
 
 | Variable | Purpose |
 |---|---|
-| `VITE_API_BASE_URL` | Backend address for a production build. Blank uses the same address as the site |
+| `VITE_API_BASE_URL` | Backend address for a production build. Blank uses the same address as the site. On Cloudflare Pages it is required: without it, or with a path or a slash at the end, the build stops |
 | `VITE_WHATSAPP_NUMBER` | Replaces the number in the contact details. Normally blank |
 | `VITE_ADMIN_ORIGIN` | Address of the admin panel that may show previews at `/preview`. Blank switches previews off |
 
