@@ -1,40 +1,18 @@
 /**
  * Centralized API Client
  * Configured with base URL from environment variable VITE_API_BASE_URL.
- * Supports token injection, structured error handling, timeouts, and cold-start tolerance.
+ * Structured error handling and timeouts. It sends no login: staff work in the separate admin panel.
  */
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 class ApiClient {
-  constructor() {
-    this.token = localStorage.getItem('tmt_admin_token') || null;
-  }
-
-  setToken(token) {
-    this.token = token;
-    if (token) {
-      localStorage.setItem('tmt_admin_token', token);
-    } else {
-      localStorage.removeItem('tmt_admin_token');
-    }
-  }
-
-  getToken() {
-    return this.token || localStorage.getItem('tmt_admin_token');
-  }
-
   async request(endpoint, options = {}) {
     const url = endpoint.startsWith('http') ? endpoint : `${BASE_URL}${endpoint}`;
     const headers = {
       'Content-Type': 'application/json',
       ...options.headers,
     };
-
-    const token = this.getToken();
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), options.timeout || 15000);
@@ -102,26 +80,6 @@ class ApiClient {
       method: 'POST',
       body: JSON.stringify(body),
     });
-  }
-
-  put(endpoint, body, options = {}) {
-    return this.request(endpoint, {
-      ...options,
-      method: 'PUT',
-      body: JSON.stringify(body),
-    });
-  }
-
-  patch(endpoint, body, options = {}) {
-    return this.request(endpoint, {
-      ...options,
-      method: 'PATCH',
-      body: JSON.stringify(body),
-    });
-  }
-
-  delete(endpoint, options = {}) {
-    return this.request(endpoint, { ...options, method: 'DELETE' });
   }
 }
 

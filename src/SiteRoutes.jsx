@@ -38,8 +38,8 @@ const PublicLayout = () => (
   </div>
 );
 
-/** Every page of the public website. "children" are further routes. */
-export const SiteRoutes = ({ children }) => {
+/** Every page of the public website. */
+export const SiteRoutes = () => {
   // Shows the new content everywhere, including links built outside components
   useSite();
   return (
@@ -60,7 +60,6 @@ export const SiteRoutes = ({ children }) => {
           <Route path="terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
-        {children}
       </Routes>
     </>
   );

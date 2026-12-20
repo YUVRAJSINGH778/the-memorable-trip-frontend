@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Shield, Heart } from 'lucide-react';
+import { Mail, Phone, MapPin, Heart } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { PhotoCreditsList } from './PhotoCredits';
 import { useSite } from '../../services/siteContent';
@@ -109,10 +109,6 @@ export const Footer = () => {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <Link to="/privacy-policy" className="hover:text-ivory transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-ivory transition-colors">Terms of Service</Link>
-            <Link to="/admin/login" className="hover:text-gold transition-colors flex items-center gap-1 text-ivory/40 hover:text-gold">
-              <Shield className="w-3 h-3" />
-              <span>Agency Portal</span>
-            </Link>
           </div>
         </div>
 

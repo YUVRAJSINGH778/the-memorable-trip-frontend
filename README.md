@@ -32,7 +32,7 @@ The tests block every other website, so they cannot send a real message.
 $env:E2E_FULL_STACK = "1"; $env:API_PROXY_TARGET = "http://localhost:8080"; npm run test:e2e -- --project=full-stack
 ```
 
-It saves one test enquiry. The sign-in test also needs `E2E_STAFF_EMAIL` and `E2E_STAFF_PASSWORD` of a test account in that database. Never point it at a real database.
+It saves one test enquiry. Never point it at a real database.
 
 ## Settings
 
@@ -40,6 +40,7 @@ It saves one test enquiry. The sign-in test also needs `E2E_STAFF_EMAIL` and `E2
 |---|---|
 | `VITE_API_BASE_URL` | Backend address for a production build. Blank uses the same address as the site |
 | `VITE_WHATSAPP_NUMBER` | Replaces the number in the contact details. Normally blank |
+| `VITE_ADMIN_ORIGIN` | Address of the admin panel that may show previews at `/preview`. Blank switches previews off |
 
 Anything starting with `VITE_` is visible to every visitor. Never put a secret there.
 

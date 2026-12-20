@@ -1,10 +1,8 @@
-import { test, expect, completeWizard, submitWizard, TRAVELLER } from './support';
+import { test, expect, completeWizard, submitWizard } from './support';
 
 // Runs only with E2E_FULL_STACK=1, against a backend that uses a temporary database.
-// The sign-in test also needs E2E_STAFF_EMAIL and E2E_STAFF_PASSWORD of a test account there.
+// Staff pages are tested in the admin-panel project.
 test.describe.configure({ mode: 'serial' });
-
-let reference;
 
 test('an enquiry whose reply is lost is saved once', async ({ page }) => {
   const replies = [];
@@ -22,8 +20,7 @@ test('an enquiry whose reply is lost is saved once', async ({ page }) => {
   await expect(page.getByText('Your Journey Plan Is In Motion!')).toBeVisible();
   expect(replies.map((r) => r.status)).toEqual([201, 200]);
   expect(replies[1].body).toEqual(replies[0].body);
-  reference = replies[0].body.reference;
-  await expect(page.getByText(`#${reference}`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`#${replies[0].body.reference}`, { exact: true })).toBeVisible();
 });
 
 test('pages use the content from the database', async ({ page }) => {
@@ -31,32 +28,4 @@ test('pages use the content from the database', async ({ page }) => {
   await page.goto('/destinations');
   for (const reply of await replies) expect(reply.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 2, name: 'Meghalaya' })).toBeVisible();
-});
-
-test('staff sign in, see the enquiry and change its status', async ({ page, request }) => {
-  const { E2E_STAFF_EMAIL: email, E2E_STAFF_PASSWORD: password } = process.env;
-  test.skip(!email || !password, 'No test account given');
-  await page.goto('/admin/login');
-  await page.locator('input[type=email]').fill(email);
-  await page.locator('input[type=password]').fill(password);
-  await page.locator('button[type=submit]').click();
-  await expect(page).toHaveURL('/admin/dashboard');
-
-  await page.goto('/admin/enquiries');
-  await page.getByPlaceholder(/Search by name/).fill(reference);
-  await page.keyboard.press('Enter');
-  const row = page.getByRole('row').filter({ hasText: reference });
-  await expect(row).toContainText(TRAVELLER.name);
-  const saved = page.waitForResponse((r) => r.url().endsWith('/status') && r.request().method() === 'PATCH');
-  await row.getByRole('combobox').selectOption('CONTACTED');
-  expect((await saved).status()).toBe(200);
-  await page.reload();
-  await expect(page.getByRole('row').filter({ hasText: reference }).getByRole('combobox')).toHaveValue('CONTACTED');
-
-  // Signing out also ends the login on the server
-  const token = await page.evaluate(() => localStorage.getItem('tmt_admin_token'));
-  const ended = page.waitForResponse('**/api/auth/logout');
-  await page.getByRole('button', { name: /sign out|log ?out/i }).first().click();
-  expect((await ended).status()).toBe(204);
-  expect((await request.get('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })).status()).toBe(401);
 });

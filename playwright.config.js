@@ -25,7 +25,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', testIgnore: FULL_STACK, use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', testIgnore: FULL_STACK, use: { ...devices['Desktop Firefox'] } },
+    // Recording a trace makes Firefox on Windows twice as slow, so long tests ran into the 30 second limit
+    { name: 'firefox', testIgnore: FULL_STACK, timeout: 60_000, use: { ...devices['Desktop Firefox'], trace: 'off' } },
     { name: 'android', testIgnore: FULL_STACK, use: { ...devices['Pixel 7'] } },
     // iPhone screen size and touch in Chromium. This is not Safari.
     { name: 'iphone-size', testIgnore: FULL_STACK, use: { ...devices['iPhone SE'], browserName: 'chromium' } },
