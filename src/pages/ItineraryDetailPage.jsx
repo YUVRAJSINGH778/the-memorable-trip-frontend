@@ -6,6 +6,12 @@ import {
 } from 'lucide-react';
 import itineraryService from '../services/itineraryService';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { shortDate } from '../utils/formatters';
+import DestinationImage from '../components/common/DestinationImage';
+import PackageDetails from '../components/common/PackageDetails';
+import PackagePrice from '../components/common/PackagePrice';
+import PhotoGallery from '../components/common/PhotoGallery';
+import { PhotoCredit } from '../components/common/PhotoCredits';
 
 export const ItineraryDetailPage = () => {
   const { slug } = useParams();
@@ -59,6 +65,10 @@ export const ItineraryDetailPage = () => {
           <span className="bg-forest px-3 py-1 rounded-full text-ivory/80">
             Region: {itinerary.destinationName}
           </span>
+          {itinerary.availability === 'SOLD_OUT' && <span className="bg-red-900 px-3 py-1 rounded-full text-ivory font-semibold">Sold out</span>}
+          {itinerary.availability === 'AVAILABLE' && <span className="bg-emerald-800 px-3 py-1 rounded-full text-ivory font-semibold">Available</span>}
+          {itinerary.availableFrom && <span className="bg-forest px-3 py-1 rounded-full text-ivory/80">From {shortDate(itinerary.availableFrom)}</span>}
+          {itinerary.availableUntil && <span className="bg-forest px-3 py-1 rounded-full text-ivory/80">Until {shortDate(itinerary.availableUntil)}</span>}
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-ivory mb-4 leading-tight">
@@ -67,6 +77,7 @@ export const ItineraryDetailPage = () => {
         <p className="text-base sm:text-lg text-ivory/80 leading-relaxed font-light mb-8 max-w-3xl">
           {itinerary.summary}
         </p>
+        <PackagePrice price={itinerary.price} className="text-2xl text-gold-light mb-8" />
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-forest-light/40">
@@ -88,6 +99,13 @@ export const ItineraryDetailPage = () => {
           </a>
         </div>
       </div>
+
+      {itinerary.heroImage && (
+        <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden bg-forest-dark">
+          <DestinationImage src={itinerary.heroImage} alt={itinerary.title} sizes="(min-width: 1024px) 960px, 100vw" className="w-full h-full object-cover" />
+          <PhotoCredit src={itinerary.heroImage} />
+        </div>
+      )}
 
       {/* Transparency / Sample Plan Notice */}
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3.5 text-xs sm:text-sm text-amber-900 leading-relaxed">
@@ -149,10 +167,18 @@ export const ItineraryDetailPage = () => {
               <p className="text-sm text-charcoal/80 leading-relaxed pl-11">
                 {day.description}
               </p>
+              {(day.stay || day.meals) && (
+                <p className="text-xs text-charcoal/80 pl-11 mt-3">
+                  {[day.stay && `Stay: ${day.stay}`, day.meals && `Meals: ${day.meals}`].filter(Boolean).join(' • ')}
+                </p>
+              )}
             </div>
           ))}
         </div>
       </div>
+
+      <PackageDetails item={itinerary} />
+      <PhotoGallery photos={itinerary.gallery} shown={[itinerary.heroImage]} heading="Pictures From This Route" />
 
       {/* Inclusions & Custom Quotation Note */}
       {itinerary.inclusionsNote && (

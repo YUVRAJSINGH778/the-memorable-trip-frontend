@@ -9,6 +9,8 @@ import itineraryService from '../services/itineraryService';
 import { buildWhatsAppUrl, getGeneralTripMessage } from '../utils/whatsapp';
 import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
+import PackagePrice from '../components/common/PackagePrice';
+import PhotoGallery from '../components/common/PhotoGallery';
 
 export const DestinationDetailPage = () => {
   const { slug } = useParams();
@@ -157,6 +159,8 @@ export const DestinationDetailPage = () => {
           </div>
         </div>
 
+        <PhotoGallery photos={destination.gallery} shown={[destination.heroImage, destination.cardImage]} heading={`${destination.name} in Pictures`} />
+
         {/* 3. PRACTICAL TRAVEL TIPS */}
         {destination.travelTips && destination.travelTips.length > 0 && (
           <div className="bg-white rounded-2xl p-8 border border-neutral-border shadow-soft">
@@ -198,6 +202,7 @@ export const DestinationDetailPage = () => {
                     <p className="text-xs text-charcoal/70 leading-relaxed mb-4">
                       {itin.summary}
                     </p>
+                    <PackagePrice price={itin.price} className="text-sm text-forest-dark mb-4" />
                   </div>
                   <div className="pt-4 border-t border-neutral-border flex items-center justify-between">
                     <Link to={`/itineraries/${itin.slug}`} className="text-xs font-semibold text-forest hover:text-gold">

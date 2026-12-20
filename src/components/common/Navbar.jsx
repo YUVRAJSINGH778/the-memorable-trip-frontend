@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Compass, MapPin, Calendar, Info, PhoneCall } from 'lucide-react';
+import { Menu, X, Compass, MapPin, Calendar, Info, PhoneCall, ChevronRight } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { useSite } from '../../services/siteContent';
+
+const ICONS = { '/destinations': MapPin, '/itineraries': Calendar, '/about': Info, '/contact': PhoneCall };
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,12 +24,7 @@ export const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const navLinks = [
-    { name: 'Destinations', href: '/destinations', icon: MapPin },
-    { name: 'Sample Itineraries', href: '/itineraries', icon: Calendar },
-    { name: 'About Us', href: '/about', icon: Info },
-    { name: 'Contact', href: '/contact', icon: PhoneCall },
-  ];
+  const navLinks = useSite().sections.navigation.links.map(({ label, to }) => ({ name: label, href: to, icon: ICONS[to] ?? ChevronRight }));
 
   const isActive = (path) => location.pathname === path;
 

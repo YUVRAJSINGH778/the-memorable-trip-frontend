@@ -31,6 +31,17 @@ export const SITE_CONTENT = {
       emergencySupport: 'Emergency on-trip WhatsApp support: 24/7',
       operationsCenter: 'Northeast Regional Operations & Dispatch Desk',
     },
+    // Only the pages of this website. "to" decides which page opens, "label" what visitors read.
+    navigation: {
+      links: [
+        { label: 'Destinations', to: '/destinations' },
+        { label: 'Sample Itineraries', to: '/itineraries' },
+        { label: 'About Us', to: '/about' },
+        { label: 'Contact', to: '/contact' },
+      ],
+    },
+    // Hidden while empty. Each link has a label and a url.
+    social: { links: [] },
     home: {
       approach: {
         eyebrow: 'A Different Way to Travel',

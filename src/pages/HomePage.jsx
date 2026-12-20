@@ -10,19 +10,28 @@ import { buildWhatsAppUrl, getGeneralTripMessage } from '../utils/whatsapp';
 import { useSite } from '../services/siteContent';
 import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
+import OfferList from '../components/common/OfferList';
+import PackagePrice from '../components/common/PackagePrice';
+import Stars from '../components/common/Stars';
+
+/** Once staff feature something, the homepage shows only that. Until then it shows everything. */
+const featuredOrAll = (items) => {
+  const featured = items.filter((item) => item.featured);
+  return featured.length ? featured : items;
+};
 
 const POINT_ICONS = [ShieldCheck, HeartHandshake, Sparkles, PhoneCall];
 
 export const HomePage = () => {
-  const { sections: { home }, banners, faqs, reviews } = useSite();
+  const { sections: { home }, banners, faqs, offers, reviews } = useSite();
   const hero = banners.find((banner) => banner.placement === 'home-hero') ?? banners[0];
   const [destinations, setDestinations] = useState([]);
   const [itineraries, setItineraries] = useState([]);
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
-    destinationService.getAllDestinations().then(setDestinations);
-    itineraryService.getAllItineraries().then(setItineraries);
+    destinationService.getAllDestinations().then((all) => setDestinations(featuredOrAll(all)));
+    itineraryService.getAllItineraries().then((all) => setItineraries(featuredOrAll(all)));
   }, []);
 
   const toggleFaq = (index) => {
@@ -91,6 +100,8 @@ export const HomePage = () => {
           </div>
         </div>
       </section>
+
+      <OfferList offers={offers} />
 
       {/* 2. THE THREE EXPERIENCES (HYBRID MODEL) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -253,6 +264,7 @@ export const HomePage = () => {
                 <p className="text-xs text-charcoal/70 mb-4 leading-relaxed line-clamp-3">
                   {itinerary.summary}
                 </p>
+                <PackagePrice price={itinerary.price} className="text-sm text-forest-dark mb-4" />
 
                 {/* Highlights list */}
                 <div className="space-y-1.5 mb-6">
@@ -376,9 +388,19 @@ export const HomePage = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {reviews.map((t) => (
                 <div key={t.id} className="bg-white p-6 rounded-2xl border border-neutral-border shadow-soft flex flex-col justify-between">
-                  <p className="text-sm text-charcoal/80 italic leading-relaxed mb-6">
-                    "{t.quote}"
-                  </p>
+                  <div className="mb-6 space-y-3">
+                    <Stars rating={t.rating} />
+                    <p className="text-sm text-charcoal/80 italic leading-relaxed">
+                      "{t.quote}"
+                    </p>
+                    {t.photos?.length > 0 && (
+                      <div className="flex gap-2">
+                        {t.photos.map((photo) => (
+                          <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" className="w-20 h-20 rounded-lg object-cover" />
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <div className="pt-4 border-t border-neutral-border">
                     <h4 className="font-semibold text-forest-dark text-sm">{t.author}</h4>
                     <p className="text-xs text-neutral-grey">{[t.location, t.tripType].filter(Boolean).join(' • ')}</p>

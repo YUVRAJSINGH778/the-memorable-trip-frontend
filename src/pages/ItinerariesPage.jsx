@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, ChevronRight, Info } from 'lucide-react';
 import itineraryService from '../services/itineraryService';
 import { useSite } from '../services/siteContent';
+import PackagePrice from '../components/common/PackagePrice';
 
 export const ItinerariesPage = () => {
   const page = useSite().sections.itinerariesPage;
@@ -58,6 +59,7 @@ export const ItinerariesPage = () => {
                 <p className="text-xs text-charcoal/70 mb-5 leading-relaxed line-clamp-3">
                   {itin.summary}
                 </p>
+                <PackagePrice price={itin.price} className="text-sm text-forest-dark mb-4" />
 
                 <div className="space-y-2 mb-6">
                   <span className="text-[11px] uppercase tracking-wider text-neutral-grey font-semibold block">Trip Highlights:</span>

@@ -7,7 +7,7 @@ import { useSite } from '../../services/siteContent';
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const { contact, footer } = useSite().sections;
+  const { contact, footer, social } = useSite().sections;
 
   return (
     <footer className="bg-forest-dark text-ivory/80 pt-16 pb-12 border-t border-forest-light/30">
@@ -92,6 +92,13 @@ export const Footer = () => {
                 <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" />
                 <span>{footer.operations}</span>
               </li>
+              {social.links.length > 0 && (
+                <li className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                  {social.links.map((link) => (
+                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">{link.label}</a>
+                  ))}
+                </li>
+              )}
             </ul>
           </div>
         </div>
