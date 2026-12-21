@@ -15,7 +15,7 @@ export const AboutPage = () => {
     <div className="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 pb-24">
       {/* Hero Narrative */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">{about.eyebrow}</span>
+        <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">{about.eyebrow}</span>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark">
           {about.heading}
         </h1>

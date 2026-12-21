@@ -1,1 +1,3 @@
-﻿/* /index.html 200
+# Pages are pre-rendered files (scripts/prerender.mjs). Unknown addresses get 404.html with status 404.
+# The admin panel's preview has no file of its own.
+/preview /index.html 200

@@ -2,13 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, ChevronRight, Info } from 'lucide-react';
 import itineraryService from '../services/itineraryService';
+import { prerendered } from '../services/prerendered';
 import { useSite } from '../services/siteContent';
 import PackagePrice from '../components/common/PackagePrice';
 
 export const ItinerariesPage = () => {
   const page = useSite().sections.itinerariesPage;
-  const [itineraries, setItineraries] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [itineraries, setItineraries] = useState(() => prerendered('itineraries') ?? []);
+  const [loading, setLoading] = useState(() => !prerendered('itineraries'));
 
   useEffect(() => {
     itineraryService.getAllItineraries()
@@ -20,7 +21,7 @@ export const ItinerariesPage = () => {
     <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       {/* Header */}
       <div className="max-w-3xl">
-        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">{page.eyebrow}</span>
+        <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">{page.eyebrow}</span>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark mt-2 mb-4">
           {page.heading}
         </h1>

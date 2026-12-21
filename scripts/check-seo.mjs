@@ -1,0 +1,66 @@
+/**
+ * Checks the built website (dist/) before it can be published: every address in the sitemap has its own page,
+ * each page has one H1, a unique title and description, a canonical address matching its own, valid structured data,
+ * sharing tags with an image that exists, and internal links that lead to real pages.
+ */
+import { readFile, access } from 'node:fs/promises';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const dist = join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'dist');
+const SITE = 'https://thememorabletrip.com';
+const problems = [];
+const fail = (message) => problems.push(message);
+const exists = (file) => access(join(dist, file)).then(() => true, () => false);
+const fileFor = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+
+const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (urls.length < 10) fail(`sitemap.xml lists only ${urls.length} addresses`);
+if (!(await readFile(join(dist, 'robots.txt'), 'utf8')).includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt does not name the sitemap');
+if (!(await exists('og-image.jpg'))) fail('og-image.jpg is missing');
+if (!(await exists('404.html'))) fail('404.html is missing');
+
+const titles = new Map();
+const descriptions = new Map();
+const links = new Set();
+for (const url of urls) {
+  const path = url.slice(SITE.length) || '/';
+  const file = fileFor(path);
+  if (!(await exists(file))) { fail(`${url}: no page file ${file}`); continue; }
+  const html = await readFile(join(dist, file), 'utf8');
+  const one = (pattern) => html.match(pattern)?.[1];
+  const title = one(/<title>([^<]+)<\/title>/);
+  const description = one(/<meta name="description" content="([^"]+)"/);
+  const canonical = one(/<link rel="canonical" href="([^"]+)"/);
+  if (!title) fail(`${url}: no title`);
+  if (titles.has(title)) fail(`${url}: same title as ${titles.get(title)}`);
+  titles.set(title, url);
+  if (!description || description.length < 50) fail(`${url}: description missing or short`);
+  if (descriptions.has(description)) fail(`${url}: same description as ${descriptions.get(description)}`);
+  descriptions.set(description, url);
+  if (canonical !== url) fail(`${url}: canonical is ${canonical}`);
+  if (/<meta name="robots" content="noindex/.test(html)) fail(`${url}: in the sitemap but marked noindex`);
+  const h1 = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) fail(`${url}: ${h1} H1 headings`);
+  for (const tag of ['og:title', 'og:description', 'og:image', 'og:url']) if (!html.includes(`property="${tag}"`)) fail(`${url}: no ${tag}`);
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const data = JSON.parse(json);
+      if (data['@context'] !== 'https://schema.org' || !data['@type']) fail(`${url}: structured data without @context or @type`);
+    } catch { fail(`${url}: structured data is not valid JSON`); }
+  }
+  const body = html.slice(html.indexOf('<div id="root">'));
+  if (body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').length < 400) fail(`${url}: little visible text in the HTML`);
+  for (const [, href] of body.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) links.add(href.replace(/\/+$/, '') || '/');
+  for (const [, alt] of body.matchAll(/<img [^>]*?alt="([^"]*)"/g)) if (!alt.trim()) fail(`${url}: an image without alt text`);
+}
+for (const link of links) {
+  if (!(await exists(fileFor(link))) && !(await exists(link.slice(1)))) fail(`internal link ${link} leads to no page`);
+}
+
+if (problems.length) {
+  console.error(`SEO check failed:\n- ${problems.join('\n- ')}`);
+  process.exit(1);
+}
+console.log(`SEO check passed: ${urls.length} pages, ${links.size} internal links`);

@@ -27,3 +27,4 @@ blob-report/
 *.xlsx
 scratch/
 tmp/
+dist-ssr/
