@@ -36,3 +36,9 @@
 .text-shadow-hero {
   text-shadow: 0 2px 10px rgba(16, 45, 39, 0.6);
 }
+
+/* Sections below the first screen are laid out only when scrolled near, so slow phones show the page sooner */
+.below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}

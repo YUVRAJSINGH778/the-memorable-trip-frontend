@@ -24,6 +24,8 @@ export default {
           light: '#DEC48F',
           dark: '#A6874E',
           accent: '#B89758',
+          // Small text on light backgrounds: 4.8:1 contrast on ivory (WCAG AA)
+          text: '#86672C',
         },
         charcoal: {
           DEFAULT: '#252A28',

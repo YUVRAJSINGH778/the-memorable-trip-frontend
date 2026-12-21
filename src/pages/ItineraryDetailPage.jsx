@@ -159,7 +159,7 @@ export const ItineraryDetailPage = () => {
       {/* Day by Day Detailed Timeline */}
       <div className="space-y-6">
         <div className="border-b border-neutral-border pb-4">
-          <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">Suggested Daily Rhythm</span>
+          <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">Suggested Daily Rhythm</span>
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mt-1">
             Day-by-Day Experience
           </h2>

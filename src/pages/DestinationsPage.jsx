@@ -21,7 +21,7 @@ export const DestinationsPage = () => {
     <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       {/* Editorial Header */}
       <div className="max-w-3xl">
-        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">{page.eyebrow}</span>
+        <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">{page.eyebrow}</span>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark mt-2 mb-4">
           {page.heading}
         </h1>
@@ -53,7 +53,7 @@ export const DestinationsPage = () => {
                   <h2 className="text-2xl font-serif font-bold text-forest-dark mb-1 group-hover:text-forest transition-colors">
                     {dest.name}
                   </h2>
-                  <p className="text-xs text-gold-accent font-medium mb-3 italic">
+                  <p className="text-xs text-gold-text font-medium mb-3 italic">
                     {dest.tagline}
                   </p>
                   <p className="text-sm text-charcoal/70 mb-4 line-clamp-3 leading-relaxed">

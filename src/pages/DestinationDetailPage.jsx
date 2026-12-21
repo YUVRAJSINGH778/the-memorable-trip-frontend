@@ -77,6 +77,7 @@ export const DestinationDetailPage = () => {
           alt={destination.name}
           sizes="100vw"
           loading="eager"
+            priority
           className="absolute inset-0 w-full h-full object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/50 to-forest-dark/70" />
@@ -123,7 +124,7 @@ export const DestinationDetailPage = () => {
         {/* 2. OVERVIEW & GALLERY */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-6">
-            <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">Destination Overview</span>
+            <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">Destination Overview</span>
             <h2 className="text-3xl font-serif font-bold text-forest-dark">
               Immerse in {destination.name}
             </h2>
@@ -177,7 +178,7 @@ export const DestinationDetailPage = () => {
         {destination.travelTips && destination.travelTips.length > 0 && (
           <div className="bg-white rounded-2xl p-8 border border-neutral-border shadow-soft">
             <div className="flex items-center gap-2 text-forest-dark mb-4">
-              <AlertTriangle className="w-5 h-5 text-gold-accent" />
+              <AlertTriangle className="w-5 h-5 text-gold-text" />
               <h3 className="text-xl font-serif font-bold">Practical Advice for Travelers</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -195,7 +196,7 @@ export const DestinationDetailPage = () => {
         {relatedItineraries.length > 0 && (
           <div className="space-y-6">
             <div>
-              <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">Planning Blueprints</span>
+              <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">Planning Blueprints</span>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mt-1">
                 Sample Itineraries Featuring {destination.name}
               </h3>

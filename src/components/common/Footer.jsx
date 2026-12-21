@@ -11,7 +11,7 @@ export const Footer = () => {
   const { contact, footer, social } = useSite().sections;
 
   return (
-    <footer className="bg-forest-dark text-ivory/80 pt-16 pb-12 border-t border-forest-light/30">
+    <footer className="below-fold bg-forest-dark text-ivory/80 pt-16 pb-12 border-t border-forest-light/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* The last column may grow, so that the email address never sticks out */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(min-content,1fr)] gap-10 pb-12 border-b border-forest-light/30">
@@ -30,7 +30,7 @@ export const Footer = () => {
 
           {/* Northeast Destinations */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.destinationsHeading}</h4>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.destinationsHeading}</h3>
             <ul className="space-y-2 text-sm">
               {footer.destinationLinks.map((link) => (
                 <li key={link.to}>
@@ -49,7 +49,7 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.travelHeading}</h4>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.travelHeading}</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/plan-trip" className="hover:text-gold transition-colors font-medium text-ivory">
@@ -76,7 +76,7 @@ export const Footer = () => {
 
           {/* Contact Details */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.contactHeading}</h4>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-gold">{footer.contactHeading}</h3>
             <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold shrink-0" />

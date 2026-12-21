@@ -15,7 +15,7 @@ export const PlanTripPage = () => {
     <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-24">
       {/* Editorial Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <span className="text-xs uppercase tracking-widest text-gold-accent font-semibold">{page.eyebrow}</span>
+        <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">{page.eyebrow}</span>
         <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark mt-2 mb-4">
           {page.heading}
         </h1>

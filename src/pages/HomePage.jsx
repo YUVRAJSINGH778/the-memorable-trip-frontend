@@ -48,6 +48,7 @@ export const HomePage = () => {
           src={hero.image}
           sizes="100vw"
           loading="eager"
+          priority
           className="absolute inset-0 w-full h-full object-cover opacity-40 transform scale-105 transition-transform duration-10000 hover:scale-100"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/60 to-forest-dark/80" />
@@ -105,9 +106,9 @@ export const HomePage = () => {
       <OfferList offers={offers} />
 
       {/* 2. THE THREE EXPERIENCES (HYBRID MODEL) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="below-fold max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.approach.eyebrow}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.approach.eyebrow}</span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
             {home.approach.heading}
           </h2>
@@ -170,11 +171,11 @@ export const HomePage = () => {
       </section>
 
       {/* 3. DESTINATION SHOWCASE */}
-      <section className="bg-ivory-subtle py-16 border-y border-neutral-border/60">
+      <section className="below-fold bg-ivory-subtle py-16 border-y border-neutral-border/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.destinations.eyebrow}</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.destinations.eyebrow}</span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
                 {home.destinations.heading}
               </h2>
@@ -205,7 +206,7 @@ export const HomePage = () => {
                     <h3 className="text-2xl font-serif font-bold text-forest-dark mb-1 group-hover:text-forest transition-colors">
                       {dest.name}
                     </h3>
-                    <p className="text-xs text-gold-accent font-medium mb-3 italic">
+                    <p className="text-xs text-gold-text font-medium mb-3 italic">
                       {dest.tagline}
                     </p>
                     <p className="text-sm text-charcoal/70 line-clamp-3 mb-4 leading-relaxed">
@@ -235,9 +236,9 @@ export const HomePage = () => {
       </section>
 
       {/* 4. SAMPLE ITINERARIES INSPIRATION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="below-fold max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.itineraries.eyebrow}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.itineraries.eyebrow}</span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
             {home.itineraries.heading}
           </h2>
@@ -298,7 +299,7 @@ export const HomePage = () => {
       </section>
 
       {/* 5. WHY CHOOSE THE MEMORABLE TRIP */}
-      <section className="bg-forest-dark text-ivory py-20 border-y border-forest-light/40">
+      <section className="below-fold bg-forest-dark text-ivory py-20 border-y border-forest-light/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -340,7 +341,7 @@ export const HomePage = () => {
                   TMT
                 </div>
                 <div>
-                  <h4 className="font-semibold text-ivory text-sm">{home.philosophy.quoteName}</h4>
+                  <p className="font-semibold text-ivory text-sm">{home.philosophy.quoteName}</p>
                   <p className="text-xs text-gold-light">{home.philosophy.quoteRole}</p>
                 </div>
               </div>
@@ -350,9 +351,9 @@ export const HomePage = () => {
       </section>
 
       {/* 6. HOW THE PLANNING PROCESS WORKS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="below-fold max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.process.eyebrow}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.process.eyebrow}</span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
             {home.process.heading}
           </h2>
@@ -377,10 +378,10 @@ export const HomePage = () => {
 
       {/* 7. TESTIMONIALS: shown only when confirmed entries exist */}
       {reviews.length > 0 && (
-        <section className="bg-ivory-subtle py-16 border-y border-neutral-border/60">
+        <section className="below-fold bg-ivory-subtle py-16 border-y border-neutral-border/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.reviews.eyebrow}</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.reviews.eyebrow}</span>
               <h2 className="text-3xl font-serif font-bold text-forest-dark mt-2">
                 {home.reviews.heading}
               </h2>
@@ -403,7 +404,7 @@ export const HomePage = () => {
                     )}
                   </div>
                   <div className="pt-4 border-t border-neutral-border">
-                    <h4 className="font-semibold text-forest-dark text-sm">{t.author}</h4>
+                    <p className="font-semibold text-forest-dark text-sm">{t.author}</p>
                     <p className="text-xs text-neutral-grey">{[t.location, t.tripType].filter(Boolean).join(' • ')}</p>
                   </div>
                 </div>
@@ -414,9 +415,9 @@ export const HomePage = () => {
       )}
 
       {/* 8. FAQS ACCORDION */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="below-fold max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-accent">{home.faqs.eyebrow}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.faqs.eyebrow}</span>
           <h2 className="text-3xl font-serif font-bold text-forest-dark mt-2">
             {home.faqs.heading}
           </h2>
@@ -449,7 +450,7 @@ export const HomePage = () => {
       </section>
 
       {/* 9. BOTTOM CTA CONVERSION BANNER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="below-fold max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-forest-dark rounded-3xl p-8 sm:p-14 text-center text-ivory shadow-elevated border border-gold/40 relative overflow-hidden">
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
             <span className="text-xs uppercase tracking-widest text-gold font-semibold">{home.closing.eyebrow}</span>
