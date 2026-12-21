@@ -2,9 +2,18 @@ import { useSyncExternalStore } from 'react';
 import apiClient from './apiClient';
 import { SITE_CONTENT } from '../data/siteContent.js';
 import { sitePreview } from './preview';
+import { prerendered } from './prerendered';
 
-let published = SITE_CONTENT;
-let current = SITE_CONTENT;
+/** The backend's content over the built-in one. A section that is unpublished or missing keeps its built-in text, so no page breaks. */
+export const mergeSite = (site) => ({
+  ...SITE_CONTENT,
+  ...site,
+  sections: { ...SITE_CONTENT.sections, ...site.sections },
+  banners: site.banners?.length ? site.banners : SITE_CONTENT.banners,
+});
+
+let published = prerendered('site') ?? SITE_CONTENT;
+let current = published;
 const listeners = new Set();
 
 const subscribe = (listener) => {
@@ -16,7 +25,13 @@ const subscribe = (listener) => {
 export const getSite = () => current;
 
 /** The same content, rendering the component again when the backend's version arrives. */
-export const useSite = () => useSyncExternalStore(subscribe, getSite);
+export const useSite = () => useSyncExternalStore(subscribe, getSite, getSite);
+
+/** Used by the pre-renderer: the content one page is built with. */
+export const primeSite = (site) => {
+  published = site;
+  current = site;
+};
 
 /** Shows the published content, with the admin panel's preview if there is one. */
 export const refreshSite = () => {
@@ -29,13 +44,7 @@ export const loadSite = async () => {
   try {
     const site = await apiClient.get('/api/public/site');
     if (!site?.sections) return;
-    published = {
-      ...SITE_CONTENT,
-      ...site,
-      // A section that is unpublished or missing falls back to its built-in text, so no page breaks
-      sections: { ...SITE_CONTENT.sections, ...site.sections },
-      banners: site.banners?.length ? site.banners : SITE_CONTENT.banners,
-    };
+    published = mergeSite(site);
     refreshSite();
   } catch (err) {
     console.warn('Backend unavailable, showing the built-in content:', err.message);

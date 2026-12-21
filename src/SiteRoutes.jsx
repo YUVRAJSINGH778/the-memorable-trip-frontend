@@ -18,6 +18,9 @@ import ReviewPage from './pages/ReviewPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ConsentBanner from './analytics/ConsentBanner';
+import { staticMeta } from './seo/meta';
+import { useDocumentMeta } from './seo/useDocumentMeta';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -27,6 +30,18 @@ function ScrollToTop() {
   return null;
 }
 
+/** Pages with their own address keep their own title and description. Destination and itinerary pages set theirs. */
+function RouteMeta() {
+  const { pathname } = useLocation();
+  const site = useSite();
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const detail = /^\/(destinations|itineraries)\/[^/]+$/.test(path);
+  useDocumentMeta(detail ? null : staticMeta(KNOWN.has(path) ? path : '*', site));
+  return null;
+}
+
+const KNOWN = new Set(['/', '/destinations', '/itineraries', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms']);
+
 const PublicLayout = () => (
   <div className="flex flex-col min-h-screen">
     <Navbar />
@@ -35,6 +50,7 @@ const PublicLayout = () => (
     </main>
     <Footer />
     <WhatsAppButton />
+    <ConsentBanner />
   </div>
 );
 
@@ -45,6 +61,7 @@ export const SiteRoutes = () => {
   return (
     <>
       <ScrollToTop />
+      <RouteMeta />
       <Routes>
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<HomePage />} />

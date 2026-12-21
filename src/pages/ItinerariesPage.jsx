@@ -2,13 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, ChevronRight, Info } from 'lucide-react';
 import itineraryService from '../services/itineraryService';
+import { prerendered } from '../services/prerendered';
 import { useSite } from '../services/siteContent';
 import PackagePrice from '../components/common/PackagePrice';
 
 export const ItinerariesPage = () => {
   const page = useSite().sections.itinerariesPage;
-  const [itineraries, setItineraries] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [itineraries, setItineraries] = useState(() => prerendered('itineraries') ?? []);
+  const [loading, setLoading] = useState(() => !prerendered('itineraries'));
 
   useEffect(() => {
     itineraryService.getAllItineraries()

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { trackLead } from '../analytics/analytics';
 import { Mail, Phone, MapPin, MessageCircle, Clock, Send, CheckCircle } from 'lucide-react';
 import enquiryService from '../services/enquiryService';
 import { buildWhatsAppUrl, getGeneralTripMessage, getEnquiryFallbackMessage } from '../utils/whatsapp';
@@ -43,6 +44,7 @@ export const ContactPage = () => {
       setKeepDraft(false);
       clearDraft(DRAFT_KEY);
       setStatus({ submitting: false, success: true, error: null, reference: saved.reference });
+      trackLead(window.location.pathname);
       setFormData(EMPTY_FORM);
     } catch (err) {
       setKeepDraft(true);

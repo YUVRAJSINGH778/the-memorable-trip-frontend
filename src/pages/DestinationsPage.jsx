@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { MapPin, Calendar, Compass, ChevronRight } from 'lucide-react';
 import destinationService from '../services/destinationService';
 import { useSite } from '../services/siteContent';
+import { prerendered } from '../services/prerendered';
 import DestinationImage from '../components/common/DestinationImage';
 
 export const DestinationsPage = () => {
   const page = useSite().sections.destinationsPage;
-  const [destinations, setDestinations] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [destinations, setDestinations] = useState(() => prerendered('destinations') ?? []);
+  const [loading, setLoading] = useState(() => !prerendered('destinations'));
 
   useEffect(() => {
     destinationService.getAllDestinations()

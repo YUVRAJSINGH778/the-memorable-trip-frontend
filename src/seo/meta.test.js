@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { clip, destinationMeta, headTags, itineraryMeta, staticMeta } from './meta';
+import { DESTINATIONS_DATA, SAMPLE_ITINERARIES_DATA } from '../data/mockData';
+import { SITE_CONTENT } from '../data/siteContent';
+
+const PATHS = ['/', '/destinations', '/itineraries', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms'];
+
+describe('page metadata', () => {
+  const all = [...PATHS.map((path) => staticMeta(path, SITE_CONTENT)), ...DESTINATIONS_DATA.map(destinationMeta), ...SAMPLE_ITINERARIES_DATA.map(itineraryMeta)];
+
+  it('gives every page its own title and description', () => {
+    expect(new Set(all.map((meta) => meta.title)).size).toBe(all.length);
+    expect(new Set(all.map((meta) => meta.description)).size).toBe(all.length);
+    all.forEach((meta) => {
+      expect(meta.description.length).toBeGreaterThan(50);
+      expect(meta.description.length).toBeLessThanOrEqual(160);
+    });
+  });
+
+  it('points canonical addresses at the main domain without a trailing slash', () => {
+    all.forEach((meta) => expect(meta.canonical).toMatch(/^https:\/\/thememorabletrip\.com(\/|\/[a-z0-9/-]+[a-z0-9])$/));
+  });
+
+  it('keeps the review form and unknown pages out of search results', () => {
+    expect(staticMeta('/review').noindex).toBe(true);
+    expect(staticMeta('*').noindex).toBe(true);
+    expect(staticMeta('*').canonical).toBeNull();
+  });
+
+  it('describes only genuine business facts: no ratings, prices or addresses', () => {
+    const text = JSON.stringify(all.flatMap((meta) => meta.jsonLd));
+    ['"aggregateRating":', '"review":', '"offers":', '"priceRange":', '"address":'].forEach((word) => expect(text).not.toContain(word));
+  });
+
+  it('escapes text inside the head', () => {
+    const html = headTags({ ...staticMeta('/'), title: 'A "quoted" <b>title</b>', jsonLd: [{ name: '</script><script>alert(1)</script>' }] });
+    expect(html).toContain('A &quot;quoted&quot; &lt;b&gt;title&lt;/b&gt;');
+    expect(html).not.toContain('</script><script>');
+  });
+
+  it('shortens long descriptions at a word', () => {
+    expect(clip('word '.repeat(60), 40)).toMatch(/^(word ){6}word…$/);
+  });
+});

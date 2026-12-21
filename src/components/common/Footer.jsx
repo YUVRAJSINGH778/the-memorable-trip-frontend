@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { analyticsAvailable, reopenConsent } from '../../analytics/analytics';
 import { Mail, Phone, MapPin, Heart } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { PhotoCreditsList } from './PhotoCredits';
@@ -110,6 +111,9 @@ export const Footer = () => {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <Link to="/privacy-policy" className="hover:text-ivory transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-ivory transition-colors">Terms of Service</Link>
+            {analyticsAvailable() && (
+              <button type="button" onClick={reopenConsent} className="hover:text-ivory transition-colors">Cookie settings</button>
+            )}
           </div>
         </div>
 

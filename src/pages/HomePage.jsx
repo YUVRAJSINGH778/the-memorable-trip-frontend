@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import destinationService from '../services/destinationService';
 import itineraryService from '../services/itineraryService';
+import { prerendered } from '../services/prerendered';
 import { buildWhatsAppUrl, getGeneralTripMessage } from '../utils/whatsapp';
 import { useSite } from '../services/siteContent';
 import DestinationImage from '../components/common/DestinationImage';
@@ -25,8 +26,8 @@ const POINT_ICONS = [ShieldCheck, HeartHandshake, Sparkles, PhoneCall];
 export const HomePage = () => {
   const { sections: { home }, banners, faqs, offers, reviews } = useSite();
   const hero = banners.find((banner) => banner.placement === 'home-hero') ?? banners[0];
-  const [destinations, setDestinations] = useState([]);
-  const [itineraries, setItineraries] = useState([]);
+  const [destinations, setDestinations] = useState(() => featuredOrAll(prerendered('destinations') ?? []));
+  const [itineraries, setItineraries] = useState(() => featuredOrAll(prerendered('itineraries') ?? []));
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {

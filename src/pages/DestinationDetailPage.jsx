@@ -11,17 +11,26 @@ import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
 import PackagePrice from '../components/common/PackagePrice';
 import PhotoGallery from '../components/common/PhotoGallery';
+import { prerendered } from '../services/prerendered';
+import { track } from '../analytics/analytics';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { destinationMeta, staticMeta } from '../seo/meta';
+
+/** Sample itineraries for a destination */
+export const relatedTo = (slug, itineraries) => itineraries.filter((i) =>
+  i.destinationSlug === slug || (slug === 'assam-guwahati' && i.destinationSlug?.includes('assam')));
 
 export const DestinationDetailPage = () => {
   const { slug } = useParams();
-  const [destination, setDestination] = useState(null);
-  const [relatedItineraries, setRelatedItineraries] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [destination, setDestination] = useState(() => prerendered(`destination:${slug}`) ?? null);
+  const [relatedItineraries, setRelatedItineraries] = useState(() => relatedTo(slug, prerendered('itineraries') ?? []));
+  const [loading, setLoading] = useState(() => !prerendered(`destination:${slug}`));
   const [error, setError] = useState(null);
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
+    // A page that arrived pre-rendered keeps showing while the current version loads
+    if (destination?.slug !== slug) setLoading(true);
     destinationService.getDestinationBySlug(slug)
       .then(dest => {
         setDestination(dest);
@@ -29,14 +38,17 @@ export const DestinationDetailPage = () => {
       })
       .then(allItins => {
         // Find itineraries matching destination
-        const related = allItins.filter(i => 
-          i.destinationSlug === slug || (slug === 'assam-guwahati' && i.destinationSlug?.includes('assam'))
-        );
-        setRelatedItineraries(related);
+        setRelatedItineraries(relatedTo(slug, allItins));
       })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   }, [slug]);
+
+  const shown = !loading && !error && destination ? destination.slug : null;
+  useEffect(() => {
+    if (shown) track('view_destination', { destination: shown });
+  }, [shown]);
+  useDocumentMeta(loading ? null : destination && !error ? destinationMeta(destination) : staticMeta('*'));
 
   if (loading) {
     return <div className="py-24 text-center text-neutral-grey">Loading destination details...</div>;

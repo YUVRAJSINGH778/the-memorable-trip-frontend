@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { trackLead } from '../../analytics/analytics';
 import { 
   Compass, Calendar, Users, DollarSign, Sliders, Send, 
   CheckCircle, ArrowRight, ArrowLeft, AlertCircle, Phone, MessageSquare, Mail 
@@ -233,6 +234,7 @@ export const TripWizard = ({ initialDestination = '' }) => {
       setKeepDraft(false);
       clearDraft(DRAFT_KEY);
       setSubmissionResult(result);
+      trackLead(payload.sourcePage);
     } catch (err) {
       setKeepDraft(true);
       setErrors({ form: err.message });

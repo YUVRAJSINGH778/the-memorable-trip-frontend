@@ -12,20 +12,32 @@ import PackageDetails from '../components/common/PackageDetails';
 import PackagePrice from '../components/common/PackagePrice';
 import PhotoGallery from '../components/common/PhotoGallery';
 import { PhotoCredit } from '../components/common/PhotoCredits';
+import { prerendered } from '../services/prerendered';
+import { track } from '../analytics/analytics';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { itineraryMeta, staticMeta } from '../seo/meta';
 
 export const ItineraryDetailPage = () => {
   const { slug } = useParams();
-  const [itinerary, setItinerary] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [itinerary, setItinerary] = useState(() => prerendered(`itinerary:${slug}`) ?? null);
+  const [loading, setLoading] = useState(() => !prerendered(`itinerary:${slug}`));
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
+    // A page that arrived pre-rendered keeps showing while the current version loads
+    if (itinerary?.slug !== slug) setLoading(true);
     itineraryService.getItineraryBySlug(slug)
       .then(data => setItinerary(data))
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   }, [slug]);
+
+  const shown = !loading && !error && itinerary ? itinerary.slug : null;
+  useEffect(() => {
+    if (shown) track('view_package', { package: shown, destination: itinerary?.destinationSlug });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
+  useDocumentMeta(loading ? null : itinerary && !error ? itineraryMeta(itinerary) : staticMeta('*'));
 
   if (loading) {
     return <div className="py-24 text-center text-neutral-grey">Loading sample itinerary details...</div>;

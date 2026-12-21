@@ -205,7 +205,7 @@ export const SITE_CONTENT = {
     privacyPolicy: {
       badge: 'Draft Policy • Subject to Agency Owner Legal Sign-Off',
       heading: 'Privacy Policy',
-      updated: 'Last Updated: October 2026',
+      updated: 'Last Updated: December 2026',
       email: 'privacy@thememorabletrip.com',
       sections: [
         {
@@ -244,10 +244,18 @@ export const SITE_CONTENT = {
           heading: '4. Third-Party Sharing',
           blocks: [
             { text: 'We do not sell, rent, or trade your contact information to external advertisers. Details are shared solely with operational service partners (e.g., vetted hotel properties or registered hill chauffeurs) strictly as required to execute confirmed travel reservations.' },
+            { text: 'Our website runs on service providers that store or transmit your enquiry on our behalf: website hosting (Cloudflare), the application and database (Render and Neon), and email delivery (Resend and Zoho Mail). They may not use your details for their own purposes.' },
           ],
         },
         {
-          heading: '5. Contact & Privacy Requests',
+          heading: '5. Cookies & Analytics',
+          blocks: [
+            { text: 'The website works without cookies. If you choose Accept in the cookie notice, Google Analytics sets cookies that tell us which pages are visited, which kind of enquiry is sent (for example, a package or a custom trip) and whether the WhatsApp, phone or email buttons are used. Your name, phone number, email address and messages are never sent to Google Analytics, and advertising features are switched off.' },
+            { text: 'If you choose Decline, no analytics cookies are set. You can change your choice at any time through Cookie settings at the bottom of every page.' },
+          ],
+        },
+        {
+          heading: '6. Contact & Privacy Requests',
           blocks: [
             { text: 'If you have questions about your data or wish to have your submitted enquiry removed from our planning database, contact us at {email}.' },
           ],
