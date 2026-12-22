@@ -169,6 +169,52 @@ export const itineraryMeta = (itinerary) => {
   });
 };
 
+/** The list of guides. Without published guides it is kept out of search results. */
+export const guidesIndexMeta = (guides = []) => page('/guides', 'Northeast India Travel Guides: Meghalaya, Assam & Sikkim | The Memorable Trip',
+  'Practical travel guides for Meghalaya, Assam and Sikkim: when to go, how to get there, permits, and what to expect, from the team that plans trips there.',
+  {
+    noindex: guides.length === 0,
+    jsonLd: [
+      crumbs([['Home', '/'], ['Travel Guides', '/guides']]),
+      ...(guides.length
+        ? [{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          itemListElement: guides.map((guide, index) => ({ '@type': 'ListItem', position: index + 1, url: `${SITE_URL}/guides/${guide.slug}`, name: guide.title })),
+        }]
+        : []),
+    ],
+  });
+
+export const guideMeta = (guide) => {
+  const path = `/guides/${guide.slug}`;
+  const title = guide.seoTitle ? `${guide.seoTitle}${guide.seoTitle.includes(BRAND) ? '' : ` | ${BRAND}`}` : `${guide.title} | ${BRAND}`;
+  const image = absolute(guide.heroImage);
+  const team = !guide.author || guide.author === 'The Memorable Trip team';
+  return page(path, title, guide.seoDescription || guide.summary, {
+    canonical: guide.canonicalUrl || `${SITE_URL}${path}`,
+    image,
+    type: 'article',
+    article: { published: guide.publishedAt, modified: guide.updatedAt },
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: clip(guide.title, 110),
+        description: clip(guide.seoDescription || guide.summary, 300),
+        image: [image],
+        ...(guide.publishedAt ? { datePublished: guide.publishedAt } : {}),
+        ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}),
+        author: team ? { '@id': `${SITE_URL}/#organization` } : { '@type': 'Person', name: guide.author },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: `${SITE_URL}${path}`,
+        ...(guide.destinations?.length ? { about: guide.destinations.map((d) => ({ '@type': 'TouristDestination', name: d.name, url: `${SITE_URL}/destinations/${d.slug}` })) } : {}),
+      },
+      crumbs([['Home', '/'], ['Travel Guides', '/guides'], [guide.title, path]]),
+    ],
+  });
+};
+
 /** The tags inside <head> for one page, as HTML. Values are escaped. */
 export const headTags = (meta) => {
   const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -185,6 +231,8 @@ export const headTags = (meta) => {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     meta.canonical ? `<meta property="og:url" content="${esc(meta.canonical)}" />` : '',
     `<meta property="og:image" content="${esc(meta.image)}" />`,
+    meta.article?.published ? `<meta property="article:published_time" content="${esc(meta.article.published)}" />` : '',
+    meta.article?.modified ? `<meta property="article:modified_time" content="${esc(meta.article.modified)}" />` : '',
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
