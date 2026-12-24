@@ -21,12 +21,14 @@ export const GuideDetailPage = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let active = true;
     if (guide?.slug !== slug) setLoading(true);
     setError(null);
     guideService.getGuideBySlug(slug)
-      .then(setGuide)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then(data => active && setGuide(data))
+      .catch((err) => active && setError(err.message))
+      .finally(() => active && setLoading(false));
+    return () => { active = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
@@ -91,7 +93,7 @@ export const GuideDetailPage = () => {
 
         {guide.heroImage && (
           <figure className="relative h-64 sm:h-[26rem] rounded-3xl overflow-hidden bg-forest-dark mb-10">
-            <DestinationImage src={guide.heroImage} alt={guide.heroAlt || ''} priority sizes="(min-width: 1024px) 896px, 100vw" className="w-full h-full object-cover" />
+            <DestinationImage src={guide.heroImage} alt={guide.heroAlt || guide.title} loading="eager" priority sizes="(min-width: 1024px) 896px, 100vw" className="w-full h-full object-cover" />
             <PhotoCredit src={guide.heroImage} />
           </figure>
         )}
@@ -125,7 +127,7 @@ export const GuideDetailPage = () => {
             {guide.destinations?.map((d) => (
               <Link key={`d-${d.slug}`} to={`/destinations/${d.slug}`} className="group flex items-center gap-4 bg-white rounded-2xl border border-neutral-border p-4 shadow-soft hover:border-gold">
                 <div className="h-16 w-16 shrink-0 rounded-xl overflow-hidden bg-forest-dark">
-                  {d.image && <DestinationImage src={d.image} alt="" sizes="64px" className="w-full h-full object-cover" />}
+                  {d.image && <DestinationImage src={d.image} alt={d.name} sizes="64px" className="w-full h-full object-cover" />}
                 </div>
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-gold-text font-bold inline-flex items-center gap-1"><MapPin size={11} aria-hidden="true" /> Destination</p>
@@ -136,7 +138,7 @@ export const GuideDetailPage = () => {
             {guide.packages?.map((p) => (
               <Link key={`p-${p.slug}`} to={`/itineraries/${p.slug}`} className="group flex items-center gap-4 bg-white rounded-2xl border border-neutral-border p-4 shadow-soft hover:border-gold">
                 <div className="h-16 w-16 shrink-0 rounded-xl overflow-hidden bg-forest-dark">
-                  {p.image && <DestinationImage src={p.image} alt="" sizes="64px" className="w-full h-full object-cover" />}
+                  {p.image && <DestinationImage src={p.image} alt={p.title} sizes="64px" className="w-full h-full object-cover" />}
                 </div>
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-gold-text font-bold">Sample itinerary{p.suggestedDuration ? ` · ${p.suggestedDuration}` : ''}</p>

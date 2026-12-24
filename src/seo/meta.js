@@ -193,7 +193,8 @@ export const guideMeta = (guide) => {
   const image = absolute(guide.heroImage);
   const team = !guide.author || guide.author === 'The Memorable Trip team';
   return page(path, title, guide.seoDescription || guide.summary, {
-    canonical: guide.canonicalUrl || `${SITE_URL}${path}`,
+    noindex: guide.published === false,
+      canonical: guide.canonicalUrl || `${SITE_URL}${path}`,
     image,
     type: 'article',
     article: { published: guide.publishedAt, modified: guide.updatedAt },

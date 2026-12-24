@@ -13,6 +13,7 @@ import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
 import OfferList from '../components/common/OfferList';
 import PackagePrice from '../components/common/PackagePrice';
+import { GuideCards } from './GuidePage';
 import Stars from '../components/common/Stars';
 
 /** Once staff feature something, the homepage shows only that. Until then it shows everything. */
@@ -42,19 +43,19 @@ export const HomePage = () => {
   return (
     <div className="space-y-24 pb-20">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[85vh] flex items-center justify-center bg-forest-dark overflow-hidden">
+      <section className="relative min-h-[82svh] flex items-center justify-center bg-forest-dark overflow-hidden">
         {/* Scenic Background with Overlay */}
         <DestinationImage
           src={hero.image}
           sizes="100vw"
           loading="eager"
           priority
-          className="absolute inset-0 w-full h-full object-cover opacity-40 transform scale-105 transition-transform duration-10000 hover:scale-100"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/60 to-forest-dark/80" />
+        <div className="absolute inset-0 scenic-shade" />
         <PhotoCredit src={hero.image} />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 pb-16">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 text-left pt-12 sm:pt-24 pb-20">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-light/60 border border-gold/40 text-gold-light text-xs uppercase tracking-widest font-semibold mb-6 animate-fade-in">
             <Sparkles className="w-3.5 h-3.5 text-gold" />
@@ -62,21 +63,21 @@ export const HomePage = () => {
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold text-ivory tracking-tight leading-tight sm:leading-none mb-6">
+          <h1 className="max-w-5xl text-balance text-[clamp(2rem,8.7vw,2.6rem)] sm:text-6xl lg:text-7xl font-serif font-bold text-ivory tracking-tight leading-tight sm:leading-none mb-6">
             {hero.heading} <br />
-            <span className="italic text-gold font-normal">{hero.accent}</span>
+            <span className="italic text-gold-light font-normal">{hero.accent}</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg sm:text-xl text-ivory/85 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+          <p className="text-base sm:text-xl text-ivory max-w-xl leading-relaxed mb-7">
             {hero.body}
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col max-sm:mr-10 sm:flex-row flex-wrap items-center gap-3">
             <Link
               to="/plan-trip"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-gold to-gold-accent hover:from-gold-dark hover:to-gold text-forest-dark font-bold text-sm tracking-wider uppercase shadow-elevated hover:shadow-gold-glow transition-all duration-300 transform hover:-translate-y-1"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3 sm:px-8 py-4 rounded-full bg-gradient-to-r from-gold to-gold-accent hover:from-gold-dark hover:to-gold text-forest-dark font-bold text-sm tracking-wider uppercase shadow-elevated hover:shadow-gold-glow transition-all duration-300 transform hover:-translate-y-1"
             >
               <Compass className="w-5 h-5" />
               <span>Plan Your Custom Trip</span>
@@ -415,6 +416,7 @@ export const HomePage = () => {
       )}
 
       {/* 8. FAQS ACCORDION */}
+      <GuideCards />
       <section className="below-fold max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.faqs.eyebrow}</span>

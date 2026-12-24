@@ -34,12 +34,12 @@ export const BrandLogo = ({ variant = 'light', size = 'normal', showTagline = tr
       {/* Typography */}
       <div className="flex flex-col text-left">
         <span className={`font-serif tracking-wider font-bold transition-colors ${
-          size === 'large' ? 'text-2xl' : 'text-lg md:text-xl'
+          size === 'large' ? 'text-2xl' : 'text-[13px] sm:text-lg lg:text-xl'
         } ${isDarkBg ? 'text-ivory group-hover:text-gold' : 'text-forest-dark group-hover:text-forest'}`}>
           THE MEMORABLE TRIP
         </span>
         {showTagline && (
-          <span className={`text-[10px] uppercase tracking-[0.22em] font-medium ${
+          <span className={`hidden sm:block text-[10px] uppercase tracking-[0.22em] font-medium ${
             isDarkBg ? 'text-gold-light/90' : 'text-forest-light'
           }`}>
             Northeast India Journeys

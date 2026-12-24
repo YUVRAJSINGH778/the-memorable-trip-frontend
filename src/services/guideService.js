@@ -16,7 +16,7 @@ export const guideService = {
   async getGuideBySlug(slug) {
     if (previewOf('guides')?.slug === slug) return previewOf('guides');
     try {
-      return await apiClient.get(`/api/public/guides/${slug}`);
+      return await apiClient.get(`/api/public/guides/${encodeURIComponent(slug)}`);
     } catch (err) {
       throw new Error(err.status === 404 ? `Guide '${slug}' not found` : 'This guide could not be loaded. Please try again shortly.');
     }

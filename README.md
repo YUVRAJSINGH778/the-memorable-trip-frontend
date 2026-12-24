@@ -55,3 +55,11 @@ python -I scripts/optimize-photo.py original.jpg name 800 1200 1600 2400
 ## Deployment
 
 Cloudflare Pages builds the `main` branch of this repository. Pushing to `main` publishes the site.
+
+## Publishing travel guides
+
+The home page links to published guides under `/guides/:slug`. On Cloudflare, the build reads the public guide collection and produces HTML and sitemap entries together. Set the existing backend deploy hook for the Pages project on Render only. Never put its URL in the browser or this repository. Confirm that the public guides API returns a JSON array before enabling publication.
+
+After an edit, check that the Pages build finishes and that the article appears in the sitemap. Withdrawal requires a successful rebuild to retire cached HTML. If the API is unavailable, retry the build once it recovers. Run npm run check:seo after a build to validate the generated pages.
+
+When consent is granted, page_view includes content_group, and enquiry_start records the first change to a contact or planner form. Use generate_lead for API-confirmed submissions. Do not count a contact link click as a saved enquiry.

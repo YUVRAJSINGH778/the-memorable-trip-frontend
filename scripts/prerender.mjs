@@ -5,7 +5,7 @@
  *
  * Content: on Cloudflare Pages (CF_PAGES) or with PRERENDER_API set, the published content is read from the API, so
  * pages match what staff published. Anywhere else (tests, local builds) the built-in content is used and nothing is
- * requested from production. If the API cannot be reached, the build uses the built-in content and says so.
+ * requested from production. A failed API build leaves the previous deployment in place.
  */
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -38,29 +38,30 @@ const loadContent = async () => {
   const builtIn = { site: SITE_CONTENT, destinations: DESTINATIONS_DATA.filter((d) => d.published !== false),
     itineraries: SAMPLE_ITINERARIES_DATA.filter((i) => i.published !== false), guides: [], version: null, source: 'built-in content' };
   if (!api) return builtIn;
-  try {
-    // The fingerprint first: if content changes during the build, the next check sees a difference and builds again
-    const version = (await get('/api/public/content-version'))?.version ?? null;
-    const [site, destinations, itineraries, guides] = await Promise.all([get('/api/public/site'), get('/api/public/destinations'),
-      get('/api/public/itineraries'), get('/api/public/guides/all')]);
-    if (!site?.sections || !Array.isArray(destinations) || !Array.isArray(itineraries)) throw new Error('unexpected answer');
-    const details = async (list, path) => (await Promise.all(list.map((item) => get(`${path}/${item.slug}`)))).filter(Boolean);
-    return {
-      site: mergeSite(site),
-      destinations: await details(destinations, '/api/public/destinations'),
-      itineraries: await details(itineraries, '/api/public/itineraries'),
-      guides: Array.isArray(guides) ? guides : [],
-      version,
-      source: `published content from ${api}`,
-      lists: { destinations, itineraries },
-    };
-  } catch (error) {
-    console.warn(`prerender: the API could not be read (${error.message}); using the built-in content`);
-    return builtIn;
-  }
+  // The fingerprint first: if content changes during the build, the next check sees a difference and builds again
+  const version = (await get('/api/public/content-version'))?.version ?? null;
+  const [site, destinations, itineraries, guides] = await Promise.all([get('/api/public/site'), get('/api/public/destinations'),
+    get('/api/public/itineraries'), get('/api/public/guides/all')]);
+  if ((version && !Array.isArray(guides)) || !site?.sections || !Array.isArray(destinations) || !Array.isArray(itineraries)) throw new Error('unexpected answer');
+  const details = async (list, path) => (await Promise.all(list.map((item) => get(`${path}/${item.slug}`)))).filter(Boolean);
+  return {
+    site: mergeSite(site),
+    destinations: await details(destinations, '/api/public/destinations'),
+    itineraries: await details(itineraries, '/api/public/itineraries'),
+    guides: Array.isArray(guides) ? guides : [],
+    version,
+    source: `published content from ${api}`,
+    lists: { destinations, itineraries },
+  };
 };
 
 const content = await loadContent();
+if (content.guides.some(g => !g.published || !g.body || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.slug))) {
+  throw new Error('Unexpected guide in the published collection');
+}
+if (content.version && (await get('/api/public/content-version'))?.version !== content.version) {
+  throw new Error('Published content changed during the build. Retry the build.');
+}
 const lists = content.lists ?? { destinations: content.destinations, itineraries: content.itineraries };
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div>')) throw new Error('index.html is missing its placeholders');
@@ -68,8 +69,8 @@ if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div
 const write = async (file, path, meta, data) => {
   const seed = { ...data, site: content.site, path, guidesAvailable: content.guides.length > 0 };
   const html = template
-    .replace('<!--seo-->', headTags(meta))
-    .replace('<div id="root"></div>', `<div id="root">${render(path === '/404' ? '/page-not-found' : path, seed)}</div>`
+    .replace('<!--seo-->', () => headTags(meta))
+    .replace('<div id="root"></div>', () => `<div id="root">${render(path === '/404' ? '/page-not-found' : path, seed)}</div>`
       + `<script>window.__TMT_DATA__=${JSON.stringify(seed).replace(/</g, '\\u003c')}</script>`);
   const target = join(dist, file);
   await mkdir(dirname(target), { recursive: true });
@@ -92,6 +93,9 @@ for (const itinerary of content.itineraries) {
 
 const summaries = content.guides.map((guide) => ({ ...guide, body: null, packages: [], related: [] }));
 for (const page of pages) {
+  if (page.path === '/' || page.path.startsWith('/itineraries/')) {
+    page.data = { ...page.data, guides: summaries };
+  }
   if (page.path.startsWith('/destinations/')) {
     const slug = page.path.split('/')[2];
     page.data = { ...page.data, [`guidesFor:${slug}`]: guidesFor(slug, summaries) };

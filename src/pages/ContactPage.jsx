@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { trackLead } from '../analytics/analytics';
+import { enquiryStart, trackLead } from '../analytics/analytics';
 import { Mail, Phone, MapPin, MessageCircle, Clock, Send, CheckCircle } from 'lucide-react';
 import enquiryService from '../services/enquiryService';
 import { buildWhatsAppUrl, getGeneralTripMessage, getEnquiryFallbackMessage } from '../utils/whatsapp';
@@ -13,6 +13,7 @@ const EMPTY_FORM = { name: '', email: '', phone: '', message: '', website: '' };
 
 export const ContactPage = () => {
   const { contact, contactPage: page } = useSite().sections;
+  const [start] = useState(enquiryStart);
   const [draft] = useState(() => loadDraft(DRAFT_KEY));
   const [formData, setFormData] = useState({ ...EMPTY_FORM, ...draft });
   // Once a submission has failed, keep the saved copy in step with later edits
@@ -147,7 +148,7 @@ export const ContactPage = () => {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onInput={start} onSubmit={handleSubmit} className="space-y-4">
               {status.error && (
                 <EnquiryFailure
                   message={status.error}

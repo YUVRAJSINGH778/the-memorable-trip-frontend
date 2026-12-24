@@ -59,3 +59,15 @@
 .guide-article a:hover { color: #86672C; }
 .guide-article hr { border: 0; border-top: 1px solid #e5ded0; margin: 2rem 0; }
 .guide-article > :first-child { margin-top: 0; }
+
+.scenic-shade {
+  background: linear-gradient(90deg, rgba(6,31,26,.94), rgba(6,31,26,.76) 44%, rgba(6,31,26,.08)),
+              linear-gradient(0deg, rgba(6,31,26,.55), transparent 50%);
+}
+@media (max-width: 760px) {
+  .scenic-shade { background: linear-gradient(165deg, #071f1be6, #071f1b99 65%, #071f1bdb); }
+}
+:focus-visible { outline: 3px solid #ba7913; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

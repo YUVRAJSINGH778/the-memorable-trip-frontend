@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { trackLead } from '../../analytics/analytics';
+import { enquiryStart, trackLead } from '../../analytics/analytics';
 import { 
   Compass, Calendar, Users, DollarSign, Sliders, Send, 
   CheckCircle, ArrowRight, ArrowLeft, AlertCircle, Phone, MessageSquare, Mail 
@@ -102,7 +102,9 @@ export const TripWizard = ({ initialDestination = '' }) => {
     if (keepDraft) saveDraft(DRAFT_KEY, formData);
   }, [keepDraft, formData]);
 
+  const start = React.useRef(enquiryStart());
   const discardDraft = () => {
+    start.current = enquiryStart();
     setKeepDraft(false);
     clearDraft(DRAFT_KEY);
     setFormData(emptyForm);
@@ -112,6 +114,7 @@ export const TripWizard = ({ initialDestination = '' }) => {
   };
 
   const updateField = (field, value) => {
+    start.current();
     setFormData(prev => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: null }));
@@ -119,6 +122,7 @@ export const TripWizard = ({ initialDestination = '' }) => {
   };
 
   const toggleArrayItem = (field, item) => {
+    start.current();
     setFormData(prev => {
       const arr = prev[field] || [];
       const updated = arr.includes(item)

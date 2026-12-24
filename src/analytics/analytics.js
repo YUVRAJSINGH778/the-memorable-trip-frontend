@@ -33,14 +33,16 @@ const load = () => {
 };
 
 export const setConsent = (value) => {
+  const previous = getConsent();
   try {
     localStorage.setItem(CONSENT_KEY, value);
   } catch {
     // Storage blocked: the choice lasts for this visit
   }
   if (value === 'granted') {
+    if (loaded) window.gtag('consent', 'update', { analytics_storage: 'granted' });
     load();
-    trackPage();
+    if (previous !== 'granted') trackPage();
   } else if (loaded) {
     window.gtag('consent', 'update', { analytics_storage: 'denied' });
   }
@@ -55,7 +57,7 @@ export const onConsentChange = (listener) => {
 /** Asks the banner to show again, from the footer's "Cookie settings". */
 export const reopenConsent = () => listeners.forEach((listener) => listener(null));
 
-const active = () => analyticsAvailable() && getConsent() === 'granted';
+const active = () => typeof window !== 'undefined' && window.location.pathname !== '/preview' && analyticsAvailable() && getConsent() === 'granted';
 
 export const track = (name, params = {}) => {
   if (!active()) return;
@@ -66,7 +68,7 @@ export const track = (name, params = {}) => {
 /** One page view per address, sent by the router on every navigation. */
 export const trackPage = () => {
   if (!active()) return;
-  track('page_view', { page_location: `${window.location.origin}${window.location.pathname}`, page_title: document.title });
+  track('page_view', { page_location: `${window.location.origin}${window.location.pathname}`, page_title: document.title, content_group: pageGroup(window.location.pathname) });
 };
 
 /** The kind of enquiry, from the page it was sent from. Never the visitor's details. */
@@ -91,3 +93,18 @@ export const listenForContactClicks = () => {
 };
 
 if (typeof window !== 'undefined' && active()) load();
+
+export const pageGroup = path => ({
+  guides: 'travel_guide', destinations: 'destination', itineraries: 'itinerary',
+}[path.split('/')[1]] || 'general');
+
+// One event per form instance, including keyboard edits. No field values are read.
+export const enquiryStart = () => {
+  let started = false;
+  return () => {
+    if (started || !active()) return;
+    started = true;
+    const { pathname, search } = window.location;
+    track('enquiry_start', { form_location: pathname, enquiry_type: enquiryKind(pathname + search) });
+  };
+};

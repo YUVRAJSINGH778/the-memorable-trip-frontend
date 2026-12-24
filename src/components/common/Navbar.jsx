@@ -41,7 +41,7 @@ export const Navbar = () => {
     <header className={`sticky top-0 z-40 w-full transition-all duration-300 ${
       isScrolled 
         ? 'bg-forest-dark/95 backdrop-blur-md shadow-lg border-b border-forest-light/40 py-3' 
-        : 'bg-forest-dark py-4 border-b border-forest/30'
+        : 'bg-forest-dark py-2 sm:py-4 border-b border-forest/30'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -49,7 +49,7 @@ export const Navbar = () => {
           <BrandLogo variant="light" />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-8" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -84,7 +84,7 @@ export const Navbar = () => {
           <div className="flex md:hidden items-center gap-2">
             <Link
               to="/plan-trip"
-              className="text-xs uppercase tracking-wider font-semibold px-3 py-1.5 rounded-full bg-gold text-forest-dark"
+              className="whitespace-nowrap text-xs uppercase tracking-wider font-semibold px-3 py-3 rounded-full bg-gold text-forest-dark"
             >
               Plan Trip
             </Link>

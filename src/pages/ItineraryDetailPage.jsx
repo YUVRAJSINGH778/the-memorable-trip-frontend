@@ -1,3 +1,4 @@
+import { GuideCards } from './GuidePage';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
@@ -24,12 +25,15 @@ export const ItineraryDetailPage = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let active = true;
+    setError(null);
     // A page that arrived pre-rendered keeps showing while the current version loads
     if (itinerary?.slug !== slug) setLoading(true);
     itineraryService.getItineraryBySlug(slug)
-      .then(data => setItinerary(data))
-      .catch(err => setError(err.message))
-      .finally(() => setLoading(false));
+      .then(data => active && setItinerary(data))
+      .catch(err => active && setError(err.message))
+      .finally(() => active && setLoading(false));
+    return () => { active = false; };
   }, [slug]);
 
   const shown = !loading && !error && itinerary ? itinerary.slug : null;
@@ -94,7 +98,7 @@ export const ItineraryDetailPage = () => {
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-forest-light/40">
           <Link
-            to={`/plan-trip?dest=${itinerary.destinationSlug}`}
+            to={`/plan-trip?dest=${itinerary.destinationSlug}&itinerary=${itinerary.slug}`}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-xs uppercase tracking-wider shadow-lg transition-transform hover:scale-105"
           >
             <Compass size={16} />
@@ -200,10 +204,11 @@ export const ItineraryDetailPage = () => {
         </div>
       )}
 
+      <GuideCards destination={itinerary.destinationSlug} />
       {/* Bottom CTA */}
       <div className="text-center pt-8">
         <Link
-          to={`/plan-trip?dest=${itinerary.destinationSlug}`}
+          to={`/plan-trip?dest=${itinerary.destinationSlug}&itinerary=${itinerary.slug}`}
           className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-forest hover:bg-forest-dark text-ivory font-bold text-sm uppercase tracking-wider shadow-elevated transition-transform hover:scale-105"
         >
           <Compass size={18} />

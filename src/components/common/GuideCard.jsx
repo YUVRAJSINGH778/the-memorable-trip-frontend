@@ -11,7 +11,7 @@ export const GuideCard = ({ guide, headingLevel = 'h2' }) => {
     <article className="group bg-white rounded-2xl overflow-hidden border border-neutral-border shadow-soft hover:shadow-elevated transition-shadow flex flex-col">
       <Link to={`/guides/${guide.slug}`} className="block relative h-48 bg-forest-dark overflow-hidden" tabIndex={-1} aria-hidden="true">
         {guide.heroImage
-          ? <DestinationImage src={guide.heroImage} alt="" sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          ? <DestinationImage src={guide.heroImage} alt={guide.heroAlt || guide.title} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           : <div className="w-full h-full flex items-center justify-center text-gold/60"><BookOpen size={40} /></div>}
       </Link>
       <div className="p-6 flex flex-col flex-1">
