@@ -78,7 +78,7 @@ export const staticMeta = (path, site = {}) => {
   switch (path) {
     case '/':
       return page('/', 'Northeast India Tour Packages & Custom Trips | The Memorable Trip',
-        'Private, tailor-made trips to Meghalaya, Assam and Sikkim. Share your dates and interests and receive a personalised Northeast India itinerary within 24 business hours.',
+        'Plan a private Northeast India trip to Meghalaya, Assam or Sikkim. Explore sample itineraries and request a custom quote for your dates and budget.',
         { jsonLd: [organization(contact), website, ...faqPage(site.faqs)] });
     case '/destinations':
       return page(path, 'Northeast India Destinations: Meghalaya, Assam & Sikkim | The Memorable Trip',
@@ -90,7 +90,7 @@ export const staticMeta = (path, site = {}) => {
         { jsonLd: [crumbs([['Home', '/'], ['Sample Itineraries', '/itineraries']])] });
     case '/plan-trip':
       return page(path, 'Plan a Custom Northeast India Trip | The Memorable Trip',
-        'Tell us where and when you would like to travel in Northeast India. Six short steps, no payment, and a personalised itinerary proposal within 24 business hours.',
+        'Plan your Northeast India trip in six short steps. Share your dates, group size and budget to receive a personalised itinerary proposal, with no payment.',
         { jsonLd: [crumbs([['Home', '/'], ['Plan Your Trip', '/plan-trip']])] });
     case '/about':
       return page(path, 'About Us: Northeast India Travel Specialists | The Memorable Trip',
@@ -117,7 +117,8 @@ export const destinationMeta = (destination) => {
   const path = `/destinations/${destination.slug}`;
   const description = [destination.shortDescription, destination.bestTimeToVisit && `Best time: ${destination.bestTimeToVisit.split('(')[0].trim()}.`]
     .filter(Boolean).join(' ');
-  return page(path, `${destination.name} Tour Packages & Travel Guide | ${BRAND}`, description, {
+  const concise = `Plan a custom ${destination.name} trip. Explore highlights, best travel seasons and sample itineraries, then request a personalised quote.`;
+  return page(path, `${destination.name} Tour Packages & Travel Guide | ${BRAND}`, description.length > 0 && description.length <= 158 ? description : destination.shortDescription?.length > 50 && destination.shortDescription.length <= 158 ? destination.shortDescription : concise, {
     image: absolute(destination.heroImage || destination.cardImage),
     jsonLd: [
       {

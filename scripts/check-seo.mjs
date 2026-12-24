@@ -16,10 +16,21 @@ const fileFor = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`
 
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (new Set(urls).size !== urls.length) fail('sitemap.xml contains duplicate addresses');
+for (const url of urls) {
+  if (!/^https:\/\/thememorabletrip\.com(?:\/|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)$/.test(url)) fail(`noncanonical or malformed sitemap address: ${url}`);
+}
 if (urls.length < 10) fail(`sitemap.xml lists only ${urls.length} addresses`);
 if (!(await readFile(join(dist, 'robots.txt'), 'utf8')).includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt does not name the sitemap');
 if (!(await exists('og-image.jpg'))) fail('og-image.jpg is missing');
 if (!(await exists('404.html'))) fail('404.html is missing');
+for (const file of ['404.html', 'review.html']) {
+  if (!(await exists(file))) { fail(`${file} is missing`); continue; }
+  const html = await readFile(join(dist, file), 'utf8');
+  if (!/<meta name="robots" content="noindex/.test(html)) fail(`${file} is not marked noindex`);
+  if (file === '404.html' && /<link rel="canonical"/.test(html)) fail('404.html must not declare a canonical URL');
+}
+if (urls.includes(`${SITE}/review`)) fail('review form must not appear in sitemap.xml');
 
 const titles = new Map();
 const descriptions = new Map();
