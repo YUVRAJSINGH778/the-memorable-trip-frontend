@@ -1,0 +1,39 @@
+name: Daily website rebuild check
+
+# The backend asks Cloudflare for a build a few minutes after published content changes. This daily check is the
+# fallback (for example if the backend was asleep or restarted): it builds only when the published content differs
+# from what the live website was built from, so unchanged days cost no build.
+on:
+  schedule:
+    - cron: '30 21 * * *' # 03:00 India time
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: website-rebuild
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Compare published content with the live build
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+          API: https://api.thememorabletrip.com
+          SITE: https://thememorabletrip.com
+        run: |
+          set -uo pipefail
+          if [ -z "$HOOK" ]; then echo "::error::The CF_DEPLOY_HOOK_URL secret is not set"; exit 1; fi
+          current=""
+          # The free API sleeps when idle and needs up to a minute to wake
+          for attempt in 1 2 3; do
+            current=$(curl -fsS --max-time 90 "$API/api/public/content-version" | jq -r '.version // empty') && [ -n "$current" ] && break
+            sleep 20
+          done
+          if [ -z "$current" ]; then echo "::warning::The API did not answer, so no build was requested"; exit 0; fi
+          live=$(curl -fsS --max-time 30 "$SITE/build-info.json" | jq -r '.contentVersion // empty' || true)
+          if [ "$current" = "$live" ]; then echo "Published content is unchanged since the last build; nothing to do"; exit 0; fi
+          curl -fsS -X POST --max-time 30 -o /dev/null "$HOOK" && echo "Published content changed; build requested"

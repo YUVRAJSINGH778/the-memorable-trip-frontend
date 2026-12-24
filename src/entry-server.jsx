@@ -18,8 +18,8 @@ export function render(url, data) {
   );
 }
 
-export { staticMeta, destinationMeta, itineraryMeta, headTags } from './seo/meta';
+export { staticMeta, destinationMeta, itineraryMeta, guideMeta, guidesIndexMeta, headTags, SITE_URL } from './seo/meta';
 export { mergeSite } from './services/siteContent';
-export { relatedTo } from './pages/DestinationDetailPage';
+export { relatedTo, guidesFor } from './pages/DestinationDetailPage';
 export { SITE_CONTENT } from './data/siteContent.js';
 export { DESTINATIONS_DATA, SAMPLE_ITINERARIES_DATA } from './data/mockData';

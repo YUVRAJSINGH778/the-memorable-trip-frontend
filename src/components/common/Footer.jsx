@@ -5,6 +5,7 @@ import { Mail, Phone, MapPin, Heart } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { PhotoCreditsList } from './PhotoCredits';
 import { useSite } from '../../services/siteContent';
+import { prerendered } from '../../services/prerendered';
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -61,6 +62,13 @@ export const Footer = () => {
                   Sample Itineraries
                 </Link>
               </li>
+              {prerendered('guidesAvailable') && (
+                <li>
+                  <Link to="/guides" className="hover:text-gold transition-colors">
+                    Travel Guides
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/about" className="hover:text-gold transition-colors">
                   About Our Philosophy

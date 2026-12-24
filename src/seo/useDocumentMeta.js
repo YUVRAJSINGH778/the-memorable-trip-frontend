@@ -25,7 +25,8 @@ export const applyDocumentMeta = (data) => {
   const named = { description: data.description, robots: data.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
     'twitter:card': 'summary_large_image', 'twitter:title': data.title, 'twitter:description': data.description, 'twitter:image': data.image };
   Object.entries(named).forEach(([name, value]) => setTag(`meta[name="${name}"]`, meta('name', name), 'content', value));
-  const properties = { 'og:type': data.type, 'og:title': data.title, 'og:description': data.description, 'og:url': data.canonical, 'og:image': data.image };
+  const properties = { 'og:type': data.type, 'og:title': data.title, 'og:description': data.description, 'og:url': data.canonical, 'og:image': data.image,
+    'article:published_time': data.article?.published ?? null, 'article:modified_time': data.article?.modified ?? null };
   Object.entries(properties).forEach(([name, value]) => setTag(`meta[property="${name}"]`, meta('property', name), 'content', value));
   setTag('link[rel="canonical"]', () => {
     const link = document.createElement('link');
