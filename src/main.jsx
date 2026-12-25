@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { publicReplacement } from './seo/hosting';
 import App from './App.jsx';
 import './index.css';
 
@@ -21,7 +22,10 @@ const unsentEnquiry = () => {
 const path = window.location.pathname.replace(/\/+$/, '') || '/';
 const prerendered = window.__TMT_DATA__?.path === path && root.hasChildNodes() && !window.location.search && !unsentEnquiry();
 
-if (prerendered) {
+const replacement = publicReplacement(window.location);
+if (replacement) {
+  window.location.replace(replacement);
+} else if (prerendered) {
   ReactDOM.hydrateRoot(root, app);
 } else {
   ReactDOM.createRoot(root).render(app);

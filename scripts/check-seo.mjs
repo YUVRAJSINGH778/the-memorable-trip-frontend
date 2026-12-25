@@ -50,6 +50,7 @@ for (const url of urls) {
   if (!description || description.length < 50) fail(`${url}: description missing or short`);
   if (descriptions.has(description)) fail(`${url}: same description as ${descriptions.get(description)}`);
   descriptions.set(description, url);
+  if (one(/<meta property="og:url" content="([^"]+)"/) !== url) fail(url + ': incorrect Open Graph URL');
   if (canonical !== url) fail(`${url}: canonical is ${canonical}`);
   if (/<meta name="robots" content="noindex/.test(html)) fail(`${url}: in the sitemap but marked noindex`);
   const h1 = (html.match(/<h1[\s>]/g) || []).length;

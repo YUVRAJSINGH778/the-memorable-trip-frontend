@@ -22,7 +22,7 @@ const meta = (key, name) => () => {
 /** Keeps the page's title, description, canonical address, sharing tags and structured data in step with the page shown. */
 export const applyDocumentMeta = (data) => {
   document.title = data.title;
-  const named = { description: data.description, robots: data.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+  const named = { description: data.description, robots: window.location.pathname === '/preview' ? 'noindex, nofollow' : data.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
     'twitter:card': 'summary_large_image', 'twitter:title': data.title, 'twitter:description': data.description, 'twitter:image': data.image };
   Object.entries(named).forEach(([name, value]) => setTag(`meta[name="${name}"]`, meta('name', name), 'content', value));
   const properties = { 'og:type': data.type, 'og:title': data.title, 'og:description': data.description, 'og:url': data.canonical, 'og:image': data.image,

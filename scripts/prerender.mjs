@@ -72,6 +72,10 @@ const write = async (file, path, meta, data) => {
     .replace('<!--seo-->', () => headTags(meta))
     .replace('<div id="root"></div>', () => `<div id="root">${render(path === '/404' ? '/page-not-found' : path, seed)}</div>`
       + `<script>window.__TMT_DATA__=${JSON.stringify(seed).replace(/</g, '\\u003c')}</script>`);
+  const visible = html.split('<script>window.__TMT_DATA__=')[0];
+  if (/https?:\/\/[^\"'<>\s/]*\.pages\.dev(?:[/?#\"'<>\s]|$)/i.test(visible)) {
+    throw new Error('Hosting URL in public markup for ' + path);
+  }
   const target = join(dist, file);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);

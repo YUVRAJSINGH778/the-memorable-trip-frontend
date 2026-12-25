@@ -5,3 +5,11 @@
 
 /build-info.json
   Cache-Control: no-store
+
+# Only the old public hostname. Pages also supplies noindex for hash and branch previews.
+https://the-memorable-trip-frontend.pages.dev/*
+  X-Robots-Tag: noindex, follow
+
+/preview
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
