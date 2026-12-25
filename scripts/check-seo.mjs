@@ -24,11 +24,12 @@ if (urls.length < 10) fail(`sitemap.xml lists only ${urls.length} addresses`);
 if (!(await readFile(join(dist, 'robots.txt'), 'utf8')).includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt does not name the sitemap');
 if (!(await exists('og-image.jpg'))) fail('og-image.jpg is missing');
 if (!(await exists('404.html'))) fail('404.html is missing');
-for (const file of ['404.html', 'review.html']) {
+if (!(await exists('preview.html'))) fail('preview.html is missing');
+for (const file of ['404.html', 'review.html', 'preview.html']) {
   if (!(await exists(file))) { fail(`${file} is missing`); continue; }
   const html = await readFile(join(dist, file), 'utf8');
   if (!/<meta name="robots" content="noindex/.test(html)) fail(`${file} is not marked noindex`);
-  if (file === '404.html' && /<link rel="canonical"/.test(html)) fail('404.html must not declare a canonical URL');
+  if (file !== 'review.html' && /<link rel="canonical"/.test(html)) fail(`${file} must not declare a canonical URL`);
 }
 if (urls.includes(`${SITE}/review`)) fail('review form must not appear in sitemap.xml');
 

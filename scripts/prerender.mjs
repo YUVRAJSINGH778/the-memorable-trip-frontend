@@ -66,6 +66,11 @@ const lists = content.lists ?? { destinations: content.destinations, itineraries
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--seo-->') || !template.includes('<div id="root"></div>')) throw new Error('index.html is missing its placeholders');
 
+// A rewrite to the homepage also serves its indexable metadata. Keep this
+// client-only route free of published content and homepage canonical tags.
+await writeFile(join(dist, 'preview.html'), template.replace('<!--seo-->',
+  '<title>Admin preview</title><meta name="robots" content="noindex, nofollow">'));
+
 const write = async (file, path, meta, data) => {
   const seed = { ...data, site: content.site, path, guidesAvailable: content.guides.length > 0 };
   const html = template
