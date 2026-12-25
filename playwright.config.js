@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
+const PORT = Number(process.env.E2E_PORT || 4173);
 const FULL_STACK = /full-stack\.spec\.js/;
 // The full-stack test needs a running backend with a temporary database (see README)
 const fullStackProject = process.env.E2E_FULL_STACK
@@ -21,7 +21,7 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
-    timeout: 60_000,
+    timeout: 180_000,
   },
   projects: [
     { name: 'chromium', testIgnore: FULL_STACK, use: { ...devices['Desktop Chrome'] } },

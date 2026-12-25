@@ -50,6 +50,7 @@ for (const url of urls) {
   if (!description || description.length < 50) fail(`${url}: description missing or short`);
   if (descriptions.has(description)) fail(`${url}: same description as ${descriptions.get(description)}`);
   descriptions.set(description, url);
+  if (one(/<meta property="og:url" content="([^"]+)"/) !== url) fail(url + ': incorrect Open Graph URL');
   if (canonical !== url) fail(`${url}: canonical is ${canonical}`);
   if (/<meta name="robots" content="noindex/.test(html)) fail(`${url}: in the sitemap but marked noindex`);
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
@@ -61,7 +62,12 @@ for (const url of urls) {
       if (data['@context'] !== 'https://schema.org' || !data['@type']) fail(`${url}: structured data without @context or @type`);
     } catch { fail(`${url}: structured data is not valid JSON`); }
   }
-  const body = html.slice(html.indexOf('<div id="root">'));
+  // Ignore the hydration JSON when measuring visible text and checking links.
+  const body = html.slice(html.indexOf('<div id="root">')).split('<script>')[0];
+  if (path.startsWith('/guides/')) {
+    if (!body.includes('<article') || !html.includes('"@type":"Article"')) fail(url + ': missing article content or schema');
+    if (!html.includes('"@type":"BreadcrumbList"')) fail(url + ': missing guide breadcrumbs');
+  }
   if (body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').length < 400) fail(`${url}: little visible text in the HTML`);
   for (const [, href] of body.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) links.add(href.replace(/\/+$/, '') || '/');
   for (const [, alt] of body.matchAll(/<img [^>]*?alt="([^"]*)"/g)) if (!alt.trim()) fail(`${url}: an image without alt text`);

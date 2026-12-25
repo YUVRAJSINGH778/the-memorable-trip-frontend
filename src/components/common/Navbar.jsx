@@ -1,10 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Compass, MapPin, Calendar, Info, PhoneCall, ChevronRight } from 'lucide-react';
+import { Menu, X, Compass, MapPin, Calendar, Info, PhoneCall, ChevronRight, BookOpen } from 'lucide-react';
+import { prerendered } from '../../services/prerendered';
 import BrandLogo from './BrandLogo';
 import { useSite } from '../../services/siteContent';
 
-const ICONS = { '/destinations': MapPin, '/itineraries': Calendar, '/about': Info, '/contact': PhoneCall };
+const ICONS = { '/destinations': MapPin, '/itineraries': Calendar, '/guides': BookOpen, '/about': Info, '/contact': PhoneCall };
+
+/** The menu from the admin panel. Once guides are published, a Guides link follows the itineraries unless the menu already has one. */
+const withGuides = (links) => {
+  if (!prerendered('guidesAvailable') || links.some((l) => l.to === '/guides')) return links;
+  const at = links.findIndex((l) => l.to === '/itineraries');
+  const guides = { label: 'Travel Guides', to: '/guides' };
+  return at < 0 ? [...links, guides] : [...links.slice(0, at + 1), guides, ...links.slice(at + 1)];
+};
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +33,7 @@ export const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const navLinks = useSite().sections.navigation.links.map(({ label, to }) => ({ name: label, href: to, icon: ICONS[to] ?? ChevronRight }));
+  const navLinks = withGuides(useSite().sections.navigation.links).map(({ label, to }) => ({ name: label, href: to, icon: ICONS[to] ?? ChevronRight }));
 
   const isActive = (path) => location.pathname === path;
 
@@ -32,7 +41,7 @@ export const Navbar = () => {
     <header className={`sticky top-0 z-40 w-full transition-all duration-300 ${
       isScrolled 
         ? 'bg-forest-dark/95 backdrop-blur-md shadow-lg border-b border-forest-light/40 py-3' 
-        : 'bg-forest-dark py-4 border-b border-forest/30'
+        : 'bg-forest-dark py-2 sm:py-4 border-b border-forest/30'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -40,7 +49,7 @@ export const Navbar = () => {
           <BrandLogo variant="light" />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-8" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -75,7 +84,7 @@ export const Navbar = () => {
           <div className="flex md:hidden items-center gap-2">
             <Link
               to="/plan-trip"
-              className="text-xs uppercase tracking-wider font-semibold px-3 py-1.5 rounded-full bg-gold text-forest-dark"
+              className="whitespace-nowrap text-xs uppercase tracking-wider font-semibold px-3 py-3 rounded-full bg-gold text-forest-dark"
             >
               Plan Trip
             </Link>

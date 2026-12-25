@@ -17,6 +17,8 @@ import ContactPage from './pages/ContactPage';
 import ReviewPage from './pages/ReviewPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
+import GuidesPage from './pages/GuidesPage';
+import GuideDetailPage from './pages/GuideDetailPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ConsentBanner from './analytics/ConsentBanner';
 import { staticMeta } from './seo/meta';
@@ -35,7 +37,7 @@ function RouteMeta() {
   const { pathname } = useLocation();
   const site = useSite();
   const path = pathname.replace(/\/+$/, '') || '/';
-  const detail = /^\/(destinations|itineraries)\/[^/]+$/.test(path);
+  const detail = /^\/(destinations|itineraries|guides)\/[^/]+$/.test(path) || path === '/guides';
   useDocumentMeta(detail ? null : staticMeta(KNOWN.has(path) ? path : '*', site));
   return null;
 }
@@ -69,6 +71,8 @@ export const SiteRoutes = () => {
           <Route path="destinations/:slug" element={<DestinationDetailPage />} />
           <Route path="itineraries" element={<ItinerariesPage />} />
           <Route path="itineraries/:slug" element={<ItineraryDetailPage />} />
+          <Route path="guides" element={<GuidesPage />} />
+          <Route path="guides/:slug" element={<GuideDetailPage />} />
           <Route path="plan-trip" element={<PlanTripPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="contact" element={<ContactPage />} />

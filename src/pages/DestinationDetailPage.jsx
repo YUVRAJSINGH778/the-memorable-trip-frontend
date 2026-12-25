@@ -15,6 +15,11 @@ import { prerendered } from '../services/prerendered';
 import { track } from '../analytics/analytics';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { destinationMeta, staticMeta } from '../seo/meta';
+import guideService from '../services/guideService';
+import GuideCard from '../components/common/GuideCard';
+
+/** Published guides about a destination, at most three */
+export const guidesFor = (slug, guides) => guides.filter((g) => g.destinations?.some((d) => d.slug === slug)).slice(0, 3);
 
 /** Sample itineraries for a destination */
 export const relatedTo = (slug, itineraries) => itineraries.filter((i) =>
@@ -27,6 +32,11 @@ export const DestinationDetailPage = () => {
   const [loading, setLoading] = useState(() => !prerendered(`destination:${slug}`));
   const [error, setError] = useState(null);
   const [openFaq, setOpenFaq] = useState(null);
+  const [guides, setGuides] = useState(() => prerendered(`guidesFor:${slug}`) ?? []);
+
+  useEffect(() => {
+    guideService.getAllGuides().then((all) => setGuides(guidesFor(slug, all)));
+  }, [slug]);
 
   useEffect(() => {
     // A page that arrived pre-rendered keeps showing while the current version loads
@@ -230,6 +240,19 @@ export const DestinationDetailPage = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* TRAVEL GUIDES ABOUT THIS DESTINATION */}
+        {guides.length > 0 && (
+          <div className="space-y-6">
+            <div>
+              <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">Before You Go</span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mt-1">{destination.name} Travel Guides</h3>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {guides.map((g) => <GuideCard key={g.slug} guide={g} headingLevel="h4" />)}
             </div>
           </div>
         )}
