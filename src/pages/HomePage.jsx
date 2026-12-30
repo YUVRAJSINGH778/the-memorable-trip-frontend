@@ -41,21 +41,21 @@ export const HomePage = () => {
   };
 
   return (
-    <div className="space-y-24 pb-20">
+    <div className="home-journey space-y-16 sm:space-y-24 pb-20">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[82svh] flex items-center justify-center bg-forest-dark overflow-hidden">
+      <section className="journey-hero relative flex items-center bg-forest-dark overflow-hidden">
         {/* Scenic Background with Overlay */}
         <DestinationImage
           src={hero.image}
           sizes="100vw"
           loading="eager"
           priority
-          className="absolute inset-0 w-full h-full object-cover"
+          className="journey-hero-image absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 scenic-shade" />
+        <div className="absolute inset-0 journey-shade" />
         <PhotoCredit src={hero.image} />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 text-left pt-12 sm:pt-24 pb-20">
+        <div className="journey-hero-copy relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 text-left py-14 sm:py-24">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-light/60 border border-gold/40 text-gold-light text-xs uppercase tracking-widest font-semibold mb-6 animate-fade-in">
             <Sparkles className="w-3.5 h-3.5 text-gold" />
@@ -63,7 +63,7 @@ export const HomePage = () => {
           </div>
 
           {/* Headline */}
-          <h1 className="max-w-5xl text-balance text-[clamp(2rem,8.7vw,2.6rem)] sm:text-6xl lg:text-7xl font-serif font-bold text-ivory tracking-tight leading-tight sm:leading-none mb-6">
+          <h1 className="max-w-4xl text-balance text-[clamp(2.2rem,8.7vw,3.1rem)] sm:text-6xl lg:text-7xl font-serif font-bold text-ivory tracking-tight leading-tight sm:leading-none mb-6">
             {hero.heading} <br />
             <span className="italic text-gold-light font-normal">{hero.accent}</span>
           </h1>
@@ -74,7 +74,7 @@ export const HomePage = () => {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col max-sm:mr-10 sm:flex-row flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center sm:items-start gap-3 max-w-3xl">
             <Link
               to="/plan-trip"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3 sm:px-8 py-4 rounded-full bg-gradient-to-r from-gold to-gold-accent hover:from-gold-dark hover:to-gold text-forest-dark font-bold text-sm tracking-wider uppercase shadow-elevated hover:shadow-gold-glow transition-all duration-300 transform hover:-translate-y-1"
@@ -105,6 +105,71 @@ export const HomePage = () => {
       </section>
 
       <OfferList offers={offers} />
+
+      {/* 3. DESTINATION SHOWCASE */}
+      <section className="below-fold py-4 sm:py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-4">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.destinations.eyebrow}</span>
+              <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
+                {home.destinations.heading}
+              </h2>
+            </div>
+            <Link to="/destinations" className="text-forest font-semibold text-sm inline-flex items-center gap-1 mt-4 sm:mt-0 hover:text-gold">
+              <span>{home.destinations.link}</span>
+              <ChevronRight size={16} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+            {destinations.map((dest) => (
+              <div key={dest.id} className="journey-card group bg-white rounded-3xl overflow-hidden border border-neutral-border shadow-soft flex flex-col">
+                <Link to={`/destinations/${dest.slug}`} aria-label={`View ${dest.name} destination`} className="journey-card-photo relative block overflow-hidden bg-forest-dark">
+                  <DestinationImage
+                    src={dest.cardImage || dest.heroImage}
+                    alt={dest.name}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute top-4 right-4 bg-forest-dark/90 backdrop-blur-sm text-gold px-3 py-1 rounded-full text-xs font-semibold border border-gold/30">
+                    {dest.suggestedDuration}
+                  </div>
+                </Link>
+
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-2xl font-serif font-bold text-forest-dark mb-1 group-hover:text-forest transition-colors">
+                      {dest.name}
+                    </h3>
+                    <p className="text-xs text-gold-text font-medium mb-3 italic">
+                      {dest.tagline}
+                    </p>
+                    <p className="text-sm text-charcoal/70 line-clamp-3 mb-4 leading-relaxed">
+                      {dest.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-neutral-border flex items-center justify-between">
+                    <Link
+                      to={`/destinations/${dest.slug}`}
+                      className="text-forest text-sm font-semibold hover:text-gold transition-colors"
+                    >
+                      Explore Guide &rarr;
+                    </Link>
+                    <Link
+                      to={`/plan-trip?dest=${dest.slug}`}
+                      className="text-xs uppercase tracking-wider font-bold px-4 py-3 rounded-xl bg-forest text-ivory hover:bg-forest-dark transition-colors"
+                    >
+                      Plan Trip
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 2. THE THREE EXPERIENCES (HYBRID MODEL) */}
       <section className="below-fold max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -171,71 +236,6 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* 3. DESTINATION SHOWCASE */}
-      <section className="below-fold bg-ivory-subtle py-16 border-y border-neutral-border/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-text">{home.destinations.eyebrow}</span>
-              <h2 className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark mt-2">
-                {home.destinations.heading}
-              </h2>
-            </div>
-            <Link to="/destinations" className="text-forest font-semibold text-sm inline-flex items-center gap-1 mt-4 sm:mt-0 hover:text-gold">
-              <span>{home.destinations.link}</span>
-              <ChevronRight size={16} />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {destinations.map((dest) => (
-              <div key={dest.id} className="group bg-white rounded-2xl overflow-hidden border border-neutral-border shadow-soft hover:shadow-elevated transition-all flex flex-col">
-                <div className="relative h-64 overflow-hidden bg-forest-dark">
-                  <DestinationImage
-                    src={dest.cardImage || dest.heroImage}
-                    alt={dest.name}
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute top-4 right-4 bg-forest-dark/80 backdrop-blur-sm text-gold px-3 py-1 rounded-full text-xs font-semibold border border-gold/30">
-                    {dest.suggestedDuration}
-                  </div>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-2xl font-serif font-bold text-forest-dark mb-1 group-hover:text-forest transition-colors">
-                      {dest.name}
-                    </h3>
-                    <p className="text-xs text-gold-text font-medium mb-3 italic">
-                      {dest.tagline}
-                    </p>
-                    <p className="text-sm text-charcoal/70 line-clamp-3 mb-4 leading-relaxed">
-                      {dest.shortDescription}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-neutral-border flex items-center justify-between">
-                    <Link
-                      to={`/destinations/${dest.slug}`}
-                      className="text-forest text-sm font-semibold hover:text-gold transition-colors"
-                    >
-                      Explore Guide &rarr;
-                    </Link>
-                    <Link
-                      to={`/plan-trip?dest=${dest.slug}`}
-                      className="text-xs uppercase tracking-wider font-bold px-3 py-1.5 rounded-lg bg-ivory text-forest-dark hover:bg-gold hover:text-forest-dark transition-colors"
-                    >
-                      Plan Trip
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 4. SAMPLE ITINERARIES INSPIRATION */}
       <section className="below-fold max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -249,8 +249,16 @@ export const HomePage = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {itineraries.map((itinerary) => (
-            <div key={itinerary.id} className="bg-white rounded-2xl border border-neutral-border p-6 shadow-soft hover:shadow-elevated transition-all flex flex-col justify-between">
+          {itineraries.map((itinerary) => {
+            const destination = destinations.find((dest) => dest.slug === itinerary.destinationSlug);
+            const image = destination?.cardImage || destination?.heroImage;
+            return (
+            <article key={itinerary.id} className="journey-card group bg-white rounded-3xl overflow-hidden border border-neutral-border shadow-soft flex flex-col">
+              {image && <Link to={`/itineraries/${itinerary.slug}`} aria-label={`Explore ${itinerary.title}`} className="relative block h-52 overflow-hidden bg-forest-dark">
+                <DestinationImage src={image} alt={destination.name} sizes="(min-width: 1024px) 33vw, 100vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <span className="absolute bottom-3 left-3 rounded-full bg-forest-dark/90 px-3 py-1 text-xs font-semibold text-ivory">{destination.name}</span>
+              </Link>}
+              <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs text-neutral-grey mb-3 pb-3 border-b border-neutral-border">
                   <span className="font-semibold text-forest flex items-center gap-1">
@@ -280,7 +288,7 @@ export const HomePage = () => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-border flex items-center justify-between">
+              <div className="pt-4 border-t border-neutral-border flex flex-wrap items-center justify-between gap-3">
                 <Link
                   to={`/itineraries/${itinerary.slug}`}
                   className="text-xs font-semibold text-forest hover:text-gold"
@@ -289,13 +297,15 @@ export const HomePage = () => {
                 </Link>
                 <Link
                   to={`/plan-trip?itinerary=${itinerary.slug}`}
-                  className="text-xs font-bold px-3 py-1.5 rounded-lg bg-forest text-ivory hover:bg-forest-dark transition-colors"
+                  className="text-xs font-bold px-4 py-3 rounded-xl bg-forest text-ivory hover:bg-forest-dark transition-colors"
                 >
                   Request Custom Version
                 </Link>
               </div>
-            </div>
-          ))}
+              </div>
+            </article>
+            );
+          })}
         </div>
       </section>
 
@@ -433,6 +443,7 @@ export const HomePage = () => {
                 <button
                   type="button"
                   onClick={() => toggleFaq(index)}
+                  aria-expanded={isOpen}
                   className="w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
                 >
                   <span className="text-sm sm:text-base font-serif font-semibold text-forest-dark">

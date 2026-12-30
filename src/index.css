@@ -71,3 +71,27 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Photo-led travel refresh. No JS animation or extra image requests above the fold. */
+.journey-hero { min-height: min(74svh, 760px); isolation: isolate; }
+.journey-hero-image { object-position: center 48%; }
+.journey-shade {
+  background: linear-gradient(90deg, rgba(8,35,28,.94) 0%, rgba(8,35,28,.81) 36%, rgba(8,35,28,.34) 74%, rgba(8,35,28,.08) 100%), linear-gradient(0deg, rgba(8,35,28,.45), transparent 45%);
+}
+.journey-hero-copy { animation: journey-enter .65s ease-out both; }
+@keyframes journey-enter { from { opacity: .5; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+.journey-card { transition: transform .28s ease, box-shadow .28s ease; }
+.journey-card-photo { aspect-ratio: 4 / 3; }
+.journey-card:focus-within { box-shadow: 0 10px 30px rgba(23,63,53,.16); }
+@media (hover: hover) and (pointer: fine) {
+  .journey-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(23,63,53,.15); }
+}
+@media (max-width: 639px) {
+  .journey-hero { min-height: auto; }
+  .journey-hero-image { object-position: 63% center; }
+  .journey-shade { background: linear-gradient(90deg, rgba(8,35,28,.88), rgba(8,35,28,.66)), linear-gradient(0deg, rgba(8,35,28,.65), transparent 65%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-hero-copy { animation: none; }
+  .journey-card:hover { transform: none; }
+}
