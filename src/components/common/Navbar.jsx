@@ -56,6 +56,7 @@ export const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.href}
+                  aria-current={active ? 'page' : undefined}
                   className={`text-sm font-medium transition-colors relative py-1 ${
                     active ? 'text-gold' : 'text-ivory/85 hover:text-ivory'
                   }`}
@@ -103,13 +104,14 @@ export const Navbar = () => {
       {/* Mobile Menu Dropdown */}
       {isOpen && (
         <div className="md:hidden bg-forest-dark border-b border-forest-light/30 px-4 pt-3 pb-6 animate-fade-in">
-          <nav className="flex flex-col gap-3">
+          <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
             {navLinks.map((link) => {
               const Icon = link.icon;
               return (
                 <Link
                   key={link.name}
                   to={link.href}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
                     isActive(link.href) 
                       ? 'bg-forest text-gold font-semibold' 

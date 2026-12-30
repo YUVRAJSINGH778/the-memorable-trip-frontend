@@ -46,8 +46,9 @@ const KNOWN = new Set(['/', '/destinations', '/itineraries', '/plan-trip', '/abo
 
 const PublicLayout = () => (
   <div className="flex flex-col min-h-screen">
+    <a href="#main-content" className="skip-navigation">Skip to main content</a>
     <Navbar />
-    <main className="flex-grow">
+    <main id="main-content" tabIndex={-1} className="flex-grow">
       <Outlet />
     </main>
     <Footer />

@@ -30,6 +30,8 @@ export const HomePage = () => {
   const [destinations, setDestinations] = useState(() => featuredOrAll(prerendered('destinations') ?? []));
   const [itineraries, setItineraries] = useState(() => featuredOrAll(prerendered('itineraries') ?? []));
   const [openFaq, setOpenFaq] = useState(null);
+  const [selectedDestination, setSelectedDestination] = useState('');
+  const chosenDestination = destinations.find((item) => item.slug === selectedDestination);
 
   useEffect(() => {
     destinationService.getAllDestinations().then((all) => setDestinations(featuredOrAll(all)));
@@ -42,65 +44,59 @@ export const HomePage = () => {
 
   return (
     <div className="home-journey space-y-16 sm:space-y-24 pb-20">
-      {/* 1. HERO SECTION */}
-      <section className="journey-hero relative flex items-center bg-forest-dark overflow-hidden">
-        {/* Scenic Background with Overlay */}
-        <DestinationImage
-          src={hero.image}
-          sizes="100vw"
-          loading="eager"
-          priority
-          className="journey-hero-image absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 journey-shade" />
-        <PhotoCredit src={hero.image} />
-
-        <div className="journey-hero-copy relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 text-left py-14 sm:py-24">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-light/60 border border-gold/40 text-gold-light text-xs uppercase tracking-widest font-semibold mb-6 animate-fade-in">
-            <Sparkles className="w-3.5 h-3.5 text-gold" />
-            <span>{hero.badge}</span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="max-w-4xl text-balance text-[clamp(2.2rem,8.7vw,3.1rem)] sm:text-6xl lg:text-7xl font-serif font-bold text-ivory tracking-tight leading-tight sm:leading-none mb-6">
-            {hero.heading} <br />
-            <span className="italic text-gold-light font-normal">{hero.accent}</span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-base sm:text-xl text-ivory max-w-xl leading-relaxed mb-7">
-            {hero.body}
-          </p>
-
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row flex-wrap items-center sm:items-start gap-3 max-w-3xl">
-            <Link
-              to="/plan-trip"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3 sm:px-8 py-4 rounded-full bg-gradient-to-r from-gold to-gold-accent hover:from-gold-dark hover:to-gold text-forest-dark font-bold text-sm tracking-wider uppercase shadow-elevated hover:shadow-gold-glow transition-all duration-300 transform hover:-translate-y-1"
-            >
-              <Compass className="w-5 h-5" />
-              <span>Plan Your Custom Trip</span>
-            </Link>
-
-            <Link
-              to="/destinations"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-forest/80 hover:bg-forest text-ivory font-medium text-sm tracking-wide border border-gold/30 hover:border-gold transition-all duration-300"
-            >
-              <span>Explore Destinations</span>
-              <ChevronRight className="w-4 h-4 text-gold" />
-            </Link>
-
-            <a
-              href={buildWhatsAppUrl(getGeneralTripMessage())}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#25D366]/20 hover:bg-[#25D366]/30 text-white font-medium text-sm border border-[#25D366]/40 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>Talk to Expert</span>
+      {/* A split editorial hero keeps both the landscape and the text legible. */}
+      <section className="expedition-hero-wrap">
+        <div className="expedition-hero">
+          <div className="expedition-copy">
+            <div className="flex items-center gap-2 text-gold-light text-xs uppercase tracking-widest font-semibold mb-5">
+              <Compass size={18} aria-hidden="true" />
+              <span>{hero.badge}</span>
+            </div>
+            <h1 className="expedition-title font-serif font-bold text-ivory">
+              {hero.heading}{' '}
+              <span className="block text-gold-light italic font-normal">{hero.accent}</span>
+            </h1>
+            <p className="text-base sm:text-lg text-ivory/90 leading-relaxed max-w-lg mt-6">{hero.body}</p>
+            <div className="flex flex-wrap items-center gap-3 mt-8">
+              <Link to="/plan-trip" className="expedition-primary">
+                Plan Your Custom Trip <ChevronRight size={19} aria-hidden="true" />
+              </Link>
+              <Link to="/destinations" className="expedition-secondary">
+                Explore Destinations <ChevronRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+            <a href={buildWhatsAppUrl(getGeneralTripMessage())} target="_blank" rel="noopener noreferrer"
+              className="expedition-chat">
+              <MessageCircle size={18} aria-hidden="true" /> Talk to Expert
             </a>
           </div>
+          <figure className="expedition-image">
+            <DestinationImage src={hero.image} sizes="(min-width: 1024px) 54vw, 100vw"
+              loading="eager" priority className="expedition-landscape" />
+            <div className="expedition-photo-shade" aria-hidden="true" />
+            <PhotoCredit src={hero.image} />
+          </figure>
+        </div>
+        <div className="expedition-planner">
+          <div className="expedition-planner-intro">
+            <span className="expedition-compass"><MapPin size={24} aria-hidden="true" /></span>
+            <div>
+              <h2 className="font-serif font-bold text-forest-dark text-xl">Where would you like to go?</h2>
+              <p className="text-sm text-charcoal/80 mt-1">Choose a destination to start your custom itinerary.</p>
+            </div>
+          </div>
+          <div className="expedition-planner-field">
+            <label htmlFor="journey-destination" className="text-xs font-semibold text-forest-dark">Destination</label>
+            <select id="journey-destination" value={chosenDestination?.slug || ''}
+              onChange={(event) => setSelectedDestination(event.target.value)}>
+              <option value="">Help me choose</option>
+              {destinations.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+            </select>
+          </div>
+          <Link className="expedition-planner-cta"
+            to={chosenDestination ? `/plan-trip?dest=${encodeURIComponent(chosenDestination.slug)}` : '/plan-trip'}>
+            Continue to trip planner <ChevronRight size={19} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -122,9 +118,9 @@ export const HomePage = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+          <div className="expedition-destination-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
             {destinations.map((dest) => (
-              <div key={dest.id} className="journey-card group bg-white rounded-3xl overflow-hidden border border-neutral-border shadow-soft flex flex-col">
+              <div key={dest.id} className="journey-card expedition-destination-card group bg-white rounded-3xl overflow-hidden border border-neutral-border shadow-soft flex flex-col">
                 <Link to={`/destinations/${dest.slug}`} aria-label={`View ${dest.name} destination`} className="journey-card-photo relative block overflow-hidden bg-forest-dark">
                   <DestinationImage
                     src={dest.cardImage || dest.heroImage}
@@ -132,8 +128,11 @@ export const HomePage = () => {
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute top-4 right-4 bg-forest-dark/90 backdrop-blur-sm text-gold px-3 py-1 rounded-full text-xs font-semibold border border-gold/30">
+                  <div className="absolute top-4 right-4 bg-forest-dark/95 text-ivory px-3 py-1.5 rounded-full text-xs font-semibold border border-gold/30">
                     {dest.suggestedDuration}
+                  </div>
+                  <div className="expedition-card-overlay" aria-hidden="true">
+                    <span>{dest.name}</span><ChevronRight size={24} />
                   </div>
                 </Link>
 
@@ -444,7 +443,7 @@ export const HomePage = () => {
                   type="button"
                   onClick={() => toggleFaq(index)}
                   aria-expanded={isOpen}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-dark"
                 >
                   <span className="text-sm sm:text-base font-serif font-semibold text-forest-dark">
                     {faq.q}
@@ -499,3 +498,4 @@ export const HomePage = () => {
 };
 
 export default HomePage;
+
