@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, ChevronRight, Info } from 'lucide-react';
 import itineraryService from '../services/itineraryService';
+import destinationService from '../services/destinationService';
+import { itineraryPhoto } from '../data/locationGallery';
+import DestinationImage from '../components/common/DestinationImage';
 import { prerendered } from '../services/prerendered';
 import { useSite } from '../services/siteContent';
 import PackagePrice from '../components/common/PackagePrice';
@@ -9,9 +12,11 @@ import PackagePrice from '../components/common/PackagePrice';
 export const ItinerariesPage = () => {
   const page = useSite().sections.itinerariesPage;
   const [itineraries, setItineraries] = useState(() => prerendered('itineraries') ?? []);
+  const [destinations, setDestinations] = useState(() => prerendered('destinations') ?? []);
   const [loading, setLoading] = useState(() => !prerendered('itineraries'));
 
   useEffect(() => {
+    destinationService.getAllDestinations().then(setDestinations);
     itineraryService.getAllItineraries()
       .then(data => setItineraries(data))
       .finally(() => setLoading(false));
@@ -42,9 +47,15 @@ export const ItinerariesPage = () => {
         <div className="py-20 text-center text-neutral-grey">Loading sample itineraries...</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {itineraries.map((itin) => (
-            <div key={itin.id} className="bg-white rounded-2xl border border-neutral-border p-6 shadow-soft hover:shadow-elevated transition-all flex flex-col justify-between">
-              <div>
+          {itineraries.map((itin) => {
+            const destination = destinations.find(d => d.slug === itin.destinationSlug);
+            return (
+            <div key={itin.id} className="coast-package">
+              <Link to={`/itineraries/${itin.slug}`} aria-label={`Explore ${itin.title} — ${itin.suggestedDuration}`} className="coast-package-photo">
+                <DestinationImage src={itineraryPhoto(itin) || destination?.cardImage || destination?.heroImage} alt={destination?.name || itin.destinationName} sizes="(min-width: 768px) 33vw, 100vw" className="coast-cover" />
+                <span className="coast-duration"><Calendar size={14} /> {itin.suggestedDuration}</span>
+              </Link>
+              <div className="p-5 flex-1">
                 <div className="flex items-center justify-between text-xs mb-3 pb-3 border-b border-neutral-border">
                   <span className="font-semibold text-forest flex items-center gap-1">
                     <MapPin size={14} /> {itin.destinationName}
@@ -73,7 +84,7 @@ export const ItinerariesPage = () => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-border flex items-center justify-between gap-2">
+              <div className="px-5 pb-5 flex items-center justify-between gap-2 flex-wrap">
                 <Link
                   to={`/itineraries/${itin.slug}`}
                   className="text-xs font-semibold text-forest hover:text-gold"
@@ -81,14 +92,14 @@ export const ItinerariesPage = () => {
                   View Day-by-Day
                 </Link>
                 <Link
-                  to={`/plan-trip?itinerary=${itin.slug}`}
+                  to={`/plan-trip?dest=${itin.destinationSlug}&itinerary=${itin.slug}`}
                   className="text-xs font-bold px-3.5 py-2 rounded-xl bg-forest hover:bg-forest-dark text-ivory transition-colors shadow-sm"
                 >
                   Request Custom Quote
                 </Link>
               </div>
             </div>
-          ))}
+          ); })}
         </div>
       )}
     </div>

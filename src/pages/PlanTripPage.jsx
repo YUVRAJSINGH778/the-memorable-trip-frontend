@@ -10,6 +10,8 @@ export const PlanTripPage = () => {
   const page = useSite().sections.planTripPage;
   const [searchParams] = useSearchParams();
   const initialDestination = searchParams.get('dest') || '';
+  const initialMonth = searchParams.get('month') || '';
+  const initialAdults = searchParams.get('adults') || '';
 
   return (
     <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-24">
@@ -38,7 +40,7 @@ export const PlanTripPage = () => {
       </div>
 
       {/* Multi-Step Wizard */}
-      <TripWizard initialDestination={initialDestination} />
+      <TripWizard initialDestination={initialDestination} initialMonth={initialMonth} initialAdults={initialAdults} />
     </div>
   );
 };

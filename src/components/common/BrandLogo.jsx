@@ -22,9 +22,9 @@ export const BrandLogo = ({ variant = 'light', size = 'normal', showTagline = tr
           <circle cx="50" cy="40" r="14" fill="#C5A66B" fillOpacity="0.25" />
           <circle cx="50" cy="40" r="9" fill="#C5A66B" />
           {/* Rear peaks */}
-          <path d="M15 72 L42 34 L62 58 L72 44 L90 72 Z" fill={isDarkBg ? '#2E6E60' : '#235A4D'} />
+          <path d="M15 72 L42 34 L62 58 L72 44 L90 72 Z" fill={isDarkBg ? '#9DD4CE' : '#A1E4DD'} />
           {/* Front peaks */}
-          <path d="M8 78 L35 46 L55 70 L68 54 L92 78 Z" fill={isDarkBg ? '#102D27' : '#173F35'} />
+          <path d="M8 78 L35 46 L55 70 L68 54 L92 78 Z" fill={isDarkBg ? '#F6F9FA' : '#F6F9FA'} />
           {/* Route path */}
           <path d="M42 78 C 45 68, 55 64, 52 56" stroke="#C5A66B" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="3 3"/>
           <path d="M5 78 H95" stroke="#C5A66B" strokeWidth="2" strokeLinecap="round" />
@@ -33,13 +33,13 @@ export const BrandLogo = ({ variant = 'light', size = 'normal', showTagline = tr
 
       {/* Typography */}
       <div className="flex flex-col text-left">
-        <span className={`font-serif tracking-wider font-bold transition-colors ${
-          size === 'large' ? 'text-2xl' : 'text-[13px] sm:text-lg lg:text-xl'
+        <span className={`font-sans tracking-tight font-bold transition-colors ${
+          size === 'large' ? 'text-2xl' : 'text-[12px] sm:text-sm lg:text-base'
         } ${isDarkBg ? 'text-ivory group-hover:text-gold' : 'text-forest-dark group-hover:text-forest'}`}>
           THE MEMORABLE TRIP
         </span>
         {showTagline && (
-          <span className={`hidden sm:block text-[10px] uppercase tracking-[0.22em] font-medium ${
+          <span className={`hidden sm:block text-[9px] uppercase tracking-[0.15em] font-medium ${
             isDarkBg ? 'text-gold-light/90' : 'text-forest-light'
           }`}>
             Northeast India Journeys

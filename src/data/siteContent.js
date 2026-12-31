@@ -3,7 +3,7 @@
  * and whenever the backend is unavailable. The backend's first content was imported from this file
  * (see scripts/export-website-content.mjs in the backend).
  */
-import { DESTINATION_PHOTOS, HOME_HERO_PHOTO } from './destinationPhotos.js';
+import { DESTINATION_PHOTOS, SIKKIM_PHOTO } from './destinationPhotos.js';
 import { FAQS_DATA } from './mockData.js';
 
 export const SITE_CONTENT = {
@@ -14,7 +14,7 @@ export const SITE_CONTENT = {
       heading: 'Discover Northeast India.',
       accent: 'Your Journey, Your Way.',
       body: 'No rigid group departures or cookie-cutter packages. We craft bespoke journeys across the living root bridges of Meghalaya, wild safaris of Assam, and sacred peaks of Sikkim.',
-      image: HOME_HERO_PHOTO.src,
+      image: SIKKIM_PHOTO.src,
     },
   ],
   faqs: FAQS_DATA,

@@ -5,6 +5,7 @@ import guideService, { GUIDE_CATEGORIES, guideDate } from '../services/guideServ
 import { prerendered } from '../services/prerendered';
 import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
+import { guidePhoto } from '../data/locationGallery';
 import GuideCard from '../components/common/GuideCard';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { track } from '../analytics/analytics';
@@ -56,11 +57,12 @@ export const GuideDetailPage = () => {
   // Links to this website's own pages open without reloading
   const followInternalLinks = (e) => {
     const link = e.target.closest?.('a[href^="/"]');
-    if (!link || link.getAttribute('href').startsWith('//') || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    if (!link || link.getAttribute('href').startsWith('/guides/') || link.getAttribute('href').startsWith('//') || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     navigate(link.getAttribute('href'));
   };
 
+  const cover = guidePhoto(guide);
   const published = guideDate(guide.publishedAt);
   const updated = guide.updatedAt && day(guide.updatedAt) !== day(guide.publishedAt) ? guideDate(guide.updatedAt) : null;
   const destination = guide.destinations?.length === 1 ? guide.destinations[0].slug : null;
@@ -91,10 +93,10 @@ export const GuideDetailPage = () => {
           </p>
         </header>
 
-        {guide.heroImage && (
+        {cover.src && (
           <figure className="relative h-64 sm:h-[26rem] rounded-3xl overflow-hidden bg-forest-dark mb-10">
-            <DestinationImage src={guide.heroImage} alt={guide.heroAlt || guide.title} loading="eager" priority sizes="(min-width: 1024px) 896px, 100vw" className="w-full h-full object-cover" />
-            <PhotoCredit src={guide.heroImage} />
+            <DestinationImage src={cover.src} alt={cover.alt} loading="eager" priority sizes="(min-width: 1024px) 896px, 100vw" className="w-full h-full object-cover" />
+            <PhotoCredit src={cover.src} />
           </figure>
         )}
 

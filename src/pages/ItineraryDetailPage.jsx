@@ -12,6 +12,7 @@ import DestinationImage from '../components/common/DestinationImage';
 import PackageDetails from '../components/common/PackageDetails';
 import PackagePrice from '../components/common/PackagePrice';
 import PhotoGallery from '../components/common/PhotoGallery';
+import { withItineraryGallery, itineraryPhoto } from '../data/locationGallery';
 import { PhotoCredit } from '../components/common/PhotoCredits';
 import { prerendered } from '../services/prerendered';
 import { track } from '../analytics/analytics';
@@ -59,6 +60,7 @@ export const ItineraryDetailPage = () => {
     );
   }
 
+  const cover = itineraryPhoto(itinerary);
   const whatsappMessage = `Hello The Memorable Trip team, I was reviewing the '${itinerary.title}' (${itinerary.suggestedDuration}) sample itinerary on your website. I would like to request a customized quote for our dates.`;
   const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
 
@@ -116,10 +118,10 @@ export const ItineraryDetailPage = () => {
         </div>
       </div>
 
-      {itinerary.heroImage && (
+      {cover && (
         <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden bg-forest-dark">
-          <DestinationImage src={itinerary.heroImage} alt={itinerary.title} sizes="(min-width: 1024px) 960px, 100vw" className="w-full h-full object-cover" />
-          <PhotoCredit src={itinerary.heroImage} />
+          <DestinationImage src={cover} alt={itinerary.title} sizes="(min-width: 1024px) 960px, 100vw" className="w-full h-full object-cover" />
+          <PhotoCredit src={cover} />
         </div>
       )}
 
@@ -194,7 +196,7 @@ export const ItineraryDetailPage = () => {
       </div>
 
       <PackageDetails item={itinerary} />
-      <PhotoGallery photos={itinerary.gallery} shown={[itinerary.heroImage]} heading="Pictures From This Route" />
+      <PhotoGallery photos={withItineraryGallery(itinerary.gallery, itinerary.slug)} shown={[cover]} heading="Pictures From This Route" />
 
       {/* Inclusions & Custom Quotation Note */}
       {itinerary.inclusionsNote && (

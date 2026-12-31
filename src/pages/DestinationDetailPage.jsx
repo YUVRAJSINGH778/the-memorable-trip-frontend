@@ -11,6 +11,7 @@ import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
 import PackagePrice from '../components/common/PackagePrice';
 import PhotoGallery from '../components/common/PhotoGallery';
+import { withLocationGallery } from '../data/locationGallery';
 import { prerendered } from '../services/prerendered';
 import { track } from '../analytics/analytics';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
@@ -182,7 +183,7 @@ export const DestinationDetailPage = () => {
           </div>
         </div>
 
-        <PhotoGallery photos={destination.gallery} shown={[destination.heroImage, destination.cardImage]} heading={`${destination.name} in Pictures`} />
+        <PhotoGallery photos={withLocationGallery(destination.gallery, destination.slug)} shown={[destination.heroImage, destination.cardImage]} heading={`${destination.name} in Pictures`} />
 
         {/* 3. PRACTICAL TRAVEL TIPS */}
         {destination.travelTips && destination.travelTips.length > 0 && (

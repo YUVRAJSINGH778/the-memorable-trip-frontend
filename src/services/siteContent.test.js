@@ -55,3 +55,10 @@ describe('a destination that is not published', () => {
     await expect(destinationService.getDestinationBySlug('sikkim')).resolves.toMatchObject({ name: 'Sikkim' });
   });
 });
+
+it('keeps admin uploaded photo metadata alongside bundled gallery photo credits', async () => {
+  const { mergeSite } = await import('./siteContent');
+  const site = mergeSite({ sections: {}, photos: [{src:'/media/upload.jpg',author:'Staff'}] });
+  expect(site.photos.some(p => p.src === '/media/upload.jpg')).toBe(true);
+  expect(site.photos.some(p => p.src === '/assets/destinations/umiam.jpg' && p.licence)).toBe(true);
+});

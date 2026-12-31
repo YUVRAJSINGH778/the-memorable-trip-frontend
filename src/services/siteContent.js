@@ -10,6 +10,8 @@ export const mergeSite = (site) => ({
   ...site,
   sections: { ...SITE_CONTENT.sections, ...site.sections },
   banners: site.banners?.length ? site.banners : SITE_CONTENT.banners,
+  // Keep admin-supplied photography and include credits/responsive variants for the bundled photos.
+  photos: [...new Map([...(site.photos ?? []), ...SITE_CONTENT.photos].map(photo => [photo.src, photo])).values()],
 });
 
 let published = prerendered('site') ?? SITE_CONTENT;
