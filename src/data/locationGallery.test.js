@@ -17,7 +17,7 @@ it('all curated galleries are location-specific, unique and licensed', () => {
 });
 
 it('every currently published guide has its own accurate cover and matching article metadata', () => {
-  const slugs = ['dawki-shnongpdeng-mawlynnong-guide','cherrapunji-sohra-living-root-bridges-guide','how-to-reach-shillong-and-meghalaya','best-time-to-visit-meghalaya'];
+  const slugs = ['dawki-shnongpdeng-mawlynnong-guide','cherrapunji-sohra-living-root-bridges-guide','how-to-reach-shillong-and-meghalaya','best-time-to-visit-meghalaya','kaziranga-national-park-safari-guide','sikkim-permits-explained','best-time-to-visit-sikkim','gangtok-travel-guide','northeast-india-itinerary-ideas','what-to-pack-for-northeast-india'];
   const covers = slugs.map(slug => {
     const guide = { slug, title: slug, summary: 'Sample guide', heroImage: '/assets/destinations/meghalaya.jpg', published: true };
     const cover = guidePhoto(guide);
