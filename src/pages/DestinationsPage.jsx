@@ -9,6 +9,8 @@ import DestinationImage from '../components/common/DestinationImage';
 export const DestinationsPage = () => {
   const page = useSite().sections.destinationsPage;
   const [destinations, setDestinations] = useState(() => prerendered('destinations') ?? []);
+  const [query, setQuery] = useState('');
+  const filtered = destinations.filter((dest) => [dest.name, dest.tagline, dest.shortDescription].some((value) => String(value ?? '').toLowerCase().includes(query.trim().toLowerCase())));
   const [loading, setLoading] = useState(() => !prerendered('destinations'));
 
   useEffect(() => {
@@ -30,14 +32,25 @@ export const DestinationsPage = () => {
         </p>
       </div>
 
+      {!loading && (
+        <div className="expedition-search" role="search" aria-label="Search destinations">
+          <label htmlFor="destination-search" className="font-semibold text-forest-dark text-sm">Find a destination</label>
+          <div className="flex flex-wrap items-center gap-3">
+            <input id="destination-search" type="search" value={query} placeholder="Search destinations"
+              onChange={(event) => setQuery(event.target.value)} />
+            {query && <button type="button" className="min-h-11 px-3 text-sm font-semibold text-forest underline" onClick={() => setQuery('')}>Clear search</button>}
+          </div>
+          <p role="status" className="text-sm text-charcoal/80">{filtered.length} {filtered.length === 1 ? 'destination' : 'destinations'} found</p>
+        </div>
+      )}
       {loading ? (
         <div className="py-20 text-center text-neutral-grey">Loading destination catalog...</div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {destinations.map((dest) => (
-            <div key={dest.id} className="bg-white rounded-2xl overflow-hidden border border-neutral-border shadow-soft hover:shadow-elevated transition-all flex flex-col justify-between group">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+          {filtered.map((dest) => (
+            <div key={dest.id} className="journey-card expedition-destination-card bg-white rounded-3xl overflow-hidden border border-neutral-border shadow-soft flex flex-col justify-between group">
               <div>
-                <div className="relative h-64 overflow-hidden">
+                <Link to={`/destinations/${dest.slug}`} aria-label={`View ${dest.name} destination`} className="journey-card-photo relative block overflow-hidden bg-forest-dark">
                   <DestinationImage
                     src={dest.cardImage || dest.heroImage}
                     alt={dest.name}
@@ -47,7 +60,7 @@ export const DestinationsPage = () => {
                   <div className="absolute top-4 right-4 bg-forest-dark/85 backdrop-blur-sm text-gold px-3 py-1 rounded-full text-xs font-semibold border border-gold/30">
                     {dest.suggestedDuration}
                   </div>
-                </div>
+                </Link>
 
                 <div className="p-6">
                   <h2 className="text-2xl font-serif font-bold text-forest-dark mb-1 group-hover:text-forest transition-colors">
@@ -85,8 +98,10 @@ export const DestinationsPage = () => {
           ))}
         </div>
       )}
+      {!loading && filtered.length === 0 && <p className="text-center text-charcoal/80 py-8">No destinations match your search. Try another term.</p>}
     </div>
   );
 };
 
 export default DestinationsPage;
+

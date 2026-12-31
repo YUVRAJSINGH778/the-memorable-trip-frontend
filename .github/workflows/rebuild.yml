@@ -25,15 +25,26 @@ jobs:
           API: https://api.thememorabletrip.com
           SITE: https://thememorabletrip.com
         run: |
-          set -uo pipefail
+          set -euo pipefail
           if [ -z "$HOOK" ]; then echo "::error::The CF_DEPLOY_HOOK_URL secret is not set"; exit 1; fi
           current=""
-          # The free API sleeps when idle and needs up to a minute to wake
-          for attempt in 1 2 3; do
-            current=$(curl -fsS --max-time 90 "$API/api/public/content-version" | jq -r '.version // empty') && [ -n "$current" ] && break
-            sleep 20
+          # Free API instances may sleep. Retry bounded transient failures, but never report a skipped check as success.
+          for attempt in 1 2 3 4; do
+            if current=$(curl -fsS --connect-timeout 15 --max-time 90 "$API/api/public/content-version" | jq -er '.version | strings | select(test("^[a-f0-9]{64}$"))'); then
+              break
+            fi
+            current=""
+            echo "::warning::Published content version unavailable (attempt $attempt/4)"
+            if [ "$attempt" -lt 4 ]; then sleep $((attempt * 15)); fi
           done
-          if [ -z "$current" ]; then echo "::warning::The API did not answer, so no build was requested"; exit 0; fi
-          live=$(curl -fsS --max-time 30 "$SITE/build-info.json" | jq -r '.contentVersion // empty' || true)
+          if [ -z "$current" ]; then echo "::error::The API did not return a valid content version; no build requested"; exit 1; fi
+          if ! live=$(curl -fsS --connect-timeout 10 --max-time 30 "$SITE/build-info.json" | jq -er '.contentVersion | strings | select(test("^[a-f0-9]{64}$"))'); then
+            echo "::error::Live build version unavailable; not requesting a blind rebuild"
+            exit 1
+          fi
           if [ "$current" = "$live" ]; then echo "Published content is unchanged since the last build; nothing to do"; exit 0; fi
-          curl -fsS -X POST --max-time 30 -o /dev/null "$HOOK" && echo "Published content changed; build requested"
+          if ! curl -fsS -X POST --max-time 30 -o /dev/null "$HOOK"; then
+            echo "::error::Cloudflare deploy hook failed; no success assumed"
+            exit 1
+          fi
+          echo "Published content changed; build requested"

@@ -1,4 +1,5 @@
 import apiClient from './apiClient';
+import { prerendered } from './prerendered';
 import { previewOf, withPreview } from './preview';
 
 /** Travel guides written in the admin panel. There are no built-in guides: without the API the list is empty. */
@@ -9,7 +10,7 @@ export const guideService = {
       return withPreview('guides', Array.isArray(data) ? data : []);
     } catch (err) {
       console.warn('Backend unavailable, no guides to show:', err.message);
-      return withPreview('guides', []);
+      return withPreview('guides', prerendered('guides') ?? []);
     }
   },
 
@@ -18,6 +19,8 @@ export const guideService = {
     try {
       return await apiClient.get(`/api/public/guides/${encodeURIComponent(slug)}`);
     } catch (err) {
+      const snapshot = prerendered(`guide:${slug}`);
+      if (snapshot && !(err.status === 404 && err.answeredByBackend)) return snapshot;
       throw new Error(err.status === 404 ? `Guide '${slug}' not found` : 'This guide could not be loaded. Please try again shortly.');
     }
   },

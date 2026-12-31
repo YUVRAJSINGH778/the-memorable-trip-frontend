@@ -71,6 +71,6 @@ test('modern browsers receive WebP photos and every photo is credited', async ({
 
   const credits = page.locator('footer details');
   await credits.getByText('Photo credits').click();
-  await expect(credits.getByRole('listitem')).toHaveCount(4);
-  await expect(credits.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveCount(3);
+  await expect(credits.getByRole('listitem')).toHaveCount(17);
+  await expect(credits.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveCount(15);
 });

@@ -1,3 +1,4 @@
+import { guidePhoto, itineraryPhoto } from '../data/locationGallery';
 /**
  * Title, description, canonical address, sharing image and structured data of every public page.
  * Used at build time (scripts/prerender.mjs) and in the browser (useDocumentMeta), so both always agree.
@@ -141,7 +142,7 @@ export const destinationMeta = (destination) => {
 export const itineraryMeta = (itinerary) => {
   const path = `/itineraries/${itinerary.slug}`;
   return page(path, `${itinerary.title} | ${BRAND}`, itinerary.summary, {
-    image: absolute(itinerary.heroImage),
+    image: absolute(itineraryPhoto(itinerary)),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -149,7 +150,7 @@ export const itineraryMeta = (itinerary) => {
         name: itinerary.title,
         description: clip(itinerary.summary, 500),
         url: `${SITE_URL}${path}`,
-        image: absolute(itinerary.heroImage),
+        image: absolute(itineraryPhoto(itinerary)),
         ...(itinerary.targetAudience ? { touristType: itinerary.targetAudience } : {}),
         provider: { '@id': `${SITE_URL}/#organization` },
         ...(itinerary.days?.length
@@ -190,7 +191,7 @@ export const guidesIndexMeta = (guides = []) => page('/guides', 'Northeast India
 export const guideMeta = (guide) => {
   const path = `/guides/${guide.slug}`;
   const title = guide.seoTitle ? `${guide.seoTitle}${guide.seoTitle.includes(BRAND) ? '' : ` | ${BRAND}`}` : `${guide.title} | ${BRAND}`;
-  const image = absolute(guide.heroImage);
+  const image = absolute(guidePhoto(guide).src);
   const team = !guide.author || guide.author === 'The Memorable Trip team';
   return page(path, title, guide.seoDescription || guide.summary, {
     noindex: guide.published === false,

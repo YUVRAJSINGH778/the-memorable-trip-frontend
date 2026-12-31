@@ -9,6 +9,9 @@ import { buildWhatsAppUrl, getEnquirySuccessMessage, getEnquiryFallbackMessage }
 import { saveDraft, loadDraft, clearDraft } from '../../utils/enquiryDraft';
 import EnquiryFailure from './EnquiryFailure';
 import SpamTrap from './SpamTrap';
+import TripInspiration from './TripInspiration';
+import DestinationImage from '../common/DestinationImage';
+import { galleryFor } from '../../data/locationGallery';
 
 const INITIAL_FORM_DATA = {
   destinations: [],
@@ -85,12 +88,17 @@ const buildFallbackText = (data) => {
   ]);
 };
 
-export const TripWizard = ({ initialDestination = '' }) => {
+export const TripWizard = ({ initialDestination = '', initialMonth = '', initialAdults = '' }) => {
   const [draft] = useState(() => loadDraft(DRAFT_KEY));
   const [restored, setRestored] = useState(Boolean(draft));
   const [step, setStep] = useState(draft ? 6 : 1);
   const initialOption = toDestinationOption(initialDestination);
-  const emptyForm = { ...INITIAL_FORM_DATA, destinations: initialOption ? [initialOption] : [] };
+  // Prefill only validated, optional inputs from the home search. A saved draft still wins.
+  const monthMatch = /^(20[0-9]{2})-(0[1-9]|1[0-2])$/.exec(initialMonth);
+  const month = monthMatch ? new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(Number(monthMatch[1]), Number(monthMatch[2]) - 1, 1))) : '';
+  const adults = /^([1-9]|1[0-2])$/.test(initialAdults) ? Number(initialAdults) : INITIAL_FORM_DATA.adultsCount;
+  const emptyForm = { ...INITIAL_FORM_DATA, destinations: initialOption ? [initialOption] : [], adultsCount: adults,
+    ...(month ? { dateFlexibility: 'flexible_month', approximateMonth: month } : {}) };
   const [formData, setFormData] = useState(draft ? { ...INITIAL_FORM_DATA, ...draft } : emptyForm);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -379,14 +387,16 @@ export const TripWizard = ({ initialDestination = '' }) => {
                       key={dest.id}
                       type="button"
                       onClick={() => toggleArrayItem('destinations', dest.id)}
+                      aria-pressed={isChecked}
                       className={`text-left p-4 rounded-xl border text-sm font-medium transition-all ${
                         isChecked
                           ? 'border-forest bg-forest/5 text-forest-dark ring-2 ring-forest/20'
                           : 'border-neutral-border hover:border-gold/60 text-charcoal'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span>{dest.label}</span>
+                      <div className="flex items-center justify-between gap-3">
+                        {galleryFor(dest.id)[0] && <span className="w-16 h-14 shrink-0 rounded-lg overflow-hidden" aria-hidden="true"><DestinationImage src={galleryFor(dest.id)[0].src} alt="" sizes="64px" className="w-full h-full object-cover" /></span>}
+                        <span className="flex-1">{dest.label}</span>
                         <span className={`w-5 h-5 rounded-full border flex items-center justify-center text-xs ${
                           isChecked ? 'bg-forest text-ivory border-forest' : 'border-neutral-border'
                         }`}>
@@ -403,6 +413,8 @@ export const TripWizard = ({ initialDestination = '' }) => {
                 </p>
               )}
             </div>
+
+            <TripInspiration destinations={formData.destinations} />
 
             {formData.destinations.includes('other') && (
               <div>
