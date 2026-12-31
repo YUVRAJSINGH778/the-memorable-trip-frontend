@@ -42,6 +42,12 @@ const GUIDE_COVERS = {
   'cherrapunji-sohra-living-root-bridges-guide': 'meghalaya',
   'how-to-reach-shillong-and-meghalaya': 'umiam',
   'best-time-to-visit-meghalaya': 'northeast-hero',
+  'kaziranga-national-park-safari-guide': 'kaziranga-elephant',
+  'sikkim-permits-explained': 'tsomgo',
+  'best-time-to-visit-sikkim': 'yumthang',
+  'gangtok-travel-guide': 'rumtek',
+  'northeast-india-itinerary-ideas': 'brahmaputra',
+  'what-to-pack-for-northeast-india': 'krang-suri',
 };
 // Curate published guides by exact slug, and offer topic-specific covers for future known subjects.
 // Preserve admin-uploaded custom photography. Only replace old generic bundled covers.
