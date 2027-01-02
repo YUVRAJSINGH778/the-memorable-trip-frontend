@@ -66,6 +66,10 @@ export const organization = (contact = {}, social = {}) => ({
   description: 'Custom, private trips across Northeast India: Meghalaya, Assam and Sikkim, planned around each traveller.',
   ...(contact.phoneDisplay ? { telephone: contact.phoneDisplay.replace(/\s+/g, '') } : {}),
   ...(contact.email ? { email: contact.email } : {}),
+  // Official details appear only once the owner has filled them in and confirmed them in the admin panel
+  ...(contact.legalName ? { legalName: contact.legalName } : {}),
+  ...(contact.address ? { address: contact.address } : {}),
+  ...(contact.gstNumber ? { taxID: contact.gstNumber } : {}),
   ...(contact.phoneDisplay
     ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: contact.phoneDisplay.replace(/\s+/g, ''), areaServed: 'IN' } }
     : {}),
@@ -134,8 +138,8 @@ export const staticMeta = (path, site = {}) => {
 export const destinationMeta = (destination) => {
   const path = `/destinations/${destination.slug}`;
   const copy = DESTINATION_PAGES[destination.slug];
-  const title = copy?.title ?? withBrand(`${destination.name} Tour Packages & Travel Guide`);
-  const description = copy?.description ?? (destination.shortDescription?.length > 50 && destination.shortDescription.length <= 158 ? destination.shortDescription
+  const title = destination.seoTitle || copy?.title || withBrand(`${destination.name} Tour Packages & Travel Guide`);
+  const description = destination.seoDescription || copy?.description || (destination.shortDescription?.length > 50 && destination.shortDescription.length <= 158 ? destination.shortDescription
     : `Plan a custom ${destination.name} trip. Explore highlights, best travel seasons and sample itineraries, then request a personalised quote.`);
   return page(path, title, description, {
     image: absolute(destination.heroImage || destination.cardImage),
@@ -160,7 +164,7 @@ export const destinationMeta = (destination) => {
 export const itineraryMeta = (itinerary) => {
   const path = `/itineraries/${itinerary.slug}`;
   const copy = ITINERARY_PAGES[itinerary.slug];
-  return page(path, copy?.title ?? withBrand(itinerary.title), copy?.description ?? itinerary.summary, {
+  return page(path, itinerary.seoTitle || copy?.title || withBrand(itinerary.title), itinerary.seoDescription || copy?.description || itinerary.summary, {
     image: absolute(itineraryPhoto(itinerary)),
     jsonLd: [
       {

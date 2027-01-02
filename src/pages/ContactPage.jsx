@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { enquiryStart, trackLead } from '../analytics/analytics';
-import { Mail, Phone, MapPin, MessageCircle, Clock, Send, CheckCircle } from 'lucide-react';
+import { Building2, Mail, Phone, MapPin, MessageCircle, Clock, Send, CheckCircle } from 'lucide-react';
 import enquiryService from '../services/enquiryService';
 import { buildWhatsAppUrl, getGeneralTripMessage, getEnquiryFallbackMessage } from '../utils/whatsapp';
 import { saveDraft, loadDraft, clearDraft } from '../utils/enquiryDraft';
@@ -10,6 +10,9 @@ import { CONTACT_SECTIONS } from '../data/pageSeo';
 import SendingNotice from '../components/enquiries/SendingNotice';
 import SpamTrap from '../components/enquiries/SpamTrap';
 import { useSite } from '../services/siteContent';
+
+/** Shown only once the owner has filled them in. */
+const OFFICIAL = [['legalName', 'Registered business name'], ['address', 'Business address'], ['gstNumber', 'GST number'], ['tourismRegistration', 'Tourism registration']];
 
 const DRAFT_KEY = 'contact';
 const EMPTY_FORM = { name: '', email: '', phone: '', message: '', website: '' };
@@ -125,6 +128,16 @@ export const ContactPage = () => {
                   <span className="text-sm">{contact.operationsCenter}</span>
                 </div>
               </div>
+
+              {OFFICIAL.filter(([field]) => contact[field]).map(([field, name]) => (
+                <div key={field} className="flex items-start gap-3">
+                  <Building2 className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-xs text-ivory/60 block">{name}</span>
+                    <span className="text-sm whitespace-pre-line">{contact[field]}</span>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="pt-4 border-t border-forest-light/50">

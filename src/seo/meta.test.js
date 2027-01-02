@@ -34,6 +34,19 @@ describe('page metadata', () => {
     ['"aggregateRating":', '"review":', '"offers":', '"priceRange":', '"address":'].forEach((word) => expect(text).not.toContain(word));
   });
 
+  it('prefers the search texts staff wrote in the admin panel', () => {
+    const own = { seoTitle: 'Own title', seoDescription: 'Own description' };
+    expect(destinationMeta({ ...DESTINATIONS_DATA[0], ...own })).toMatchObject({ title: 'Own title', description: 'Own description' });
+    expect(itineraryMeta({ ...SAMPLE_ITINERARIES_DATA[0], ...own })).toMatchObject({ title: 'Own title', description: 'Own description' });
+    expect(destinationMeta({ ...DESTINATIONS_DATA[0], seoTitle: null, seoDescription: null })).toEqual(destinationMeta(DESTINATIONS_DATA[0]));
+  });
+
+  it('names official business details only when they are filled in', () => {
+    const about = (contact) => staticMeta('/contact', { sections: { contact } }).jsonLd[0];
+    expect(about({ legalName: '', address: '', gstNumber: '' })).not.toHaveProperty('legalName');
+    expect(about({ legalName: 'Test Ltd', address: 'Test Road 1', gstNumber: 'TEST' })).toMatchObject({ legalName: 'Test Ltd', address: 'Test Road 1', taxID: 'TEST' });
+  });
+
   it('adds an offer only for a price that staff published', () => {
     const [trip] = itineraryMeta({ ...SAMPLE_ITINERARIES_DATA[0], price: { amount: 30000, discountedAmount: null, currency: 'INR' } }).jsonLd;
     expect(trip.offers).toMatchObject({ price: 30000, priceCurrency: 'INR' });
