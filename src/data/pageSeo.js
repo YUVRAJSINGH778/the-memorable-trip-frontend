@@ -67,6 +67,7 @@ export const DESTINATION_PAGES = {
       { heading: 'Meghalaya trips for parents, families and couples', blocks: [{ list: [
         'Travelling with older parents? See an [easy Meghalaya trip with parents](/trips/meghalaya-with-parents), with the walking effort at each sight.',
         'Bringing children? Our [Meghalaya family tour](/trips/meghalaya-family-tour) sorts activities by age.',
+        'Only a long weekend? Use the [4-day Meghalaya itinerary](/trips/meghalaya-4-days). Going as a group? See a [Meghalaya trip with friends](/trips/meghalaya-with-friends).',
         'Newly married? The [Meghalaya honeymoon route](/trips/meghalaya-honeymoon) adds a night by the river.',
       ] }] },
     ],

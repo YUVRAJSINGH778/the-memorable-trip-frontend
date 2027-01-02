@@ -238,6 +238,106 @@ export const TRIP_PAGES = [
     related: ['meghalaya-family-tour', 'meghalaya-honeymoon'],
   },
   {
+    slug: 'meghalaya-4-days',
+    title: 'Meghalaya Itinerary for 4 Days, 3 Nights From Guwahati',
+    description: 'A Meghalaya itinerary for 4 days and 3 nights from Guwahati: two honest routes, what to cut, latest flight times, and when a fifth day is worth it.',
+    heading: 'Meghalaya Itinerary for 4 Days From Guwahati',
+    name: 'Meghalaya in 4 days',
+    card: 'A long weekend with one big choice: the root bridge trek or the river at Dawki.',
+    photo: 'nohkalikai', photoAlt: 'Nohkalikai Falls near Sohra, Meghalaya', dest: 'meghalaya', itinerary: '5-day-meghalaya-wonder',
+    intro: 'Four days is enough for Shillong, Sohra and one more thing. Choose between the Nongriat root bridge trek and a day at Dawki. Many three-night plans squeeze in both, and then you see most of Meghalaya through a car window.',
+    sections: [
+      { heading: 'Route A: Sohra and the river at Dawki', blocks: [
+        'Take this one on a first visit, in a mixed group, or between November and February when the river is usually at its clearest.',
+        { table: { head: ['Day', 'Plan', 'Night'], rows: [
+          ['1', 'Guwahati to Shillong, about 100 km, with a stop at Umiam Lake', 'Shillong'],
+          ['2', 'Sohra day trip: Nohkalikai, Seven Sisters viewpoint and Mawsmai Cave', 'Shillong'],
+          ['3', 'Dawki boat ride and Mawlynnong, leaving by 7 am', 'Shillong'],
+          ['4', 'Shillong to Guwahati, about 3 hours', 'Departure'],
+        ] } },
+        'You keep one hotel for three nights. That saves packing every morning, at the price of driving back each evening.',
+      ] },
+      { heading: 'Route B: two nights in Sohra for the root bridge trek', blocks: [
+        { table: { head: ['Day', 'Plan', 'Night'], rows: [
+          ['1', 'Guwahati to Sohra through Shillong, about 155 km; start before noon', 'Sohra'],
+          ['2', 'Nongriat double-decker bridge with a registered guide', 'Sohra'],
+          ['3', 'Waterfall viewpoints at an easy pace, then Shillong', 'Shillong'],
+          ['4', 'Shillong to Guwahati', 'Departure'],
+        ] } },
+        `The trek has about 3,000 to 3,500 steps each way, so nothing else belongs on day 2. Since June 2025 a registered local guide has been compulsory for treks in East Khasi Hills, [according to this 2026 guide](${DHEERAJ}). Read our [root bridge trek guide](/guides/cherrapunji-sohra-living-root-bridges-guide) before you decide.`,
+      ] },
+      { heading: 'Which flights make four days work?', blocks: [
+        'Land in Guwahati by noon on day 1 and leave after 4 pm on day 4. With a late arrival you lose the first evening, and Route B becomes a drive in the dark.',
+        'Landing late anyway? Sleep in Guwahati, leave at 7 am, and treat the trip as three days: Shillong and Sohra only.',
+      ] },
+      { heading: 'What should you leave out?', blocks: [
+        { list: [
+          'Krang Suri Falls. It is beautiful, and it takes most of a day to reach and return.',
+          'Kaziranga. It needs two nights of its own; see the [Kaziranga plan from Guwahati](/trips/kaziranga-from-guwahati).',
+          'A second market or museum stop on a driving day. Keep that hour for bad weather.',
+        ] },
+        'If you can add one day, do. The [5-day Meghalaya itinerary](/itineraries/5-day-meghalaya-wonder) has room for both Sohra and the river.',
+      ] },
+    ],
+    faqs: [
+      { q: 'Is 4 days enough for Meghalaya?', a: 'Yes, for Shillong, Sohra and either Dawki or the Nongriat trek. For both, allow five days, or six if you like slow mornings.' },
+      { q: 'Can we do Meghalaya in 3 days?', a: 'You can see Shillong and Sohra in three days and two nights. Leave out Dawki, which is about 80 km from Shillong each way.' },
+      { q: 'Should we stay in Shillong or Sohra?', a: 'Shillong has more places to eat and suits Route A. Sohra puts you close to the waterfalls and the trek before the day visitors arrive, so it suits Route B.' },
+    ],
+    related: ['meghalaya-trip-cost', 'meghalaya-with-friends'],
+  },
+  {
+    slug: 'meghalaya-with-friends',
+    title: 'Meghalaya Trip With Friends: 5-Day Group Plan & Costs',
+    description: 'Plan a Meghalaya trip with friends: a 5-day route with the root bridge trek and a river night, how cars and rooms split by group size, and group rules.',
+    heading: 'Meghalaya Trip With Friends: A 5-Day Group Plan',
+    name: 'Meghalaya with friends',
+    card: 'The root bridge trek, a night by the river and a fair way to split the car.',
+    photo: 'krang-suri', photoAlt: 'Krang Suri waterfall in Meghalaya', dest: 'meghalaya', itinerary: '5-day-meghalaya-wonder',
+    intro: 'For a group of friends, take five days and put the Nongriat trek in the middle and a night by the Umngot River at the end. Four is the cheapest group size, because four people fill one small car. With five or more you need a bigger vehicle, and the sum changes.',
+    sections: [
+      { heading: 'A 5-day Meghalaya plan for friends', blocks: [
+        { table: { head: ['Day', 'Plan', 'Night'], rows: [
+          ['1', 'Guwahati to Sohra through Shillong, with a stop at Umiam Lake', 'Sohra'],
+          ['2', 'Nongriat double-decker root bridge, with a registered guide', 'Sohra'],
+          ['3', 'Caves and viewpoints, then down to the river', 'Shnongpdeng'],
+          ['4', 'Kayak or boat in the morning, Mawlynnong, then Shillong', 'Shillong'],
+          ['5', 'Shillong to Guwahati', 'Departure'],
+        ] } },
+        'The trek comes before the river for a reason. Legs are sore on day 3, and a boat is a good place to rest them. Travelling in the rains? Swap the river night for Shillong, because boats stop when the water is high.',
+      ] },
+      { heading: 'How do you split the car by group size?', blocks: [
+        `A small car with a driver is reported at about ₹3,500 to ₹4,500 a day in [Discover With Dheeraj's 2026 guide](${DHEERAJ}), which warns that these are older quotes. They are not our prices. At ₹4,000 a day for five days:`,
+        { table: { head: ['Friends', 'What you need', 'Car cost per person'], rows: [
+          ['2', 'One small car', '₹10,000'],
+          ['3', 'One small car', '₹6,667'],
+          ['4', 'One small car, with soft bags', '₹5,000'],
+          ['5 to 6', 'One larger car', 'Ask for the larger-car rate'],
+          ['8', 'Two small cars, or one van', '₹5,000 with two cars'],
+        ] } },
+        'Seven is the awkward number: one car is too tight and two are half empty. Find an eighth friend, or ask for a van. For hotels and the rest of the budget, see [what a Meghalaya trip costs](/trips/meghalaya-trip-cost).',
+      ] },
+      { heading: 'What should you agree on before you book?', blocks: [
+        { list: [
+          'Who is doing the trek. Those who skip it can spend the day at the viewpoints, but then the car has to serve both groups.',
+          'Rooms. Two or three to a room cuts the bill; small homestays in Sohra and Shnongpdeng may have only a few.',
+          'One person who holds the bookings and the emergency numbers.',
+          'What each person pays if somebody drops out. The car costs the same with one friend fewer.',
+        ] },
+      ] },
+      { heading: 'Rules and manners for groups', blocks: [
+        'Carry a photo ID for every person, because hotels and homestays have to register guests. Rented self-drive cars have reportedly been banned for tourists since June 2025, so plan on a car with a driver.',
+        'Villages around the root bridges and the river go to bed early and keep their lanes clean. Keep music off at night, carry your rubbish out, and ask before you photograph people. Wear a life jacket on the water, and do not swim after drinking.',
+      ] },
+    ],
+    faqs: [
+      { q: 'How many days do friends need in Meghalaya?', a: 'Five days covers the root bridge trek, Sohra, a river night and Shillong. With a long weekend, use a four-day route and choose either the trek or the river.' },
+      { q: 'Is Nongriat suitable for beginners?', a: 'A healthy beginner can do it slowly, but 3,000 to 3,500 steps each way will hurt the next day. Start early, take a registered guide and turn back if rain makes the steps slippery.' },
+      { q: 'Is Shnongpdeng or Dawki better for a group?', a: 'Shnongpdeng suits an overnight stay by the river. Dawki suits a quick boat ride on a day trip. They are on the same river, a few kilometres apart.' },
+    ],
+    related: ['meghalaya-trip-cost', 'meghalaya-4-days'],
+  },
+  {
     slug: 'assam-meghalaya-7-days',
     info: true,
     title: 'Assam and Meghalaya in 7 Days: Kaziranga to Sohra',
