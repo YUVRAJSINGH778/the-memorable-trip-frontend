@@ -85,14 +85,17 @@ ${table(['Vehicle', 'Gangtok and Pakyong', 'Mangan (North Sikkim)'], [
       ['December to February', 'Thin', 'Usually clearest', 'Good; cold mornings'],
       ['March to May', 'Building', 'Good until the rain builds', 'Warm; go early'],
       ['June to September', 'Fullest', 'Often high and muddy', 'Slippery; best avoided'],
-    ])}`,
+    ])}<h2>Is February a good time to visit Meghalaya?</h2><p>Yes, if Dawki and walking matter more to you than big waterfalls. February is usually dry, the river is often at its clearest and the trails have good grip. Waterfalls are thin. Evenings in Shillong are cold, so pack a warm jacket.</p><h2>Is March a good time to visit Meghalaya?</h2><p>March is milder and quieter than the December holidays. Mornings suit the root bridges and the river; showers become more likely towards the end of the month. It is a sensible choice for a <a href="/trips/meghalaya-with-parents">Meghalaya trip with parents</a>.</p>`,
   },
   'northeast-india-itinerary-ideas': {
     afterIntro: `<h2>Which Northeast India route should you choose?</h2><p>Choose by the number of days and what you want most. Do not put Sikkim and Meghalaya in one short trip: they use different airports, and the transfer costs about a day.</p>${table(['You want', 'Days', 'Route'], [
       ['Waterfalls and root bridges', '5', '<a href="/itineraries/5-day-meghalaya-wonder">Meghalaya from Guwahati</a>'],
       ['Rhinos and hills', '6 to 8', '<a href="/itineraries/6-day-assam-meghalaya-harmony">Kaziranga and Meghalaya</a>'],
       ['Mountains and monasteries', '7', '<a href="/itineraries/7-day-sikkim-himalayan-grandeur">Gangtok, Tsomgo and Pelling</a>'],
-    ])}`,
+    ])}<h2>A 7-day North East India itinerary</h2><p>With one week, combine Kaziranga and Meghalaya from Guwahati. It is the widest mix of scenery you can reach without a second flight.</p>${table(['Day', 'Plan', 'Night'], [
+      ['1', 'Guwahati to Kaziranga', 'Kaziranga'], ['2', 'Two safaris in different ranges', 'Kaziranga'], ['3', 'Drive to Shillong, about 6 hours', 'Shillong'],
+      ['4', 'Shillong to Sohra', 'Sohra'], ['5', 'Root bridge trek, or caves and waterfalls', 'Sohra'], ['6', 'Dawki and Mawlynnong', 'Shillong'], ['7', 'Shillong to Guwahati', 'Departure'],
+    ])}<p>The <a href="/trips/assam-meghalaya-tour-package">7-day Assam Meghalaya tour package</a> explains the drives and what to ask an operator.</p><h2>A 10-day North East India itinerary</h2><p>Ten days lets you slow the same route down. Use the three extra nights for a stop by the river at Shnongpdeng, a night in Nongriat and an evening in Guwahati. Adding Sikkim is possible, but a flight or a long train ride to Bagdogra uses up most of a day and leaves about four days there.</p><p>Travelling with others? See routes for <a href="/trips/meghalaya-with-parents">parents</a>, <a href="/trips/meghalaya-family-tour">children</a> and <a href="/trips/meghalaya-honeymoon">couples</a>.</p>`,
   },
   'what-to-pack-for-northeast-india': {
     afterIntro: `<h2>What to pack for each route</h2>${table(['Route', 'Do not forget'], [

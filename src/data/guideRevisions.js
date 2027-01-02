@@ -43,9 +43,9 @@ export const GUIDE_REVISIONS = {
     readingMinutes: 4,
   },
   'northeast-india-itinerary-ideas': {
-    title: 'Northeast India Itinerary Ideas: 5 to 10 Days',
-    seoDescription: 'Three Northeast India routes for 5 to 10 days: Meghalaya, Kaziranga with Meghalaya, or Sikkim. See which fits your dates and what to leave out.',
-    readingMinutes: 3,
+    title: 'Northeast India Trip Itinerary: 5, 7 and 10-Day Routes',
+    seoDescription: 'North East India trip itinerary for 5, 7 or 10 days, with night stops: Meghalaya, Kaziranga with Meghalaya, or Sikkim. See what fits and what to skip.',
+    readingMinutes: 5,
   },
   'what-to-pack-for-northeast-india': {
     seoDescription: 'Packing list for Meghalaya, Assam and Sikkim: shoes with grip, rain gear, winter layers, ID for permits, and what to keep in your day bag.',
