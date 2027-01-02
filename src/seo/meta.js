@@ -112,8 +112,8 @@ export const staticMeta = (path, site = {}) => {
         'Day-by-day Northeast India itineraries: 5 days in Meghalaya, 6 days in Assam and Meghalaya, or 7 days in Sikkim. Adapt one to your dates and budget.',
         { jsonLd: [crumbs([['Home', '/'], ['Sample Itineraries', '/itineraries']])] });
     case '/trips':
-      return page(path, 'Private Northeast India Trips: Family, Couple & Wildlife',
-        'Choose a private Northeast India trip by who is travelling: parents, kids or couples, plus Kaziranga, North Sikkim and Assam with Meghalaya routes.',
+      return page(path, 'Northeast India Trip Ideas: Family, Couple & Wildlife',
+        'Northeast India trip ideas by who is travelling: parents, kids or couples, plus day-by-day routes for Kaziranga, North Sikkim and Assam with Meghalaya.',
         { jsonLd: [crumbs([['Home', '/'], ['Trips', '/trips']]),
           { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: TRIP_PAGES.map((trip, index) => ({ '@type': 'ListItem', position: index + 1, url: `${SITE_URL}/trips/${trip.slug}`, name: trip.heading })) }] });
     case '/plan-trip':

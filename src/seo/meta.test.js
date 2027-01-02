@@ -59,6 +59,11 @@ describe('page metadata', () => {
       expect(DESTINATIONS_DATA.some((d) => d.slug === trip.dest)).toBe(true);
       expect(SAMPLE_ITINERARIES_DATA.some((i) => i.slug === trip.itinerary)).toBe(true);
       expect(trip.faqs.length).toBeGreaterThan(1);
+      // Assam and Sikkim require tour operators to register: no offer on those pages until that is confirmed
+      if (trip.dest !== 'meghalaya') {
+        expect(trip.info).toBe(true);
+        expect(`${trip.title} ${trip.description} ${trip.heading}`).not.toMatch(/package|private|quote/i);
+      }
     });
   });
 

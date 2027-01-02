@@ -11,6 +11,19 @@ import { TRIPS_UPDATED, tripPage, tripPhoto } from '../data/tripPages';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { shortDate } from '../utils/formatters';
 
+/** A page that is information only points to more planning help and offers nothing for sale. */
+const PlanningLinks = ({ trip }) => (
+  <p className="text-sm sm:text-base text-charcoal/85">
+    Compare the <Link to={`/itineraries/${trip.itinerary}`} className="text-forest font-medium underline">{ITINERARY_LABEL[trip.itinerary]}</Link> or read
+    our <a href="/guides" className="text-forest font-medium underline">travel guides</a>.
+  </p>
+);
+
+const ITINERARY_LABEL = {
+  '6-day-assam-meghalaya-harmony': '6-day Assam Meghalaya itinerary',
+  '7-day-sikkim-himalayan-grandeur': '7-day Gangtok and Pelling itinerary',
+};
+
 const Actions = ({ trip }) => (
   <div className="flex flex-col sm:flex-row gap-3">
     <Link to={`/plan-trip?dest=${trip.dest}&itinerary=${trip.itinerary}`} className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-sm">
@@ -35,8 +48,8 @@ export const TripDetailPage = () => {
       <div className="space-y-6">
         <h1 className="text-3xl sm:text-5xl font-serif font-bold text-forest-dark leading-tight">{trip.heading}</h1>
         <p className="max-w-3xl text-base sm:text-lg text-charcoal/85 leading-relaxed">{trip.intro}</p>
-        <Actions trip={trip} />
-        <p className="text-xs text-charcoal/80">Last checked <time dateTime={TRIPS_UPDATED.slice(0, 10)}>{shortDate(TRIPS_UPDATED.slice(0, 10))}</time>. Sample plan: hotels, car and price are confirmed in your quotation.</p>
+        {trip.info ? <PlanningLinks trip={trip} /> : <Actions trip={trip} />}
+        <p className="text-xs text-charcoal/80">Last checked <time dateTime={TRIPS_UPDATED.slice(0, 10)}>{shortDate(TRIPS_UPDATED.slice(0, 10))}</time>. {trip.info ? 'This page is travel information, not an offer. Rules, roads and park dates change, so confirm them before you book.' : 'Sample plan: hotels, car and price are confirmed in your quotation.'}</p>
       </div>
       <div className="relative h-64 sm:h-96 rounded-3xl overflow-hidden bg-forest-dark">
         <DestinationImage src={tripPhoto(trip)} alt={trip.photoAlt} sizes="(min-width: 1024px) 960px, 100vw" loading="eager" priority className="w-full h-full object-cover" />
@@ -47,11 +60,11 @@ export const TripDetailPage = () => {
         <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark">Common questions</h2>
         <FaqList key={slug} faqs={trip.faqs} id="trip-faq" />
       </section>
-      <aside className="bg-ivory rounded-3xl p-8 border border-gold/40 space-y-5">
+      {!trip.info && <aside className="bg-ivory rounded-3xl p-8 border border-gold/40 space-y-5">
         <h2 className="text-2xl font-serif font-bold text-forest-dark">Get this route for your dates</h2>
         <p className="text-sm text-charcoal/80 leading-relaxed max-w-2xl">Send your dates, group size and budget. You receive a day-by-day plan with a written quotation, and an enquiry costs nothing.</p>
         <Actions trip={trip} />
-      </aside>
+      </aside>}
       <section className="space-y-6">
         <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark">Related trips</h2>
         <TripCards trips={trip.related.map(tripPage)} headingLevel="h3" />

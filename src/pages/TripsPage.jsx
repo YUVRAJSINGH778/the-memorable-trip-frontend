@@ -24,7 +24,7 @@ export const TripCards = ({ trips, headingLevel: Heading = 'h2' }) => (
 export const TripsPage = () => (
   <div className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-20">
     <div className="max-w-3xl space-y-4">
-      <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark">Private Northeast India Trips by Type</h1>
+      <h1 className="text-4xl sm:text-5xl font-serif font-bold text-forest-dark">Northeast India Trip Ideas by Type</h1>
       <p className="text-base sm:text-lg text-charcoal/80 leading-relaxed">
         Start with who is travelling or how many days you have. Each page gives a day-by-day route, the sights to skip, and what to ask before you pay anyone.
         To compare regions first, see our <Link to="/destinations" className="text-forest font-medium underline">Northeast India destinations</Link>.

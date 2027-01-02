@@ -3,13 +3,26 @@
  * Only published facts with their source, and how our sample routes are built. Prices quoted from others are named as such:
  * our own prices appear only when staff publish them in the admin panel.
  *
+ * `info: true` marks a page that is travel information only: it makes no offer and has no quote button. Assam and Sikkim require
+ * tour operators to register, so those pages stay that way until the owner confirms a registration.
+ *
  * In text, [label](/path) becomes a link.
  */
+const ASSAM_ACT = 'https://tourism.assam.gov.in/document/acts';
 const DHEERAJ = 'https://discoverwithdheeraj.com/meghalaya-travel-guide-2026/';
 const SENIOR = 'https://www.meghalayatourism.in/experiences/travel-by-traveller-type/senior-friendly-and-differently-abled/';
 const SIKKIM_PAP = 'https://www.sikkimtourism.gov.in/pap';
 
 export const TRIPS_UPDATED = '2027-01-02T00:00:00Z';
+
+const ASSAM_CHECK = { heading: 'How to check that an Assam operator is registered', blocks: [
+  `Ask to see the certificate before you pay. Under the [Assam Tourism (Development and Registration) Act, 2024](${ASSAM_ACT}), tour operators, travel agents, tourist transport operators and guides working in the state have to register with the Director of Tourism. Section 32 says a registered business must show its certificate to any genuine customer who asks.`,
+  { list: [
+    'Match the name on the certificate with the name on your invoice and the bank account.',
+    'Check the date. Registration has to be renewed after three years.',
+    'The Act provides for a public register on the state government website. If you cannot find a name there, ask the Directorate of Tourism.',
+  ] },
+] };
 
 export const TRIP_PAGES = [
   {
@@ -96,7 +109,7 @@ export const TRIP_PAGES = [
           ['5', 'Morning boat ride, then back to Shillong', 'Shillong'],
           ['6', 'Shillong to Guwahati', 'Departure'],
         ] } },
-        'Day 4 is the longest drive. Leave after breakfast, and do not add another waterfall. If your children would rather see rhinos than rivers, compare the [Assam and Meghalaya tour package](/trips/assam-meghalaya-tour-package).',
+        'Day 4 is the longest drive. Leave after breakfast, and do not add another waterfall. If your children would rather see rhinos than rivers, compare the [7-day Assam and Meghalaya route](/trips/assam-meghalaya-7-days).',
       ] },
       { heading: 'Car, rooms and food with children', blocks: [
         { list: [
@@ -117,7 +130,7 @@ export const TRIP_PAGES = [
       { q: 'Which cave in Sohra is better for kids?', a: 'Mawsmai Cave is short and lit, and children usually enjoy it, though some parts are low and narrow. Anyone who dislikes tight spaces should choose Arwah Cave instead. Check both are open before you go.' },
       { q: 'Do we need a big car for a family of four?', a: 'A small car carries four people, but not four large suitcases. With two children and luggage, a six or seven-seat car is more comfortable on a six-day route.' },
     ],
-    related: ['meghalaya-with-parents', 'assam-meghalaya-tour-package'],
+    related: ['meghalaya-with-parents', 'assam-meghalaya-7-days'],
   },
   {
     slug: 'meghalaya-honeymoon',
@@ -166,7 +179,7 @@ export const TRIP_PAGES = [
       { q: 'Which month is best for a Meghalaya honeymoon?', a: 'November is the best compromise, with waterfalls still flowing and the river clearing. December to February usually has the clearest water and cold nights. June to September is for couples who like rain and can accept cancelled plans.' },
       { q: 'Is the river at Dawki always clear?', a: 'No. It is usually clearest from November to April, and rain or roadworks upstream can cloud it for days. Ask for photographs from the same week before you plan the trip around it.' },
     ],
-    related: ['meghalaya-trip-cost', 'assam-meghalaya-tour-package'],
+    related: ['meghalaya-trip-cost', 'assam-meghalaya-7-days'],
   },
   {
     slug: 'meghalaya-trip-cost',
@@ -225,10 +238,11 @@ export const TRIP_PAGES = [
     related: ['meghalaya-family-tour', 'meghalaya-honeymoon'],
   },
   {
-    slug: 'assam-meghalaya-tour-package',
-    title: 'Assam Meghalaya Tour Package: 7 Days With Kaziranga',
-    description: 'A private 7-day Assam Meghalaya tour package from Guwahati: two nights at Kaziranga, two in Sohra, Dawki and Shillong, with honest drive times.',
-    heading: 'Assam Meghalaya Tour Package: 7 Days From Guwahati',
+    slug: 'assam-meghalaya-7-days',
+    info: true,
+    title: 'Assam and Meghalaya in 7 Days: Kaziranga to Sohra',
+    description: 'Assam and Meghalaya in 7 days from Guwahati: two nights at Kaziranga, two in Sohra, then Dawki and Shillong, with drive times and operator checks.',
+    heading: 'Assam and Meghalaya in 7 Days From Guwahati',
     name: 'Assam and Meghalaya in 7 days',
     card: 'Two Kaziranga safaris, two nights in Sohra and a day at Dawki, without doubling back every evening.',
     photo: 'kaziranga-elephant', photoAlt: 'Elephant in Kaziranga National Park', dest: 'assam-guwahati', itinerary: '6-day-assam-meghalaya-harmony',
@@ -244,7 +258,7 @@ export const TRIP_PAGES = [
           ['6', 'Sohra, Dawki, Mawlynnong, Shillong', 'The longest hill day', 'Shillong'],
           ['7', 'Shillong to Guwahati, 100 km', 'About 3 hours', 'Departure'],
         ] } },
-        'Short of time? Compare it with our [6-day Assam and Meghalaya itinerary](/itineraries/6-day-assam-meghalaya-harmony), which keeps both safaris and drops the Sohra nights.',
+        'Short of time? Compare it with the [6-day Assam Meghalaya itinerary](/itineraries/6-day-assam-meghalaya-harmony), which keeps both safaris and drops the Sohra nights.',
       ] },
       { heading: 'Why Kaziranga should come first', blocks: [
         'Starting with the park puts the two long drives on days 1 and 3, while everyone is still fresh. It also protects the safaris. If a slot is full, you still have time to change it. At the end of the trip you would not.',
@@ -267,19 +281,21 @@ export const TRIP_PAGES = [
           'What happens if the park closes a range?',
         ] },
       ] },
+      ASSAM_CHECK,
     ],
     faqs: [
       { q: 'How many days do you need for Assam and Meghalaya?', a: 'Seven days covers Kaziranga, Shillong, Sohra and Dawki at a fair pace. Six is the minimum. With nine or ten, add a night by the river and a night in Guwahati.' },
       { q: 'How far is Kaziranga from Shillong?', a: 'Allow about six hours by road. Treat it as a travel day, with lunch on the way and no sightseeing promised on arrival.' },
       { q: 'Should we start in Kaziranga or Shillong?', a: 'Start in Kaziranga if the wildlife matters most, because you keep a chance to rebook a safari. Start in Shillong only if your flight lands too late for the longer drive.' },
     ],
-    related: ['kaziranga-tour-from-guwahati', 'meghalaya-family-tour'],
+    related: ['kaziranga-from-guwahati', 'meghalaya-family-tour'],
   },
   {
-    slug: 'kaziranga-tour-from-guwahati',
-    title: 'Kaziranga Tour Package From Guwahati: 3 Days, 2 Nights',
-    description: 'A private 3-day Kaziranga tour package from Guwahati: two safaris in two ranges, drive times, what safari prices include, and the best months.',
-    heading: 'Kaziranga Tour Package From Guwahati: 3 Days',
+    slug: 'kaziranga-from-guwahati',
+    info: true,
+    title: 'Kaziranga From Guwahati: 3-Day Itinerary & Safari Plan',
+    description: 'Kaziranga from Guwahati in 3 days: two safaris in two ranges, drive times, what a safari price includes, the best months and how to check an operator.',
+    heading: 'Kaziranga From Guwahati: A 3-Day Itinerary',
     name: 'Kaziranga in 3 days',
     card: 'Two nights near the park and two safaris in different ranges, starting and ending in Guwahati.',
     photo: 'assam', photoAlt: 'One-horned rhinoceros in Kaziranga National Park', dest: 'assam-guwahati', itinerary: '6-day-assam-meghalaya-harmony',
@@ -308,21 +324,23 @@ export const TRIP_PAGES = [
       { heading: 'Best time for a Kaziranga trip', blocks: [
         'November to April. Mornings from December to February are cold in an open jeep and sometimes foggy, so bring a jacket and a scarf. In March and April the grass is shorter and animals gather near water. The park closes in the monsoon, usually from May until early October.',
         'No operator can promise you a rhino, though Kaziranga is one of the best places in the world to look for one. Seeing a tiger is rare.',
-        'If you have a full week, continue to the hills with the [7-day Assam and Meghalaya tour](/trips/assam-meghalaya-tour-package). For more on the state, see [Assam tour packages](/destinations/assam-guwahati).',
+        'If you have a full week, continue to the hills with the [7-day Assam and Meghalaya route](/trips/assam-meghalaya-7-days). For more on the state, see our [Assam and Guwahati page](/destinations/assam-guwahati).',
       ] },
+      ASSAM_CHECK,
     ],
     faqs: [
       { q: 'Can you visit Kaziranga from Guwahati in one day?', a: 'Not sensibly. You would spend about nine hours in the car and risk missing the last safari entry. Stay at least one night, and preferably two.' },
       { q: 'How many safaris should we book?', a: 'Two, in different ranges. One can be spoiled by fog or bad luck. A third is worth it for photographers and birdwatchers.' },
       { q: 'Is a jeep or an elephant safari better?', a: 'A jeep covers more ground, seats a family together and is easier to book. Elephant rides raise animal-welfare concerns for many travellers, so a jeep is our suggestion.' },
     ],
-    related: ['assam-meghalaya-tour-package', 'north-sikkim-tour'],
+    related: ['assam-meghalaya-7-days', 'north-sikkim-itinerary-7-days'],
   },
   {
-    slug: 'north-sikkim-tour',
-    title: 'North Sikkim Tour Package: Lachen & Lachung, 7 Days',
-    description: 'Plan a private North Sikkim tour package for 2027: a 7-day Gangtok, Lachen and Lachung route, new permit rules, altitude and winter road closures.',
-    heading: 'North Sikkim Tour Package: Lachen and Lachung',
+    slug: 'north-sikkim-itinerary-7-days',
+    info: true,
+    title: 'North Sikkim Itinerary for 7 Days: Lachen & Lachung',
+    description: 'A North Sikkim itinerary for 7 days from Bagdogra: Gangtok, Lachen, Lachung and Yumthang, with 2027 permit rules, altitude and winter road closures.',
+    heading: 'North Sikkim Itinerary for 7 Days: Lachen and Lachung',
     name: 'North Sikkim in 7 days',
     card: 'Gangtok, Lachen, Gurudongmar when open, Lachung and Yumthang, with time to acclimatise.',
     photo: 'yumthang', photoAlt: 'Yumthang Valley in North Sikkim', dest: 'sikkim', itinerary: '7-day-sikkim-himalayan-grandeur',
@@ -351,7 +369,7 @@ export const TRIP_PAGES = [
       ] },
       { heading: 'North Sikkim permits in 2027', blocks: [
         'Indian travellers need a Protected Area Permit for Lachen, Lachung, Yumthang and Gurudongmar. Foreign nationals need further permits and cannot visit Gurudongmar. Permits are reported to cover at least three days, which rules out a one-night dash.',
-        `Before you pay, ask any company, including us, for the name of the approved agency that files your application. The rules are on the Sikkim Tourism Department's [permit page](${SIKKIM_PAP}), and our [Sikkim permit guide](/guides/sikkim-permits-explained) explains them in plain words.`,
+        `Before you pay, ask the company for the name of the approved agency that files your application. The rules are on the Sikkim Tourism Department's [permit page](${SIKKIM_PAP}), and our [Sikkim permit guide](/guides/sikkim-permits-explained) explains them in plain words.`,
       ] },
       { heading: 'Who should not go to Gurudongmar?', blocks: [
         'The lake is above 17,000 feet. The climb from Lachen gains about 8,000 feet in one morning, and that is hard on anyone.',
@@ -360,7 +378,7 @@ export const TRIP_PAGES = [
           'Spend two nights in Gangtok and one in Lachen first. Do not go straight up from the plains.',
           'Stay at the lake briefly, and turn back at once with a bad headache, vomiting or confusion.',
         ] },
-        'Yumthang is far lower and is a good day for those who stay behind. Read more about [Sikkim tour packages](/destinations/sikkim).',
+        'Yumthang is far lower and is a good day for those who stay behind. Read more about [visiting Sikkim](/destinations/sikkim).',
       ] },
     ],
     faqs: [
@@ -368,7 +386,7 @@ export const TRIP_PAGES = [
       { q: 'Can foreigners visit North Sikkim?', a: 'Lachen, Lachung and Yumthang are possible with the right permits, arranged through an operator. Gurudongmar Lake is not open to foreign nationals. Confirm the rule for your nationality before you book flights.' },
       { q: 'Can we go to North Sikkim in our own car?', a: 'Do not plan on it. Access usually runs through a registered operator with a local vehicle and driver. Ask the operator who files your permit what is allowed for your dates.' },
     ],
-    related: ['kaziranga-tour-from-guwahati', 'assam-meghalaya-tour-package'],
+    related: ['kaziranga-from-guwahati', 'assam-meghalaya-7-days'],
   },
 ];
 

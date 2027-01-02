@@ -83,7 +83,7 @@ export const DESTINATION_PAGES = {
           ['3 to 4', 'Guwahati and two nights at Kaziranga', 'Wildlife in a short break'],
           ['6 to 8', 'Kaziranga, Shillong, Sohra and Dawki', 'A first trip to the region'],
         ] } },
-        'The [6-day Assam and Meghalaya itinerary](/itineraries/6-day-assam-meghalaya-harmony) shows the combined route day by day. The longer [7-day Assam Meghalaya tour package](/trips/assam-meghalaya-tour-package) adds two nights in Sohra. Only want the park? See the [3-day Kaziranga tour from Guwahati](/trips/kaziranga-tour-from-guwahati).',
+        'The [Assam Meghalaya itinerary for 6 days](/itineraries/6-day-assam-meghalaya-harmony) shows the combined route day by day. The longer [7-day Assam and Meghalaya route](/trips/assam-meghalaya-7-days) adds two nights in Sohra. Only want the park? See the [3-day Kaziranga itinerary from Guwahati](/trips/kaziranga-from-guwahati).',
       ] },
       { heading: 'Which Kaziranga safari range should you choose?', blocks: [
         'If you have two safaris, book two different ranges. Kohora and Bagori are the usual choice for a first visit and were the first to open for jeeps in the 2026-27 season.',
@@ -129,7 +129,7 @@ export const DESTINATION_PAGES = {
           ['7 to 8', 'Gangtok, Lachen, Lachung', 'High mountain scenery'],
           ['9 to 10', 'Both regions with a buffer day', 'Travellers who dislike rushing'],
         ] } },
-        'See the [7-day Sikkim itinerary from Bagdogra](/itineraries/7-day-sikkim-himalayan-grandeur) and our [Gangtok travel guide](/guides/gangtok-travel-guide). For high valleys instead of Pelling, compare the [North Sikkim tour with Lachen and Lachung](/trips/north-sikkim-tour).',
+        'See the [7-day Sikkim itinerary from Bagdogra](/itineraries/7-day-sikkim-himalayan-grandeur) and our [Gangtok travel guide](/guides/gangtok-travel-guide). For high valleys instead of Pelling, compare the [North Sikkim itinerary for 7 days](/trips/north-sikkim-itinerary-7-days).',
       ] },
       { heading: 'Sikkim vehicle entry fees from January 2027', blocks: [
         `These fees apply in designated Reserve Forest areas only, as [reported by Outlook Traveller](${OUTLOOK}). Ask whether your quotation includes them.`,
@@ -175,8 +175,8 @@ export const ITINERARY_PAGES = {
     ],
   },
   '6-day-assam-meghalaya-harmony': {
-    title: '6-Day Assam & Meghalaya Itinerary: Kaziranga to Dawki',
-    description: 'A 6-day Assam and Meghalaya itinerary from Guwahati: two nights at Kaziranga, then Shillong, Sohra, Dawki and Mawlynnong, with honest drive times.',
+    title: 'Assam Meghalaya Itinerary: 6 Days, Kaziranga to Dawki',
+    description: 'Assam Meghalaya itinerary for 6 days from Guwahati, with drive times and night stops. Compare 5, 7 and 9-day versions and the best months to go.',
     sections: [
       { heading: 'Route at a glance', blocks: [{ table: { head: ['Day', 'Main journey', 'Night'], rows: [
         ['1', 'Guwahati to Kaziranga, about 4.5 hours', 'Kaziranga'],
@@ -187,7 +187,23 @@ export const ITINERARY_PAGES = {
         ['6', 'Shillong to Guwahati, about 100 km', 'Departure'],
       ] } }] },
       { heading: 'Is six days enough for Assam and Meghalaya?', blocks: [
-        'Six days is the practical minimum. You get two safaris and two full days in Meghalaya, but there is no room for the Nongriat trek. The [7-day Assam Meghalaya tour package](/trips/assam-meghalaya-tour-package) adds Sohra nights if the double-decker bridge matters to you.',
+        'Six days is the practical minimum. You get two safaris and two full days in Meghalaya, but there is no room for the Nongriat trek. The [7-day Assam and Meghalaya route](/trips/assam-meghalaya-7-days) adds Sohra nights if the double-decker bridge matters to you.',
+      ] },
+      { heading: 'Assam Meghalaya itinerary for 5, 6, 7 or 9 days', blocks: [
+        'Keep two nights at Kaziranga in every version. Cut or add nights in the hills instead.',
+        { table: { head: ['Days', 'Nights', 'What changes'], rows: [
+          ['5', 'Kaziranga 2, Shillong 2', 'Choose Sohra or Dawki, not both'],
+          ['6', 'Kaziranga 2, Shillong 3', 'Both, as day trips from one hotel'],
+          ['7', 'Kaziranga 2, Shillong 1, Sohra 2, Shillong 1', 'Time for the Nongriat root bridge trek'],
+          ['9', 'Kaziranga 2, Shillong 1, Sohra 2, Shnongpdeng 1, Shillong 1, Guwahati 1', 'A river night and a safe margin for the flight'],
+        ] } },
+      ] },
+      { heading: 'When is the best time for Assam and Meghalaya together?', blocks: [
+        'November to April suits both. Kaziranga is open, the hill trails are mostly dry, and the Umngot River at Dawki is clearest in the colder months. October has fuller waterfalls, but the park opens range by range. From May to September the park is usually closed and Meghalaya gets its heaviest rain.',
+      ] },
+      { heading: 'Should you visit Kaziranga or Meghalaya first?', blocks: [
+        'Kaziranga first. If fog or a full slot costs you a safari on day 2, you can still try for another before you leave. It also puts the six-hour drive in the middle of the trip and leaves about 100 km for the last day.',
+        'Hiring a car or an agent in Assam? Operators there have to be registered, and you may ask to see the certificate. The [7-day route page](/trips/assam-meghalaya-7-days) explains how to check.',
       ] },
       { heading: 'How to adapt this route', blocks: [{ list: [
         'Travel between November and April if the safaris are the main reason. The park closes in the monsoon; see the [Kaziranga safari guide](/guides/kaziranga-national-park-safari-guide).',
@@ -210,7 +226,7 @@ export const ITINERARY_PAGES = {
         ['7', 'Drive down to Bagdogra or NJP', 'Departure'],
       ] } }] },
       { heading: 'Does this route include Gurudongmar or Nathula?', blocks: [
-        'No Gurudongmar: the lake needs its own permit and extra nights, as on our [North Sikkim route](/trips/north-sikkim-tour). Nathula can be added to day 2 for Indian travellers when the pass is open and a permit is granted.',
+        'No Gurudongmar: the lake needs its own permit and extra nights, as on the [North Sikkim itinerary](/trips/north-sikkim-itinerary-7-days). Nathula can be added to day 2 for Indian travellers when the pass is open and a permit is granted.',
         'Consider swapping days 2 and 3 if anyone is worried about altitude. An extra night in Gangtok before Tsomgo Lake helps.',
       ] },
       { heading: 'What to arrange before you travel', blocks: [{ list: [
