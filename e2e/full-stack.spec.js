@@ -14,9 +14,7 @@ test('an enquiry whose reply is lost is saved once', async ({ page }) => {
   });
   await completeWizard(page, { requests: 'Full-stack test' });
   await submitWizard(page);
-  await expect(page.getByRole('alert')).toContainText('has not been sent');
-  await page.getByRole('alert').getByRole('button', { name: 'Try Again' }).click();
-
+  // The website repeats it by itself with the same key, and the backend answers with the saved enquiry
   await expect(page.getByText('Your Journey Plan Is In Motion!')).toBeVisible();
   expect(replies.map((r) => r.status)).toEqual([201, 200]);
   expect(replies[1].body).toEqual(replies[0].body);

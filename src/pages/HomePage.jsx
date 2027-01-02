@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Compass, MapPin, Calendar, CheckCircle2, ChevronRight, 
-  Sparkles, ShieldCheck, HeartHandshake, PhoneCall, MessageCircle, ChevronDown, ChevronUp, ChevronLeft, ArrowUpRight 
+  Sparkles, ShieldCheck, HeartHandshake, PhoneCall, MessageCircle, ChevronLeft, ArrowUpRight 
 } from 'lucide-react';
 import destinationService from '../services/destinationService';
 import itineraryService from '../services/itineraryService';
@@ -13,9 +13,10 @@ import { useSite } from '../services/siteContent';
 import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
 import OfferList from '../components/common/OfferList';
+import FaqList from '../components/common/FaqList';
+import ReviewList from '../components/common/ReviewList';
 import PackagePrice from '../components/common/PackagePrice';
 import { GuideCards } from './GuidePage';
-import Stars from '../components/common/Stars';
 import TravelSearch from '../components/common/TravelSearch';
 import JourneyCatalog from '../components/common/JourneyCatalog';
 import { SIKKIM_PHOTO, NOHKALIKAI_PHOTO, DAWKI_PHOTO, HOME_HERO_PHOTO } from '../data/destinationPhotos';
@@ -39,7 +40,6 @@ export const HomePage = () => {
   const hero = banners.find((banner) => banner.placement === 'home-hero') ?? banners[0];
   const [destinations, setDestinations] = useState(() => featuredOrAll(prerendered('destinations') ?? []));
   const [itineraries, setItineraries] = useState(() => featuredOrAll(prerendered('itineraries') ?? []));
-  const [openFaq, setOpenFaq] = useState(null);
   const [heroView, setHeroView] = useState(0);
   // Admin-published custom banners are respected; the curated gallery is only for the built-in hero.
   const hasGallery = !previewOf('banners') && [SIKKIM_PHOTO.src, DAWKI_PHOTO.src, HOME_HERO_PHOTO.src].includes(hero.image);
@@ -50,10 +50,6 @@ export const HomePage = () => {
     destinationService.getAllDestinations().then((all) => setDestinations(featuredOrAll(all)));
     itineraryService.getAllItineraries().then((all) => setItineraries(featuredOrAll(all)));
   }, []);
-
-  const toggleFaq = (index) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
 
   return (
     <div className="home-journey coast-home pb-20">
@@ -267,29 +263,7 @@ export const HomePage = () => {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {reviews.map((t) => (
-                <div key={t.id} className="bg-white p-6 rounded-2xl border border-neutral-border shadow-soft flex flex-col justify-between">
-                  <div className="mb-6 space-y-3">
-                    <Stars rating={t.rating} />
-                    <p className="text-sm text-charcoal/80 italic leading-relaxed">
-                      "{t.quote}"
-                    </p>
-                    {t.photos?.length > 0 && (
-                      <div className="flex gap-2">
-                        {t.photos.map((photo) => (
-                          <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" className="w-20 h-20 rounded-lg object-cover" />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <div className="pt-4 border-t border-neutral-border">
-                    <p className="font-semibold text-forest-dark text-sm">{t.author}</p>
-                    <p className="text-xs text-neutral-grey">{[t.location, t.tripType].filter(Boolean).join(' • ')}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ReviewList reviews={reviews} />
           </div>
         </section>
       )}
@@ -304,31 +278,7 @@ export const HomePage = () => {
           </h2>
         </div>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openFaq === index;
-            return (
-              <div key={index} className="bg-white rounded-xl border border-neutral-border overflow-hidden transition-all">
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  aria-expanded={isOpen}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-dark"
-                >
-                  <span className="text-sm sm:text-base font-serif font-semibold text-forest-dark">
-                    {faq.q}
-                  </span>
-                  {isOpen ? <ChevronUp className="w-5 h-5 text-gold shrink-0" /> : <ChevronDown className="w-5 h-5 text-neutral-grey shrink-0" />}
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-charcoal/80 leading-relaxed border-t border-neutral-border/40">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <FaqList faqs={faqs} id="home-faq" />
       </section>
 
       {/* 9. BOTTOM CTA CONVERSION BANNER */}

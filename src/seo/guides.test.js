@@ -16,7 +16,7 @@ describe('guide pages', () => {
     const [article, crumbs] = meta.jsonLd;
     expect(article['@type']).toBe('Article');
     expect(article.datePublished).toBe('2026-12-20T10:00:00Z');
-    expect(article.author).toEqual({ '@id': 'https://thememorabletrip.com/#organization' });
+    expect(article.author).toMatchObject({ '@id': 'https://thememorabletrip.com/#organization', name: 'The Memorable Trip' });
     expect(crumbs.itemListElement.map((i) => i.name)).toEqual(['Home', 'Travel Guides', 'Sikkim Permits']);
     expect(headTags(meta)).toContain('<meta property="article:modified_time" content="2026-12-22T10:00:00Z" />');
     expect(JSON.stringify(meta.jsonLd)).not.toMatch(/"(aggregateRating|review|offers|price)"/);

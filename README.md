@@ -63,3 +63,13 @@ The home page links to published guides under `/guides/:slug`. On Cloudflare, th
 After an edit, check that the Pages build finishes and that the article appears in the sitemap. Withdrawal requires a successful rebuild to retire cached HTML. If the API is unavailable, retry the build once it recovers. Run npm run check:seo after a build to validate the generated pages.
 
 When consent is granted, page_view includes content_group, and enquiry_start records the first change to a contact or planner form. Use generate_lead for API-confirmed submissions. Do not count a contact link click as a saved enquiry.
+
+## Corrected content that the admin panel does not have yet
+
+The live texts come from the admin panel, which was first filled from `src/data`. When a built-in text is corrected, the panel still holds the old one. `src/data/contentRevisions.js` shows the corrected text only while the published field is exactly the old wording, so edits made in the panel always win. Guides work the same way by date: `guideRevisions.js` and `guideBodies.js` apply until the guide is next saved in the panel. Delete an entry once the panel has the new text. Search titles, descriptions and planning sections are in `src/data/pageSeo.js`.
+
+To check a build with published content, set `PRERENDER_API` to the API address, run `npm run build`, then `npm run check:seo`.
+
+## Enquiries while the API wakes up
+
+The form waits up to 90 seconds in total. Quick failures (502, 503, 504 or a refused connection) are repeated with the same `Idempotency-Key`; an attempt that timed out is not. The backend must therefore treat that key as unique.

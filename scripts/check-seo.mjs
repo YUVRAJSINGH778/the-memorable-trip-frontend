@@ -46,6 +46,9 @@ for (const url of urls) {
   const description = one(/<meta name="description" content="([^"]+)"/);
   const canonical = one(/<link rel="canonical" href="([^"]+)"/);
   if (!title) fail(`${url}: no title`);
+  const shown = (text = '') => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  if (shown(title).length > 60) fail(`${url}: title has ${shown(title).length} characters (60 at most)`);
+  if (shown(description).length > 160 || description?.endsWith('…')) fail(`${url}: description is cut off or longer than 160 characters`);
   if (titles.has(title)) fail(`${url}: same title as ${titles.get(title)}`);
   titles.set(title, url);
   if (!description || description.length < 50) fail(`${url}: description missing or short`);
@@ -54,6 +57,8 @@ for (const url of urls) {
   if (one(/<meta property="og:url" content="([^"]+)"/) !== url) fail(url + ': incorrect Open Graph URL');
   if (canonical !== url) fail(`${url}: canonical is ${canonical}`);
   if (/<meta name="robots" content="noindex/.test(html)) fail(`${url}: in the sitemap but marked noindex`);
+  const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((match) => Number(match[1]));
+  levels.forEach((level, index) => { if (index && level > levels[index - 1] + 1) fail(`${url}: heading level jumps from h${levels[index - 1]} to h${level}`); });
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) fail(`${url}: ${h1} H1 headings`);
   for (const tag of ['og:title', 'og:description', 'og:image', 'og:url']) if (!html.includes(`property="${tag}"`)) fail(`${url}: no ${tag}`);
@@ -71,9 +76,19 @@ for (const url of urls) {
   }
   if (body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').length < 400) fail(`${url}: little visible text in the HTML`);
   for (const [, href] of body.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) links.add(href.replace(/\/+$/, '') || '/');
+  const plain = (text) => text.replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    const data = JSON.parse(json);
+    if (data['@type'] !== 'FAQPage') continue;
+    for (const item of data.mainEntity) if (!plain(body).includes(item.acceptedAnswer.text)) fail(`${url}: the answer to "${item.name}" is only in structured data`);
+  }
+  for (const [image] of body.matchAll(/<img [^>]*>/g)) if (!/ width=/.test(image)) fail(`${url}: an image without dimensions: ${image.slice(0, 90)}`);
   for (const [, alt] of body.matchAll(/<img [^>]*?alt="([^"]*)"/g)) if (!alt.trim()) fail(`${url}: an image without alt text`);
 }
+// Guides exist only in a build with published content
+const hasGuides = urls.some((url) => url.includes('/guides/'));
 for (const link of links) {
+  if (!hasGuides && link.startsWith('/guides/')) continue;
   if (!(await exists(fileFor(link))) && !(await exists(link.slice(1)))) fail(`internal link ${link} leads to no page`);
 }
 

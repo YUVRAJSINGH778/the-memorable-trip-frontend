@@ -24,8 +24,6 @@ class ApiClient {
         signal: controller.signal,
       });
 
-      clearTimeout(timeout);
-
       // Handle HTTP error responses
       if (!response.ok) {
         let details = [];
@@ -60,13 +58,15 @@ class ApiClient {
 
       return await response.json();
     } catch (err) {
-      clearTimeout(timeout);
       if (err.name === 'AbortError') {
         const timeoutError = new Error('Request timed out. Please check your connection and try again.');
         timeoutError.isTimeout = true;
         throw timeoutError;
       }
       throw err;
+    } finally {
+      // Only now: a reply that starts but never finishes must time out too
+      clearTimeout(timeout);
     }
   }
 

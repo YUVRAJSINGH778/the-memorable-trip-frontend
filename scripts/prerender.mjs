@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
-const { render, staticMeta, destinationMeta, itineraryMeta, guideMeta, guidesIndexMeta, guidesFor, headTags, mergeSite, SITE_URL, SITE_CONTENT,
+const { render, staticMeta, destinationMeta, itineraryMeta, guideMeta, guidesIndexMeta, guidesFor, headTags, mergeSite, reviseDestination, reviseItinerary, reviseGuide, REVISED_AT, SITE_URL, SITE_CONTENT,
   DESTINATIONS_DATA, SAMPLE_ITINERARIES_DATA } = server;
 
 const api = process.env.PRERENDER_API || (process.env.CF_PAGES ? process.env.VITE_API_BASE_URL : '');
@@ -46,12 +46,12 @@ const loadContent = async () => {
   const details = async (list, path) => (await Promise.all(list.map((item) => get(`${path}/${item.slug}`)))).filter(Boolean);
   return {
     site: mergeSite(site),
-    destinations: await details(destinations, '/api/public/destinations'),
-    itineraries: await details(itineraries, '/api/public/itineraries'),
-    guides: Array.isArray(guides) ? guides : [],
+    destinations: (await details(destinations, '/api/public/destinations')).map(reviseDestination),
+    itineraries: (await details(itineraries, '/api/public/itineraries')).map(reviseItinerary),
+    guides: Array.isArray(guides) ? guides.map(reviseGuide) : [],
     version,
     source: `published content from ${api}`,
-    lists: { destinations, itineraries },
+    lists: { destinations: destinations.map(reviseDestination), itineraries: itineraries.map(reviseItinerary) },
   };
 };
 
@@ -75,7 +75,8 @@ const write = async (file, path, meta, data) => {
   const seed = { ...data, site: content.site, path, guidesAvailable: content.guides.length > 0 };
   const html = template
     .replace('<!--seo-->', () => headTags(meta))
-    .replace('<div id="root"></div>', () => `<div id="root">${render(path === '/404' ? '/page-not-found' : path, seed)}</div>`
+    // Cloudflare otherwise swaps email addresses for links to /cdn-cgi/l/email-protection, which crawlers report as broken
+    .replace('<div id="root"></div>', () => `<!--email_off--><div id="root">${render(path === '/404' ? '/page-not-found' : path, seed)}</div><!--/email_off-->`
       + `<script>window.__TMT_DATA__=${JSON.stringify(seed).replace(/</g, '\\u003c')}</script>`);
   const visible = html.split('<script>window.__TMT_DATA__=')[0];
   if (/https?:\/\/[^\"'<>\s/]*\.pages\.dev(?:[/?#\"'<>\s]|$)/i.test(visible)) {
@@ -93,11 +94,11 @@ for (const path of ['/', '/destinations', '/itineraries', '/plan-trip', '/about'
 }
 for (const destination of content.destinations) {
   pages.push({ file: `destinations/${destination.slug}.html`, path: `/destinations/${destination.slug}`, meta: destinationMeta(destination),
-    data: { itineraries: lists.itineraries, [`destination:${destination.slug}`]: destination } });
+    data: { itineraries: lists.itineraries, [`destination:${destination.slug}`]: destination }, modified: REVISED_AT });
 }
 for (const itinerary of content.itineraries) {
   pages.push({ file: `itineraries/${itinerary.slug}.html`, path: `/itineraries/${itinerary.slug}`, meta: itineraryMeta(itinerary),
-    data: { [`itinerary:${itinerary.slug}`]: itinerary } });
+    data: { [`itinerary:${itinerary.slug}`]: itinerary }, modified: REVISED_AT });
 }
 
 const summaries = content.guides.map((guide) => ({ ...guide, body: null, packages: [], related: [] }));

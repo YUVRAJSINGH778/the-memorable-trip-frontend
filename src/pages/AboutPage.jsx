@@ -1,6 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, Heart, Shield, CheckCircle } from 'lucide-react';
+import ContentSections from '../components/common/ContentSections';
+import ReviewList from '../components/common/ReviewList';
+import { ABOUT_SECTIONS } from '../data/pageSeo';
 import { useSite } from '../services/siteContent';
 
 const VALUE_STYLES = [
@@ -10,7 +13,7 @@ const VALUE_STYLES = [
 ];
 
 export const AboutPage = () => {
-  const { about } = useSite().sections;
+  const { sections: { about }, reviews } = useSite();
   return (
     <div className="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 pb-24">
       {/* Hero Narrative */}
@@ -53,6 +56,15 @@ export const AboutPage = () => {
           );
         })}
       </div>
+
+      <ContentSections sections={ABOUT_SECTIONS} />
+
+      {reviews.length > 0 && (
+        <section className="space-y-6">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark">What travellers say</h2>
+          <ReviewList reviews={reviews} />
+        </section>
+      )}
 
       {/* Partnership Note */}
       {about.partnerNote && (

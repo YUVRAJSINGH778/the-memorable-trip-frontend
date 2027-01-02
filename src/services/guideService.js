@@ -1,4 +1,5 @@
 import apiClient from './apiClient';
+import { reviseGuideSummary } from '../data/contentRevisions';
 import { prerendered } from './prerendered';
 import { previewOf, withPreview } from './preview';
 
@@ -7,7 +8,7 @@ export const guideService = {
   async getAllGuides() {
     try {
       const data = await apiClient.get('/api/public/guides');
-      return withPreview('guides', Array.isArray(data) ? data : []);
+      return withPreview('guides', Array.isArray(data) ? data.map(reviseGuideSummary) : []);
     } catch (err) {
       console.warn('Backend unavailable, no guides to show:', err.message);
       return withPreview('guides', prerendered('guides') ?? []);
@@ -17,7 +18,10 @@ export const guideService = {
   async getGuideBySlug(slug) {
     if (previewOf('guides')?.slug === slug) return previewOf('guides');
     try {
-      return await apiClient.get(`/api/public/guides/${encodeURIComponent(slug)}`);
+      const live = await apiClient.get(`/api/public/guides/${encodeURIComponent(slug)}`);
+      const built = prerendered(`guide:${slug}`);
+      // The page may have been built with corrections that are newer than the published guide
+      return built?.updatedAt > live.updatedAt ? built : live;
     } catch (err) {
       const snapshot = prerendered(`guide:${slug}`);
       if (snapshot && !(err.status === 404 && err.answeredByBackend)) return snapshot;

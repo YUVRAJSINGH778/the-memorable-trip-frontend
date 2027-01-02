@@ -3,7 +3,7 @@ import { Check, X } from 'lucide-react';
 
 const Card = ({ title, children }) => (
   <div className="bg-white rounded-2xl p-6 border border-neutral-border shadow-soft">
-    <h3 className="text-forest-dark font-serif font-bold text-lg mb-3">{title}</h3>
+    <h2 className="text-forest-dark font-serif font-bold text-lg mb-3">{title}</h2>
     <div className="text-sm text-charcoal/80 leading-relaxed whitespace-pre-line">{children}</div>
   </div>
 );
