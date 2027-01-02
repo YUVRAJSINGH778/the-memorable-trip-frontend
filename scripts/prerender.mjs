@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
-const { render, staticMeta, destinationMeta, itineraryMeta, guideMeta, guidesIndexMeta, guidesFor, headTags, mergeSite, reviseDestination, reviseItinerary, reviseGuide, REVISED_AT, SITE_URL, SITE_CONTENT,
+const { render, staticMeta, destinationMeta, itineraryMeta, guideMeta, guidesIndexMeta, tripMeta, TRIP_PAGES, TRIPS_UPDATED, guidesFor, headTags, mergeSite, reviseDestination, reviseItinerary, reviseGuide, REVISED_AT, SITE_URL, SITE_CONTENT,
   DESTINATIONS_DATA, SAMPLE_ITINERARIES_DATA } = server;
 
 const api = process.env.PRERENDER_API || (process.env.CF_PAGES ? process.env.VITE_API_BASE_URL : '');
@@ -89,8 +89,11 @@ const write = async (file, path, meta, data) => {
 
 const common = { destinations: lists.destinations, itineraries: lists.itineraries };
 const pages = [];
-for (const path of ['/', '/destinations', '/itineraries', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms']) {
+for (const path of ['/', '/destinations', '/itineraries', '/trips', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms']) {
   pages.push({ file: path === '/' ? 'index.html' : `${path.slice(1)}.html`, path, meta: staticMeta(path, content.site), data: common });
+}
+for (const trip of TRIP_PAGES) {
+  pages.push({ file: `trips/${trip.slug}.html`, path: `/trips/${trip.slug}`, meta: tripMeta(trip), data: {}, modified: TRIPS_UPDATED });
 }
 for (const destination of content.destinations) {
   pages.push({ file: `destinations/${destination.slug}.html`, path: `/destinations/${destination.slug}`, meta: destinationMeta(destination),

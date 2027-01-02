@@ -62,6 +62,11 @@ export const Footer = () => {
                   Sample Itineraries
                 </Link>
               </li>
+              <li>
+                <Link to="/trips" className="hover:text-gold transition-colors">
+                  Trips for Families &amp; Couples
+                </Link>
+              </li>
               {prerendered('guidesAvailable') && (
                 <li>
                   <Link to="/guides" className="hover:text-gold transition-colors">
