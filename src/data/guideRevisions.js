@@ -44,6 +44,7 @@ export const GUIDE_REVISIONS = {
   },
   'northeast-india-itinerary-ideas': {
     title: 'Northeast India Trip Itinerary: 5, 7 and 10-Day Routes',
+    seoTitle: 'Northeast India Trip Itinerary: 5, 7 and 10-Day Routes',
     seoDescription: 'North East India trip itinerary for 5, 7 or 10 days, with night stops: Meghalaya, Kaziranga with Meghalaya, or Sikkim. See what fits and what to skip.',
     readingMinutes: 5,
   },
