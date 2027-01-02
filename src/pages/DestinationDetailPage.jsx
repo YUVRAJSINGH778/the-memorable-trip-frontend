@@ -19,7 +19,7 @@ import { destinationMeta, staticMeta } from '../seo/meta';
 import guideService from '../services/guideService';
 import ContentSections from '../components/common/ContentSections';
 import FaqList from '../components/common/FaqList';
-import { DESTINATION_PAGES } from '../data/pageSeo';
+import { DESTINATION_PAGES, INFORMATION_NOTE, INFORMATION_ONLY } from '../data/pageSeo';
 import GuideCard from '../components/common/GuideCard';
 
 /** Every published guide about a destination. Those about this destination alone come before the general ones. */
@@ -121,7 +121,7 @@ export const DestinationDetailPage = () => {
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-xs uppercase tracking-wider shadow-elevated transition-transform hover:scale-105"
             >
               <Compass size={16} />
-              <span>Get a Quote for {destination.name}</span>
+              <span>{INFORMATION_ONLY.has(destination.slug) ? 'Ask a Planning Question' : `Get a Quote for ${destination.name}`}</span>
             </Link>
             <a
               href={whatsappUrl}
@@ -133,6 +133,7 @@ export const DestinationDetailPage = () => {
               <span>Ask About {destination.name} on WhatsApp</span>
             </a>
           </div>
+          {INFORMATION_ONLY.has(destination.slug) && <p className="mt-4 max-w-2xl text-sm text-ivory">{INFORMATION_NOTE}</p>}
         </div>
       </div>
 
@@ -182,7 +183,7 @@ export const DestinationDetailPage = () => {
                 className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-forest hover:bg-forest-dark text-ivory text-xs uppercase tracking-wider font-bold transition-colors"
               >
                 <Compass size={16} />
-                <span>Custom Itinerary for {destination.name}</span>
+                <span>{INFORMATION_ONLY.has(destination.slug) ? 'Ask a Planning Question' : `Custom Itinerary for ${destination.name}`}</span>
               </Link>
             </div>
           </div>

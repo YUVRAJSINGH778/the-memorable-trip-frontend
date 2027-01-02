@@ -327,7 +327,7 @@ export const TESTIMONIALS_DATA = [];
 export const FAQS_DATA = [
   {
     q: "How does personalized trip planning work with The Memorable Trip?",
-    a: "You start by sharing your travel preferences, dates, and group details through our 'Plan Your Custom Trip' form or WhatsApp. Our travel expert reviews your requirements, connects with you to understand your travel style, and creates a customized day-by-day itinerary with transparent quotation options. You can refine it until it is exactly right for you."
+    a: "You start by sharing your travel preferences, dates, and group details through our 'Plan Your Custom Trip' form or WhatsApp. We check the route against the season and road times, ask about anything unclear, and send a day-by-day itinerary with a written quotation. You can refine it until it is exactly right for you."
   },
   {
     q: "Do you only sell fixed packages?",

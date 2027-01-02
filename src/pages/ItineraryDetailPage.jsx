@@ -10,7 +10,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { shortDate } from '../utils/formatters';
 import DestinationImage from '../components/common/DestinationImage';
 import ContentSections from '../components/common/ContentSections';
-import { ITINERARY_PAGES } from '../data/pageSeo';
+import { INFORMATION_NOTE, INFORMATION_ONLY, ITINERARY_PAGES } from '../data/pageSeo';
 import PackageDetails from '../components/common/PackageDetails';
 import PackagePrice from '../components/common/PackagePrice';
 import PhotoGallery from '../components/common/PhotoGallery';
@@ -106,7 +106,7 @@ export const ItineraryDetailPage = () => {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-xs uppercase tracking-wider shadow-lg transition-transform hover:scale-105"
           >
             <Compass size={16} />
-            <span>Get a Quote for This Route</span>
+            <span>{INFORMATION_ONLY.has(itinerary.slug) ? 'Ask About This Route' : 'Get a Quote for This Route'}</span>
           </Link>
           <a
             href={whatsappUrl}
@@ -118,6 +118,7 @@ export const ItineraryDetailPage = () => {
             <span>Discuss on WhatsApp</span>
           </a>
         </div>
+        {INFORMATION_ONLY.has(itinerary.slug) && <p className="mt-4 max-w-2xl text-sm text-ivory/90">{INFORMATION_NOTE}</p>}
       </div>
 
       {cover && (
@@ -203,7 +204,7 @@ export const ItineraryDetailPage = () => {
       <PhotoGallery photos={withItineraryGallery(itinerary.gallery, itinerary.slug)} shown={[cover]} heading="Pictures From This Route" />
 
       {/* Inclusions & Custom Quotation Note */}
-      {itinerary.inclusionsNote && (
+      {itinerary.inclusionsNote && !INFORMATION_ONLY.has(itinerary.slug) && (
         <div className="bg-ivory rounded-2xl p-6 border border-neutral-border text-xs sm:text-sm text-charcoal/80 leading-relaxed">
           <strong className="block text-forest-dark font-semibold mb-1">What your quotation can include:</strong>
           {itinerary.inclusionsNote}
@@ -221,7 +222,7 @@ export const ItineraryDetailPage = () => {
           className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-forest hover:bg-forest-dark text-ivory font-bold text-sm uppercase tracking-wider shadow-elevated transition-transform hover:scale-105"
         >
           <Compass size={18} />
-          <span>Plan This Route on Your Dates</span>
+          <span>{INFORMATION_ONLY.has(itinerary.slug) ? 'Ask About This Route' : 'Plan This Route on Your Dates'}</span>
         </Link>
       </div>
     </div>

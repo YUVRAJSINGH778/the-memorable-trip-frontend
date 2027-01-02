@@ -138,7 +138,7 @@ test('the contact form keeps the message after a failure and confirms a saved on
 
 test('the pulse around the WhatsApp button takes no clicks from the buttons near it', async ({ page }) => {
   await page.goto('/plan-trip');
-  const link = page.getByRole('link', { name: /Chat with our Northeast Travel Expert/ });
+  const link = page.getByRole('link', { name: /Ask us about your trip on WhatsApp/ });
   await expect(link).toBeVisible();
   // The pulse grows to twice the size of the button every second. Watch the space beside the button for longer than that
   const hits = await link.evaluate(async (button) => {

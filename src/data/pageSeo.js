@@ -19,6 +19,24 @@ const QUOTE = (extra) => [
   'Before you pay any travel company, ask for the hotel names, the vehicle type, what is excluded and the cancellation terms in writing. You can [send us your dates and budget](/plan-trip) without paying anything.',
 ];
 
+/**
+ * Assam and Sikkim require tour operators to register. Until the owner confirms a registration, these pages are travel
+ * information: no package wording, no quote buttons and no list of what we would sell. Delete an entry to bring them back.
+ */
+export const INFORMATION_ONLY = new Set(['assam-guwahati', 'sikkim', '6-day-assam-meghalaya-harmony', '7-day-sikkim-himalayan-grandeur']);
+export const INFORMATION_NOTE = 'This page is for planning and is not an offer. Before you pay any operator in Assam or Sikkim, ask for its registration certificate.';
+
+const COST = (extra) => [
+  'Two groups on the same route can pay very different amounts. These things decide it:',
+  { list: [
+    'Travel dates: Christmas, New Year, Holi, Durga Puja and long weekends raise hotel rates.',
+    'Group size: one car costs the same with two people or four.',
+    'Hotel category, the number of rooms and the type of vehicle.',
+    ...extra,
+  ] },
+  'Ask any operator for the hotel names, the vehicle type, what is excluded and the cancellation terms in writing.',
+];
+
 export const DESTINATION_PAGES = {
   meghalaya: {
     title: 'Meghalaya Tour Packages: Private Trips From Guwahati',
@@ -73,9 +91,9 @@ export const DESTINATION_PAGES = {
     ],
   },
   'assam-guwahati': {
-    title: 'Assam Tour Packages: Kaziranga & Guwahati Private Trips',
-    description: 'Private Assam tour packages from Guwahati: Kaziranga safari months and ranges, how many nights to stay, drive times and how to add Meghalaya.',
-    heading: 'Assam & Guwahati Tour Packages',
+    title: 'Assam Travel Guide: Kaziranga, Guwahati & Safari Tips',
+    description: 'Assam travel guide for a first trip: Kaziranga safari months and ranges, how many nights to stay, drive times from Guwahati and how to add Meghalaya.',
+    heading: 'Assam Travel Guide: Kaziranga and Guwahati',
     sections: [
       { heading: 'How many days do you need in Assam?', blocks: [
         'Three to four days is enough for Guwahati and Kaziranga. Allow two nights at Kaziranga so the long drive and the safaris fall on different days. With six or more days you can add Meghalaya.',
@@ -103,13 +121,13 @@ export const DESTINATION_PAGES = {
           ['Guwahati to Shillong', '3 hours', 'About 100 km'],
         ] } },
       ] },
-      { heading: 'What decides the cost of an Assam trip?', blocks: QUOTE(['The number of safaris. Jeep, entry and guide fees are set by the park and change by season.']) },
+      { heading: 'What decides the cost of an Assam trip?', blocks: COST(['The number of safaris. Jeep, entry and guide fees are set by the park and change by season.']) },
     ],
   },
   sikkim: {
-    title: 'Sikkim Tour Packages: Gangtok, Tsomgo & Pelling Trips',
-    description: 'Private Sikkim tour packages from Bagdogra: 2027 permit rules, new vehicle fees, how many days you need, and a 7-day Gangtok and Pelling route.',
-    heading: 'Sikkim Tour Packages and Private Trips',
+    title: 'Sikkim Travel Guide 2027: Gangtok, Tsomgo & Pelling',
+    description: 'Sikkim travel guide for 2027: new permit rules and vehicle fees, how many days you need, the best months and a 7-day route through Gangtok and Pelling.',
+    heading: 'Sikkim Travel Guide: Gangtok, Tsomgo and Pelling',
     sections: [
       { heading: 'What changed for Sikkim tourists in 2027?', blocks: [
         'Two things changed on 1 January 2027: tourist permits for protected areas moved to an online system used by government-approved operators, and vehicle entry fees for designated forest areas went up.',
@@ -210,12 +228,12 @@ export const ITINERARY_PAGES = {
         'Travel between November and April if the safaris are the main reason. The park closes in the monsoon; see the [Kaziranga safari guide](/guides/kaziranga-national-park-safari-guide).',
         'Keep Kamakhya Temple optional on day 6. Queues are unpredictable and you have a flight.',
         'No interest in wildlife? The [5-day Meghalaya itinerary](/itineraries/5-day-meghalaya-wonder) spends the time in the hills instead.',
-      ] }, ASK] },
+      ] }] },
     ],
   },
   '7-day-sikkim-himalayan-grandeur': {
-    title: '7-Day Sikkim Itinerary: Gangtok, Tsomgo Lake & Pelling',
-    description: 'A 7-day Sikkim itinerary from Bagdogra with night stops: Gangtok, Tsomgo Lake, Rumtek, Ravangla and Pelling, plus 2027 permit and altitude notes.',
+    title: 'Sikkim Itinerary for 7 Days: Gangtok, Tsomgo & Pelling',
+    description: 'Sikkim itinerary for 7 days from Bagdogra, with night stops, drive times and 2027 permits. Pelling or North Sikkim? See which one fits your week.',
     sections: [
       { heading: 'Route at a glance', blocks: [{ table: { head: ['Day', 'Main journey', 'Night'], rows: [
         ['1', 'Bagdogra or NJP to Gangtok, about 4.5 hours', 'Gangtok'],
@@ -226,6 +244,20 @@ export const ITINERARY_PAGES = {
         ['6', 'Pelling, or Kalimpong or Darjeeling in West Bengal', 'Your choice'],
         ['7', 'Drive down to Bagdogra or NJP', 'Departure'],
       ] } }] },
+      { heading: 'Pelling or North Sikkim: which fits a 7-day Sikkim itinerary?', blocks: [
+        'Pick one. Both together in seven days means five long mountain drives and no spare day if a road closes.',
+        { table: { head: ['', 'Gangtok and Pelling', 'Gangtok, Lachen and Lachung'], rows: [
+          ['Best for', 'Families, parents and monastery lovers', 'High valleys and snow'],
+          ['Highest stop', 'Tsomgo Lake, as a day trip', 'Gurudongmar Lake, above 17,000 feet'],
+          ['Permit', 'Only for Tsomgo Lake', 'Needed for the whole north'],
+          ['Main risk', 'Cloud over Kanchenjunga', 'Landslides, snow and closed roads'],
+          ['In winter', 'Works well; cold nights', 'The highest points often close'],
+        ] } },
+        'This page follows the first column. For the second, use the [North Sikkim itinerary for 7 days](/trips/north-sikkim-itinerary-7-days).',
+      ] },
+      { heading: 'Can you see Sikkim in 5 or 6 days?', blocks: [
+        'In five days, stay in Gangtok and take Tsomgo Lake and Rumtek as day trips. In six, add Pelling for two nights and leave out day 6 of the plan above. A short trip with one hotel change is better than a week in a car. See [when to visit Sikkim](/guides/best-time-to-visit-sikkim) before you fix the dates.',
+      ] },
       { heading: 'Does this route include Gurudongmar or Nathula?', blocks: [
         'No Gurudongmar: the lake needs its own permit and extra nights, as on the [North Sikkim itinerary](/trips/north-sikkim-itinerary-7-days). Nathula can be added to day 2 for Indian travellers when the pass is open and a permit is granted.',
         'Consider swapping days 2 and 3 if anyone is worried about altitude. An extra night in Gangtok before Tsomgo Lake helps.',
@@ -234,7 +266,7 @@ export const ITINERARY_PAGES = {
         'The Tsomgo Lake permit, through a government-approved operator. See the [2027 Sikkim permit guide](/guides/sikkim-permits-explained).',
         'Original photo ID for every traveller. A voter ID, driving licence or passport is safer than relying on Aadhaar alone.',
         'A flight out of Bagdogra in the afternoon, so a slow road does not cost you the ticket.',
-      ] }, ASK] },
+      ] }] },
     ],
   },
 };

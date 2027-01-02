@@ -1,4 +1,4 @@
-import { DESTINATION_PAGES, ITINERARY_PAGES } from '../data/pageSeo';
+import { DESTINATION_PAGES, INFORMATION_ONLY, ITINERARY_PAGES } from '../data/pageSeo';
 import { TRIP_PAGES, TRIPS_UPDATED, tripPhoto } from '../data/tripPages';
 import { guidePhoto, itineraryPhoto } from '../data/locationGallery';
 /**
@@ -64,7 +64,7 @@ export const organization = (contact = {}, social = {}) => ({
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo-icon.svg`,
   image: DEFAULT_IMAGE,
-  description: 'Custom, private trips across Northeast India: Meghalaya, Assam and Sikkim, planned around each traveller.',
+  description: 'Private trip planning for Meghalaya, with travel guides for Assam and Sikkim in Northeast India.',
   ...(contact.phoneDisplay ? { telephone: contact.phoneDisplay.replace(/\s+/g, '') } : {}),
   ...(contact.email ? { email: contact.email } : {}),
   // Official details appear only once the owner has filled them in and confirmed them in the admin panel
@@ -100,8 +100,8 @@ export const staticMeta = (path, site = {}) => {
   const contact = site.sections?.contact;
   switch (path) {
     case '/':
-      return page('/', 'The Memorable Trip: Northeast India Tour Packages',
-        'Private Northeast India tour packages for Meghalaya, Assam and Sikkim. See sample routes of 5 to 7 days and request a written quote for your dates.',
+      return page('/', 'The Memorable Trip: Meghalaya & Northeast India Travel',
+        'The Memorable Trip plans private Meghalaya trips and publishes day-by-day routes and guides for Assam and Sikkim. Ask for a written quote for your dates.',
         { jsonLd: [organization(contact, site.sections?.social), website, ...faqPage(site.faqs)] });
     case '/destinations':
       return page(path, 'Northeast India Destinations: Meghalaya, Assam & Sikkim',
@@ -181,7 +181,7 @@ export const itineraryMeta = (itinerary) => {
         url: `${SITE_URL}${path}`,
         image: absolute(itineraryPhoto(itinerary)),
         ...(itinerary.targetAudience ? { touristType: itinerary.targetAudience } : {}),
-        provider: PUBLISHER,
+        ...(INFORMATION_ONLY.has(itinerary.slug) ? {} : { provider: PUBLISHER }),
         ...offer(itinerary.price, `${SITE_URL}${path}`),
         ...(itinerary.days?.length
           ? {

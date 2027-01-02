@@ -53,7 +53,9 @@
     "home": {
       "destinations": "15ts3qy1uyk",
       "itineraries": "20ysjyn1641",
-      "philosophy": "1tscpejnmd2"
+      "philosophy": "1tscpejnmd2",
+      "process": "7t10n1mvtw",
+      "closing": "pb9u77dxyn"
     },
     "destinationsPage": {
       "heading": "dhr625z0qj",
@@ -67,7 +69,15 @@
       "heading": "oyeawxr5z0",
       "text": "rv5osi1f6v",
       "storyHeading": "17fs7dqnzfe",
-      "story": "27ge7vadm2q"
+      "story": "27ge7vadm2q",
+      "values": "18u4o2jyuzq"
+    },
+    "contact": {
+      "operationsCenter": "2bhwcin51g",
+      "emergencySupport": "294qbcrt1fp"
+    },
+    "footer": {
+      "operations": "1qjjski0vcc"
     }
   },
   "faqs": "1827fi45zlj"

@@ -28,8 +28,9 @@ export const SITE_CONTENT = {
       phoneRaw: '917905780774',
       email: 'raghuvanshiyash06@gmail.com',
       operatingHours: 'Monday – Saturday: 9:30 AM – 7:00 PM',
-      emergencySupport: 'Emergency on-trip WhatsApp support: 24/7',
-      operationsCenter: 'Northeast Regional Operations & Dispatch Desk',
+      // Support hours and office locations stay out until the owner confirms them
+      emergencySupport: 'Already travelling? Message us on WhatsApp.',
+      operationsCenter: 'Northeast India trip planning',
     },
     // Only the pages of this website. "to" decides which page opens, "label" what visitors read.
     navigation: {
@@ -77,11 +78,11 @@ export const SITE_CONTENT = {
         eyebrow: 'The Memorable Trip Philosophy',
         heading: 'Every Journey Is Personal.',
         accent: 'Every Memory Is Yours.',
-        text: 'Northeast India is not a destination for rushed checklists. Its misty valleys, sacred monoliths, and indigenous tribal heritage reveal themselves when you travel with intention, respectful pacing, and trusted local guidance.',
+        text: 'Northeast India is not a destination for rushed checklists. Its misty valleys, sacred monoliths, and indigenous tribal heritage reveal themselves when you travel with intention, respectful pacing, and local guides where the route needs them.',
         points: [
           {
-            title: 'Verified Hill Drivers',
-            text: 'Experienced, courteous mountain chauffeurs who know Northeast winding terrains in all weather conditions.',
+            title: 'Realistic Hill Drives',
+            text: 'Routes planned around real road times, so you are not in the car all day. Ask for the vehicle and driver details before you confirm.',
           },
           {
             title: 'Hand-Selected Stays',
@@ -92,12 +93,12 @@ export const SITE_CONTENT = {
             text: 'No commercial tourist traps or artificial commission detours. Your precious holiday time is fully yours.',
           },
           {
-            title: 'Dedicated Trip Concierge',
+            title: 'One Point of Contact',
             text: 'Direct WhatsApp & phone coordination before departure, during hill transit, and throughout your stay.',
           },
         ],
         quote: 'Our approach is simple: listen closely to how you like to travel, suggest a route that fits your time and budget, say so when something will not work, and support you from your first enquiry until you return safely home.',
-        quoteName: 'Travel Operations Desk',
+        quoteName: 'Trip Planning Team',
         quoteRole: 'The Memorable Trip — Northeast India',
       },
       process: {
@@ -109,16 +110,16 @@ export const SITE_CONTENT = {
             text: 'Fill out our 6-step enquiry wizard with your target dates, travel companions, comfort level, and preferred Northeast regions.',
           },
           {
-            title: 'Expert Consultation',
-            text: 'Our Northeast trip specialist reviews road times, seasonal weather, and connects over WhatsApp or phone to refine details.',
+            title: 'We Check the Route',
+            text: 'We look at road times and the season, then talk it through with you on WhatsApp or phone.',
           },
           {
             title: 'Tailored Itinerary & Quote',
-            text: 'Receive a transparent day-by-day itinerary with verified hotel categories, vehicle options, and permit notes.',
+            text: 'Receive a transparent day-by-day itinerary with the hotel category, vehicle options and permit notes.',
           },
           {
             title: 'Unforgettable Journey',
-            text: 'Travel with confidence with our local hill drivers and on-trip WhatsApp support throughout your Northeast holiday.',
+            text: 'Nothing is booked until you approve the plan in writing. Message us on WhatsApp if something changes on the road.',
           },
         ],
       },
@@ -129,7 +130,7 @@ export const SITE_CONTENT = {
         heading: 'Ready to Craft Your Custom Northeast Itinerary?',
         text: 'Tell us your preferred destinations and travel dates. Receive a personalized, non-binding itinerary proposal within 24 business hours.',
         link: 'Plan Your Custom Trip Now',
-        whatsapp: 'Chat with an Expert on WhatsApp',
+        whatsapp: 'Ask Us on WhatsApp',
       },
     },
     destinationsPage: {
@@ -139,7 +140,7 @@ export const SITE_CONTENT = {
     },
     itinerariesPage: {
       eyebrow: 'Inspiration Blueprints',
-      heading: 'Northeast India Itineraries and Tour Packages',
+      heading: 'Northeast India Itineraries',
       text: 'Day-by-day private routes of five, six and seven days, with realistic drives. Pick the closest one and we will adapt it to your dates, group and budget.',
       noteTitle: 'Note on Customization:',
       note: 'These sample itineraries are non-binding planning guides rather than fixed-package purchases. Your final itinerary, preferred hotels, transport vehicle, and quotation will be tailored specifically around your schedule and interests.',
@@ -166,7 +167,7 @@ export const SITE_CONTENT = {
         },
         {
           title: 'Safety & Reliability',
-          text: 'All mountain transfers are handled by experienced, vetted hill chauffeurs who respect Northeast terrain dynamics.',
+          text: 'We plan hill transfers around road times and daylight. Ask for the vehicle and driver details before you confirm.',
         },
         {
           title: 'Transparent Quotations',
@@ -198,7 +199,7 @@ export const SITE_CONTENT = {
       ],
       travelHeading: 'Custom Travel',
       contactHeading: 'Connect',
-      operations: 'Northeast Regional Operations & Dispatch Desk (Guwahati & Shillong)',
+      operations: 'Northeast India trip planning',
       copyright: 'THE MEMORABLE TRIP. All rights reserved. Every journey is personal.',
     },
     // Each block is a paragraph (text), a list, or a small note. {email} becomes a link to the address below.

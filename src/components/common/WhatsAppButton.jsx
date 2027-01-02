@@ -29,7 +29,7 @@ export const WhatsAppButton = ({ destinationName = '' }) => {
         rel="noopener noreferrer"
         onMouseEnter={() => setShowTooltip(true)}
         className="relative flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
-        aria-label="Chat with our Northeast Travel Expert on WhatsApp"
+        aria-label="Ask us about your trip on WhatsApp"
       >
         <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-30 animate-ping pointer-events-none"></span>
         <MessageCircle className="w-7 h-7 relative z-10 fill-white stroke-none" />

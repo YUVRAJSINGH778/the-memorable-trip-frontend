@@ -62,7 +62,7 @@ export const HomePage = () => {
             <p>{hero.body}</p>
             <div className="coast-hero-links">
               <Link to="/destinations" className="coast-hero-link">Explore Destinations <ChevronRight size={18} /></Link>
-              <a href={buildWhatsAppUrl(getGeneralTripMessage())} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /> Talk to Expert</a>
+              <a href={buildWhatsAppUrl(getGeneralTripMessage())} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /> Ask on WhatsApp</a>
             </div>
           </div>
           {hasGallery && (
