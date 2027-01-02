@@ -523,7 +523,7 @@ export const TRIP_HUB_SECTIONS = [
 ];
 
 /** The trips shown on the homepage. */
-export const HOME_TRIPS = ['meghalaya-with-parents', 'meghalaya-family-tour', 'meghalaya-honeymoon', 'meghalaya-with-friends', 'meghalaya-4-days', 'meghalaya-trip-cost'];
+export const HOME_TRIPS = ['meghalaya-with-parents', 'meghalaya-4-days', 'meghalaya-family-tour', 'meghalaya-honeymoon', 'meghalaya-with-friends', 'meghalaya-trip-cost'];
 
 /** The trips that follow on from each guide. */
 const GUIDE_TRIPS = {
