@@ -1,7 +1,12 @@
-﻿/*
+/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+
+# A changed photo gets a new file name
+/assets/destinations/*
+  Cache-Control: public, max-age=2592000
 
 /build-info.json
   Cache-Control: no-store

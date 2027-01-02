@@ -9,6 +9,8 @@ import itineraryService from '../services/itineraryService';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { shortDate } from '../utils/formatters';
 import DestinationImage from '../components/common/DestinationImage';
+import ContentSections from '../components/common/ContentSections';
+import { ITINERARY_PAGES } from '../data/pageSeo';
 import PackageDetails from '../components/common/PackageDetails';
 import PackagePrice from '../components/common/PackagePrice';
 import PhotoGallery from '../components/common/PhotoGallery';
@@ -51,7 +53,7 @@ export const ItineraryDetailPage = () => {
   if (error || !itinerary) {
     return (
       <div className="py-24 max-w-xl mx-auto text-center px-4">
-        <h2 className="text-2xl font-serif font-bold text-forest-dark mb-4">Itinerary Not Found</h2>
+        <h1 className="text-2xl font-serif font-bold text-forest-dark mb-4">Itinerary Not Found</h1>
         <p className="text-sm text-charcoal/70 mb-6">{error || 'This sample itinerary is unavailable.'}</p>
         <Link to="/itineraries" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-forest text-ivory text-sm">
           <ArrowLeft size={16} /> Back to Itineraries
@@ -104,7 +106,7 @@ export const ItineraryDetailPage = () => {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-xs uppercase tracking-wider shadow-lg transition-transform hover:scale-105"
           >
             <Compass size={16} />
-            <span>Request a Custom Version</span>
+            <span>Get a Quote for This Route</span>
           </Link>
           <a
             href={whatsappUrl}
@@ -129,7 +131,7 @@ export const ItineraryDetailPage = () => {
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3.5 text-xs sm:text-sm text-amber-900 leading-relaxed">
         <Info className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
         <div>
-          <strong className="font-semibold block mb-0.5">Illustrative Sample Blueprint:</strong>
+          <strong className="font-semibold block mb-0.5">Sample itinerary:</strong>
           {itinerary.disclaimer || "This is a sample inspiration itinerary. Final schedule, hotels, vehicle class, and costs are fully customized based on your preferences, dates, and confirmed availability."}
         </div>
       </div>
@@ -139,7 +141,7 @@ export const ItineraryDetailPage = () => {
         <div className="bg-white rounded-2xl p-6 border border-neutral-border shadow-soft">
           <div className="flex items-center gap-2 text-forest-dark font-serif font-bold text-lg mb-3">
             <Users size={18} className="text-gold" />
-            <h3>Ideal For</h3>
+            <h2>Ideal For</h2>
           </div>
           <p className="text-sm text-charcoal/80 leading-relaxed">
             {itinerary.targetAudience}
@@ -149,7 +151,7 @@ export const ItineraryDetailPage = () => {
         <div className="bg-white rounded-2xl p-6 border border-neutral-border shadow-soft">
           <div className="flex items-center gap-2 text-forest-dark font-serif font-bold text-lg mb-3">
             <CheckCircle2 size={18} className="text-gold" />
-            <h3>Journey Highlights</h3>
+            <h2>Journey Highlights</h2>
           </div>
           <div className="space-y-2">
             {itinerary.highlights?.map((hl, idx) => (
@@ -195,18 +197,23 @@ export const ItineraryDetailPage = () => {
         </div>
       </div>
 
+      <ContentSections sections={ITINERARY_PAGES[itinerary.slug]?.sections} />
+
       <PackageDetails item={itinerary} />
       <PhotoGallery photos={withItineraryGallery(itinerary.gallery, itinerary.slug)} shown={[cover]} heading="Pictures From This Route" />
 
       {/* Inclusions & Custom Quotation Note */}
       {itinerary.inclusionsNote && (
         <div className="bg-ivory rounded-2xl p-6 border border-neutral-border text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-          <strong className="block text-forest-dark font-semibold mb-1">Tailored Quotation Components:</strong>
+          <strong className="block text-forest-dark font-semibold mb-1">What your quotation can include:</strong>
           {itinerary.inclusionsNote}
         </div>
       )}
 
       <GuideCards destination={itinerary.destinationSlug} />
+      <p className="text-center text-sm text-charcoal/80">
+        More about this region: <Link to={`/destinations/${itinerary.destinationSlug}`} className="font-semibold text-forest underline">{itinerary.destinationName} trips and travel advice</Link>
+      </p>
       {/* Bottom CTA */}
       <div className="text-center pt-8">
         <Link
@@ -214,7 +221,7 @@ export const ItineraryDetailPage = () => {
           className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-forest hover:bg-forest-dark text-ivory font-bold text-sm uppercase tracking-wider shadow-elevated transition-transform hover:scale-105"
         >
           <Compass size={18} />
-          <span>Plan This Journey With Your Custom Dates</span>
+          <span>Plan This Route on Your Dates</span>
         </Link>
       </div>
     </div>

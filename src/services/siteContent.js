@@ -1,18 +1,22 @@
 import { useSyncExternalStore } from 'react';
 import apiClient from './apiClient';
+import { reviseSite } from '../data/contentRevisions';
 import { SITE_CONTENT } from '../data/siteContent.js';
 import { sitePreview } from './preview';
 import { prerendered } from './prerendered';
 
 /** The backend's content over the built-in one. A section that is unpublished or missing keeps its built-in text, so no page breaks. */
-export const mergeSite = (site) => ({
+export const mergeSite = (live) => {
+  const site = reviseSite(live);
+  return {
   ...SITE_CONTENT,
   ...site,
   sections: { ...SITE_CONTENT.sections, ...site.sections },
   banners: site.banners?.length ? site.banners : SITE_CONTENT.banners,
   // Keep admin-supplied photography and include credits/responsive variants for the bundled photos.
   photos: [...new Map([...(site.photos ?? []), ...SITE_CONTENT.photos].map(photo => [photo.src, photo])).values()],
-});
+  };
+};
 
 let published = prerendered('site') ?? SITE_CONTENT;
 let current = published;

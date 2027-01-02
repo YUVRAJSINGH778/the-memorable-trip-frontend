@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import enquiryService from '../../services/enquiryService';
 import { buildWhatsAppUrl, getEnquirySuccessMessage, getEnquiryFallbackMessage } from '../../utils/whatsapp';
+import SendingNotice from './SendingNotice';
 import { saveDraft, loadDraft, clearDraft } from '../../utils/enquiryDraft';
 import EnquiryFailure from './EnquiryFailure';
 import SpamTrap from './SpamTrap';
@@ -110,6 +111,10 @@ export const TripWizard = ({ initialDestination = '', initialMonth = '', initial
     if (keepDraft) saveDraft(DRAFT_KEY, formData);
   }, [keepDraft, formData]);
 
+  // Again at the last step: the server may have gone back to sleep while the form was being filled in
+  const lastStep = step === 6;
+  useEffect(() => { enquiryService.wakeServer(); }, [lastStep]);
+
   const start = React.useRef(enquiryStart());
   const discardDraft = () => {
     start.current = enquiryStart();
@@ -212,6 +217,8 @@ export const TripWizard = ({ initialDestination = '', initialMonth = '', initial
     if (!validateStep(6)) return;
 
     setIsSubmitting(true);
+    // Kept from the moment of sending, so a reload while waiting loses nothing
+    setKeepDraft(true);
     setRestored(false);
     const hasFixedDates = formData.dateFlexibility === 'fixed';
     try {
@@ -248,7 +255,6 @@ export const TripWizard = ({ initialDestination = '', initialMonth = '', initial
       setSubmissionResult(result);
       trackLead(payload.sourcePage);
     } catch (err) {
-      setKeepDraft(true);
       setErrors({ form: err.message });
     } finally {
       setIsSubmitting(false);
@@ -847,6 +853,8 @@ export const TripWizard = ({ initialDestination = '', initialMonth = '', initial
             </div>
           </div>
         )}
+
+        {isSubmitting && <SendingNotice enquiryText={buildFallbackText(formData)} />}
 
         {/* Navigation Buttons */}
         <div className="flex items-center justify-between pt-8 border-t border-neutral-border mt-8">

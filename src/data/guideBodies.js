@@ -1,0 +1,115 @@
+import { GUIDE_REVISIONS, REVISED_AT } from './guideRevisions.js';
+import { reviseGuideSummary } from './contentRevisions.js';
+
+/**
+ * The corrected guide texts, used only while the pages are built. Visitors download the finished page, not this file.
+ * body replaces the whole text. replace swaps one passage, and afterIntro is added below the first paragraph.
+ */
+const ext = (href, label) => `<a href="${href}" rel="noopener noreferrer">${label}</a>`;
+const EGOV = ext('https://egov.eletsonline.com/2026/12/sikkim-online-permits-nathula/', 'eGov magazine');
+const CURLY = ext('https://curlytales.com/india/trending/sikkim-to-introduce-unified-online-permit-system-from-jan-heres-what-tourists-should-know/', 'Curly Tales');
+const DHEERAJ = ext('https://discoverwithdheeraj.com/sikkim-permits-rap-pap-ilp-guide/', 'Discover With Dheeraj');
+const OUTLOOK = ext('https://www.outlooktraveller.com/News/sikkim-to-increase-tourist-vehicle-entry-fees-from-january-1-2027-check-new-charges', 'Outlook Traveller');
+
+const table = (head, rows) => `<table><thead><tr>${head.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+export const GUIDE_BODIES = {
+  'sikkim-permits-explained': {
+    body: `<p>Indian travellers can enter Sikkim without a permit, but need a Protected Area Permit for Tsomgo Lake, Nathula and North Sikkim. Since 1 January 2027, those permits are reported to be issued only through an online system used by government-approved travel agents and tour operators. Foreign nationals also need a Restricted Area Permit to enter the state.</p>
+<h2>What changed on 1 January 2027?</h2>
+<p>Permit applications for protected areas moved to one online system. ${EGOV} reports that approved travel agents and tour operators submit the applications and the Permit Cell at police headquarters approves them. ${CURLY} also describes the change. In practice:</p>
+<ul><li>You cannot rely on getting a permit yourself at a counter on the day.</li><li>The operator who applies for you must be on the government's approved list. The first list, announced on 30 December 2026, was reported to have 402 names.</li><li>A mobile app is planned for April 2027. Until it arrives, your operator handles the application.</li><li>An offline process is meant to cover system failures, so ask your operator what happens if the site is down.</li></ul>
+<p>The system is only days old. Expect details to change, and ask for the current position when you book.</p>
+<h2>Which places in Sikkim need a permit?</h2>
+${table(['Place', 'Indian travellers', 'Foreign nationals'], [
+    ['Gangtok, Pelling, Ravangla, Namchi', 'No permit for normal sightseeing', 'Restricted Area Permit'],
+    ['Tsomgo (Changu) Lake', 'Protected Area Permit', 'Restricted and Protected Area Permits'],
+    ['Nathula', 'Protected Area Permit, on opening days', 'Not allowed'],
+    ['Lachen, Lachung, Yumthang', 'Protected Area Permit', 'Restricted and Protected Area Permits'],
+    ['Gurudongmar Lake', 'Protected Area Permit', 'Not allowed'],
+  ])}
+<p>Zuluk also needs a Protected Area Permit. Treks such as Dzongri and Goechala have separate permits. This table follows the explanation by ${DHEERAJ}; confirm your exact route, because access can change.</p>
+<h2>How do you apply for a Sikkim permit in 2027?</h2>
+<ol><li>Fix your dates and the protected places you want to visit.</li><li>Choose an operator and ask for the name of the approved agency that will file the application.</li><li>Send clear copies of each traveller's ID and photographs in the format they ask for.</li><li>Wait for approval before paying for anything you cannot cancel.</li><li>Carry the original ID used in the application, with printed and saved copies of the permit.</li></ol>
+<p>Leave a spare day in Gangtok. Approval does not mean the road is open: snow, landslides and local orders can still close it.</p>
+<h2>Documents to carry</h2>
+<ul><li><strong>Indian adults:</strong> an original voter ID, driving licence or passport, plus passport-size photographs. Sources disagree on whether Aadhaar is accepted for protected areas, so do not rely on it alone.</li><li><strong>Children:</strong> ask the operator which document is accepted, usually a birth certificate or school ID.</li><li><strong>Foreign nationals:</strong> passport, Indian visa, photographs and the Restricted Area Permit.</li></ul>
+<h2>Permits for foreign nationals</h2>
+<p>A Restricted Area Permit, sometimes called an Inner Line Permit, is needed to enter Sikkim at all. It is reported to be valid for 30 days and extendable once. Protected areas need a further permit arranged by an operator. Nathula and Gurudongmar Lake are closed to foreign nationals, and some nationalities face extra restrictions. Check the department's ${ext('https://www.sikkimtourism.gov.in/rap', 'foreign traveller guidance')} before you book flights.</p>
+<h2>Sikkim vehicle entry fees from January 2027</h2>
+<p>Sikkim also raised the entry fee for tourist vehicles in designated Reserve Forest areas. ${OUTLOOK} lists these charges:</p>
+${table(['Vehicle', 'Gangtok and Pakyong', 'Mangan (North Sikkim)'], [
+    ['5 seats, above 1,000 cc', '₹1,500', '₹1,200'], ['6 to 10 seats', '₹2,500', '₹1,500'], ['11 to 15 seats', '₹4,500', '₹2,500'],
+    ['Bus, 16 to 20 seats', '₹6,500', '₹3,500'], ['Bus, 21 to 30 seats', '₹7,500', '₹5,500'], ['Bus, over 30 seats', '₹10,000', '₹7,500'],
+  ])}
+<p>Private motorcycles are listed at ₹750, plus ₹350 for a pillion rider. Ask whether your trip price includes these fees.</p>
+<h2>How many days should you allow?</h2>
+<p>Tsomgo Lake is a day trip from Gangtok. Permits for North Sikkim are reported to cover a minimum of three days, so a one-night dash to Gurudongmar is not realistic. Our <a href="/itineraries/7-day-sikkim-himalayan-grandeur">7-day Sikkim itinerary</a> includes Tsomgo but not North Sikkim. The <a href="/destinations/sikkim">Sikkim trip page</a> compares route lengths.</p>
+<h2>Check before you travel</h2>
+<p>We last checked the reports above on 2 January 2027. The final word is the Sikkim Tourism Department's ${ext('https://www.sikkimtourism.gov.in/pap', 'protected area permit page')}. To plan around the rules, <a href="/plan-trip?dest=sikkim">send us your dates, nationality and the places you want to see</a>.</p>`,
+  },
+  'best-time-to-visit-sikkim': {
+    replace: [['Protected-area routes also require current permits.', 'Protected-area routes also need a permit, which a government-approved operator applies for online from January 2027.']],
+    afterIntro: `<h2>Best months for Sikkim at a glance</h2><p>Choose October to mid-December for the clearest mountain views, or March to May for flowers and milder days. Avoid July and August if road closures would ruin your trip.</p>${table(['Months', 'Best for', 'Main risk'], [
+      ['March to May', 'Rhododendrons, comfortable days in Gangtok', 'Cloud in the afternoons, late snow up high'],
+      ['June to September', 'Green valleys, fewer visitors', 'Landslides and road closures'],
+      ['October to mid-December', 'Clear views of Kangchenjunga', 'Busy Durga Puja and Diwali weeks'],
+      ['Mid-December to February', 'Snow at altitude', 'Blocked roads to Tsomgo and the north'],
+    ])}`,
+  },
+  'gangtok-travel-guide': {
+    replace: [['Tsomgo Lake and Nathula Pass require route-specific permissions and depend on weather and road access.', 'Tsomgo Lake and Nathula Pass need a Protected Area Permit. From January 2027 a government-approved operator has to apply for it online, so arrange it before you arrive. Both roads depend on weather.']],
+    afterIntro: `<h2>How many days do you need in Gangtok?</h2><p>Stay three nights. One day goes on the drive up from Bagdogra or New Jalpaiguri, one on Tsomgo Lake and one on Rumtek and the town. With two nights, drop either Tsomgo or Rumtek.</p>`,
+  },
+  'kaziranga-national-park-safari-guide': {
+    afterIntro: `<h2>Kaziranga safari timings and ranges</h2><p>Jeep safaris run twice a day. For 2026-27, morning entry was reported as 7:30 to 10:00 am and afternoon entry as 1:30 to 3:00 pm. Confirm your slot with the park or your hotel, because timings shift with the season.</p>${table(['Range', 'Position', 'Choose it for'], [
+      ['Kohora', 'Central', 'A first safari, close to many hotels'],
+      ['Bagori', 'Western', 'A second safari through grassland'],
+      ['Agaratoli', 'Eastern', 'Birds and a quieter drive'],
+      ['Burapahar', 'Far western', 'Hillier ground, when open'],
+    ])}<h2>How much does a Kaziranga jeep safari cost?</h2><p>Published prices for 2026-27 disagree, so we do not quote one. The total is usually made up of the jeep, park entry, a guard or guide and camera fees. Ask for that breakdown, and whether the price is per jeep or per seat.</p>`,
+  },
+  'dawki-shnongpdeng-mawlynnong-guide': {
+    afterIntro: `<h2>Can you visit Dawki and Mawlynnong in one day from Shillong?</h2><p>Yes, if you leave early. Dawki is about 80 km from Shillong and Mawlynnong about 76 km, on roads that join, so one car can cover both. Go to the river first while it is quiet, then have lunch and walk in Mawlynnong before driving back.</p><h2>How much is boating in Dawki?</h2><p>Recent travel reports mostly mention ₹500 to ₹800 per boat, and some older ones up to ₹1,000. Rates are set locally, so agree the price, the length of the ride and the number of people before you get in, and ask for life jackets.</p><h2>Dawki or Shnongpdeng?</h2><p>Choose Dawki for a short boat ride on a day trip. Choose Shnongpdeng, 7 to 8 km away, if you want to camp, swim or spend a night by the river.</p>`,
+  },
+  'cherrapunji-sohra-living-root-bridges-guide': {
+    afterIntro: `<h2>How hard is the Nongriat double-decker root bridge trek?</h2><p>It is hard on the knees going down and hard on the lungs coming up. Expect roughly 3,000 to 3,500 steps each way. Trip reports put the descent at 1.5 to 2.5 hours and the climb back at 2.5 to 4 hours, so start early and keep the whole day free.</p><h2>Is Nongriat suitable for parents or seniors?</h2><p>Only if they climb stairs regularly and comfortably. There is no road to the bridge and no shortcut out if someone gets tired. For most parents and young children, the single-level bridge near Mawlynnong is the better choice. Walkers who want more time can stay overnight in a village homestay and climb back in the cool of the morning.</p>`,
+    replace: [['Consider a local guide and ask about current conditions at the start of the route.', 'Take a local guide. Some recent reports say a registered guide is now compulsory in East Khasi Hills, so ask at the start of the route.']],
+  },
+  'how-to-reach-shillong-and-meghalaya': {
+    afterIntro: `<h2>What is the best way to reach Shillong from Guwahati?</h2><p>Go by road. The drive is about 100 km and takes around three hours from Guwahati airport. A shared taxi or bus is cheapest; a private car suits families, luggage and a stop at Umiam Lake. If your flight lands after mid-afternoon, sleep in Guwahati and leave in the morning.</p>`,
+  },
+  'best-time-to-visit-meghalaya': {
+    afterIntro: `<h2>Meghalaya month by month</h2>${table(['Months', 'Waterfalls', 'Dawki water', 'Nongriat trek'], [
+      ['October to November', 'Good', 'Clearing', 'Good once steps are dry'],
+      ['December to February', 'Thin', 'Usually clearest', 'Good; cold mornings'],
+      ['March to May', 'Building', 'Good until the rain builds', 'Warm; go early'],
+      ['June to September', 'Fullest', 'Often high and muddy', 'Slippery; best avoided'],
+    ])}`,
+  },
+  'northeast-india-itinerary-ideas': {
+    afterIntro: `<h2>Which Northeast India route should you choose?</h2><p>Choose by the number of days and what you want most. Do not put Sikkim and Meghalaya in one short trip: they use different airports, and the transfer costs about a day.</p>${table(['You want', 'Days', 'Route'], [
+      ['Waterfalls and root bridges', '5', '<a href="/itineraries/5-day-meghalaya-wonder">Meghalaya from Guwahati</a>'],
+      ['Rhinos and hills', '6 to 8', '<a href="/itineraries/6-day-assam-meghalaya-harmony">Kaziranga and Meghalaya</a>'],
+      ['Mountains and monasteries', '7', '<a href="/itineraries/7-day-sikkim-himalayan-grandeur">Gangtok, Tsomgo and Pelling</a>'],
+    ])}`,
+  },
+  'what-to-pack-for-northeast-india': {
+    afterIntro: `<h2>What to pack for each route</h2>${table(['Route', 'Do not forget'], [
+      ['<a href="/destinations/meghalaya">Meghalaya</a>', 'Shoes with grip, rain jacket, dry bag for your phone, cash'],
+      ['<a href="/destinations/assam-guwahati">Kaziranga and Guwahati</a>', 'Muted clothes, binoculars, a scarf for dust, a warm jacket for morning safaris'],
+      ['<a href="/destinations/sikkim">Sikkim</a>', 'Thermal layers, gloves, sunglasses, original voter ID, driving licence or passport, photographs'],
+    ])}`,
+  },
+};
+
+/** A published guide with its corrections, for the page that is being built. */
+export const reviseGuide = (live) => {
+  const guide = reviseGuideSummary(live);
+  const revision = GUIDE_BODIES[live.slug];
+  if (!live.body || !revision || !GUIDE_REVISIONS[live.slug] || !(live.updatedAt < REVISED_AT)) return guide;
+  const { body, replace = [], afterIntro = '' } = revision;
+  for (const [from] of replace) if (!live.body.includes(from)) throw new Error(`${live.slug}: the passage to correct is missing: ${from}`);
+  const text = body ?? replace.reduce((html, [from, to]) => html.replace(from, () => to), live.body).replace('</p>', () => `</p>${afterIntro}`);
+  return { ...guide, body: text };
+};

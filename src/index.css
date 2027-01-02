@@ -58,6 +58,9 @@
 .guide-article a { color: #173F35; font-weight: 600; text-decoration: underline; text-decoration-color: #C5A66B; text-underline-offset: 3px; }
 .guide-article a:hover { color: #86672C; }
 .guide-article hr { border: 0; border-top: 1px solid #e5ded0; margin: 2rem 0; }
+.guide-article table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; font-size: 0.95rem; line-height: 1.5; }
+.guide-article th, .guide-article td { border-bottom: 1px solid #e5ded0; padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; min-width: 7rem; }
+.guide-article th { color: #102D27; font-weight: 700; }
 .guide-article > :first-child { margin-top: 0; }
 
 .scenic-shade {

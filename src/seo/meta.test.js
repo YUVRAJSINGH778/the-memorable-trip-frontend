@@ -13,7 +13,9 @@ describe('page metadata', () => {
     expect(new Set(all.map((meta) => meta.description)).size).toBe(all.length);
     all.forEach((meta) => {
       expect(meta.description.length).toBeGreaterThan(50);
-      expect(meta.description.length).toBeLessThanOrEqual(160);
+      expect(meta.description.length).toBeLessThanOrEqual(158);
+      expect(meta.description).not.toMatch(/…$/);
+      expect(meta.title.length).toBeLessThanOrEqual(60);
     });
   });
 
@@ -30,6 +32,11 @@ describe('page metadata', () => {
   it('describes only genuine business facts: no ratings, prices or addresses', () => {
     const text = JSON.stringify(all.flatMap((meta) => meta.jsonLd));
     ['"aggregateRating":', '"review":', '"offers":', '"priceRange":', '"address":'].forEach((word) => expect(text).not.toContain(word));
+  });
+
+  it('adds an offer only for a price that staff published', () => {
+    const [trip] = itineraryMeta({ ...SAMPLE_ITINERARIES_DATA[0], price: { amount: 30000, discountedAmount: null, currency: 'INR' } }).jsonLd;
+    expect(trip.offers).toMatchObject({ price: 30000, priceCurrency: 'INR' });
   });
 
   it('escapes text inside the head', () => {

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
-  MapPin, Calendar, Clock, CheckCircle2, AlertTriangle, 
-  HelpCircle, Compass, MessageCircle, ArrowLeft, ChevronDown, ChevronUp 
+  Calendar, CheckCircle2, AlertTriangle, 
+  Compass, MessageCircle, ArrowLeft 
 } from 'lucide-react';
 import destinationService from '../services/destinationService';
 import itineraryService from '../services/itineraryService';
@@ -17,14 +17,20 @@ import { track } from '../analytics/analytics';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { destinationMeta, staticMeta } from '../seo/meta';
 import guideService from '../services/guideService';
+import ContentSections from '../components/common/ContentSections';
+import FaqList from '../components/common/FaqList';
+import { DESTINATION_PAGES } from '../data/pageSeo';
 import GuideCard from '../components/common/GuideCard';
 
-/** Published guides about a destination, at most three */
-export const guidesFor = (slug, guides) => guides.filter((g) => g.destinations?.some((d) => d.slug === slug)).slice(0, 3);
+/** Every published guide about a destination. Those about this destination alone come before the general ones. */
+export const guidesFor = (slug, guides) => guides.filter((g) => g.destinations?.some((d) => d.slug === slug))
+  .sort((a, b) => a.destinations.length - b.destinations.length);
 
 /** Sample itineraries for a destination */
 export const relatedTo = (slug, itineraries) => itineraries.filter((i) =>
-  i.destinationSlug === slug || (slug === 'assam-guwahati' && i.destinationSlug?.includes('assam')));
+  i.destinationSlug === slug || (slug === 'assam-guwahati' && i.destinationSlug?.includes('assam'))
+  // A combined route, such as "Assam & Meghalaya", belongs to both destinations
+  || i.destinationName?.toLowerCase().includes(slug));
 
 export const DestinationDetailPage = () => {
   const { slug } = useParams();
@@ -32,7 +38,6 @@ export const DestinationDetailPage = () => {
   const [relatedItineraries, setRelatedItineraries] = useState(() => relatedTo(slug, prerendered('itineraries') ?? []));
   const [loading, setLoading] = useState(() => !prerendered(`destination:${slug}`));
   const [error, setError] = useState(null);
-  const [openFaq, setOpenFaq] = useState(null);
   const [guides, setGuides] = useState(() => prerendered(`guidesFor:${slug}`) ?? []);
 
   useEffect(() => {
@@ -68,7 +73,7 @@ export const DestinationDetailPage = () => {
   if (error || !destination) {
     return (
       <div className="py-24 max-w-xl mx-auto text-center px-4">
-        <h2 className="text-2xl font-serif font-bold text-forest-dark mb-4">Destination Not Found</h2>
+        <h1 className="text-2xl font-serif font-bold text-forest-dark mb-4">Destination Not Found</h1>
         <p className="text-sm text-charcoal/70 mb-6">{error || 'The requested destination is not available.'}</p>
         <Link to="/destinations" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-forest text-ivory text-sm">
           <ArrowLeft size={16} /> Back to Destinations
@@ -103,8 +108,8 @@ export const DestinationDetailPage = () => {
               Suggested Duration: {destination.suggestedDuration}
             </span>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-serif font-bold text-ivory tracking-tight mb-3">
-            {destination.name}
+          <h1 className="text-4xl sm:text-5xl max-w-3xl font-serif font-bold text-ivory tracking-tight mb-3">
+            {DESTINATION_PAGES[destination.slug]?.heading ?? destination.name}
           </h1>
           <p className="text-lg sm:text-xl text-gold-light font-serif italic max-w-2xl mb-8">
             {destination.tagline}
@@ -116,7 +121,7 @@ export const DestinationDetailPage = () => {
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-xs uppercase tracking-wider shadow-elevated transition-transform hover:scale-105"
             >
               <Compass size={16} />
-              <span>Plan Custom Trip to {destination.name}</span>
+              <span>Get a Quote for {destination.name}</span>
             </Link>
             <a
               href={whatsappUrl}
@@ -125,7 +130,7 @@ export const DestinationDetailPage = () => {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-xs tracking-wide shadow-md transition-transform hover:scale-105"
             >
               <MessageCircle size={16} />
-              <span>Chat With Specialist</span>
+              <span>Ask About {destination.name} on WhatsApp</span>
             </a>
           </div>
         </div>
@@ -137,7 +142,7 @@ export const DestinationDetailPage = () => {
           <div className="lg:col-span-7 space-y-6">
             <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">Destination Overview</span>
             <h2 className="text-3xl font-serif font-bold text-forest-dark">
-              Immerse in {destination.name}
+              Planning a trip to {destination.name}
             </h2>
             <p className="text-base text-charcoal/80 leading-relaxed font-light">
               {destination.fullDescription}
@@ -148,7 +153,7 @@ export const DestinationDetailPage = () => {
               <div className="flex items-start gap-3">
                 <Calendar className="w-5 h-5 text-forest shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-forest-dark mb-1">Seasonal Travel Guidance</h4>
+                  <h3 className="text-sm font-semibold text-forest-dark mb-1">Best time to visit</h3>
                   <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
                     {destination.bestTimeToVisit}
                   </p>
@@ -159,9 +164,9 @@ export const DestinationDetailPage = () => {
 
           {/* Highlights Checklist */}
           <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-neutral-border shadow-soft">
-            <h3 className="text-xl font-serif font-bold text-forest-dark mb-4 pb-3 border-b border-neutral-border">
+            <h2 className="text-xl font-serif font-bold text-forest-dark mb-4 pb-3 border-b border-neutral-border">
               Key Experiences & Sights
-            </h3>
+            </h2>
             <div className="space-y-3.5">
               {destination.keyHighlights?.map((hl, idx) => (
                 <div key={idx} className="flex items-start gap-3 text-sm text-charcoal/85">
@@ -190,7 +195,7 @@ export const DestinationDetailPage = () => {
           <div className="bg-white rounded-2xl p-8 border border-neutral-border shadow-soft">
             <div className="flex items-center gap-2 text-forest-dark mb-4">
               <AlertTriangle className="w-5 h-5 text-gold-text" />
-              <h3 className="text-xl font-serif font-bold">Practical Advice for Travelers</h3>
+              <h2 className="text-xl font-serif font-bold">Practical Advice for Travelers</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {destination.travelTips.map((tip, idx) => (
@@ -203,14 +208,16 @@ export const DestinationDetailPage = () => {
           </div>
         )}
 
+        <ContentSections sections={DESTINATION_PAGES[destination.slug]?.sections} />
+
         {/* 4. SAMPLE ITINERARIES FOR THIS DESTINATION */}
         {relatedItineraries.length > 0 && (
           <div className="space-y-6">
             <div>
               <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">Planning Blueprints</span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mt-1">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mt-1">
                 Sample Itineraries Featuring {destination.name}
-              </h3>
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -220,9 +227,9 @@ export const DestinationDetailPage = () => {
                     <span className="text-xs font-semibold text-gold-dark bg-gold/10 px-2.5 py-1 rounded-md mb-3 inline-block">
                       {itin.suggestedDuration}
                     </span>
-                    <h4 className="text-xl font-serif font-bold text-forest-dark mb-2">
-                      {itin.title}
-                    </h4>
+                    <h3 className="text-xl font-serif font-bold text-forest-dark mb-2">
+                      <Link to={`/itineraries/${itin.slug}`} className="hover:text-forest-light">{itin.title}</Link>
+                    </h3>
                     <p className="text-xs text-charcoal/70 leading-relaxed mb-4">
                       {itin.summary}
                     </p>
@@ -250,42 +257,35 @@ export const DestinationDetailPage = () => {
           <div className="space-y-6">
             <div>
               <span className="text-xs uppercase tracking-widest text-gold-text font-semibold">Before You Go</span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mt-1">{destination.name} Travel Guides</h3>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mt-1">{destination.name} Travel Guides</h2>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {guides.map((g) => <GuideCard key={g.slug} guide={g} headingLevel="h4" />)}
+              {guides.map((g) => <GuideCard key={g.slug} guide={g} headingLevel="h3" />)}
             </div>
           </div>
         )}
 
         {/* 5. FAQS */}
         {destination.faqs && destination.faqs.length > 0 && (
-          <div className="max-w-3xl space-y-4">
-            <h3 className="text-2xl font-serif font-bold text-forest-dark mb-4">
-              {destination.name} FAQs
-            </h3>
-            {destination.faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={idx} className="bg-white rounded-xl border border-neutral-border overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full p-4 text-left flex items-center justify-between text-sm font-serif font-semibold text-forest-dark"
-                  >
-                    <span>{faq.q}</span>
-                    {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                  </button>
-                  {isOpen && (
-                    <div className="p-4 pt-0 text-xs sm:text-sm text-charcoal/80 leading-relaxed border-t border-neutral-border/40">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          <section className="max-w-3xl space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark mb-4">{destination.name} trip questions</h2>
+            <FaqList faqs={destination.faqs} id="destination-faq" />
+          </section>
         )}
+
+        {/* 6. NEXT STEP */}
+        <aside className="bg-forest-dark text-ivory rounded-3xl p-8 sm:p-10 border border-gold/30">
+          <h2 className="text-2xl font-serif font-bold mb-3">Get a {destination.name} itinerary and quote</h2>
+          <p className="text-sm text-ivory/80 leading-relaxed mb-6 max-w-2xl">Send your dates, group size and budget. You receive a day-by-day plan with a written quotation, and an enquiry costs nothing.</p>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Link to={`/plan-trip?dest=${destination.slug}`} className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-sm">
+              <Compass size={16} aria-hidden="true" /> Plan my {destination.name} trip
+            </Link>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm">
+              <MessageCircle size={16} aria-hidden="true" /> Ask on WhatsApp
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   );

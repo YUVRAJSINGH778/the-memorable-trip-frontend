@@ -65,13 +65,13 @@ export const SITE_CONTENT = {
       },
       destinations: {
         eyebrow: 'Northeast Highlights',
-        heading: 'Unrivaled Northeast Destinations',
+        heading: 'Meghalaya, Assam and Sikkim',
         link: 'Explore all destinations',
       },
       itineraries: {
         eyebrow: 'Curated Itinerary Blueprints',
         heading: 'Sample Journeys to Inspire You',
-        text: 'These illustrative travel blueprints showcase our favorite regional routes. Every timing, stop, and stay will be calibrated to your exact travel pace.',
+        text: 'Three routes that work well for a first visit. We change the nights, stops and hotels to suit your dates and pace.',
       },
       philosophy: {
         eyebrow: 'The Memorable Trip Philosophy',
@@ -96,7 +96,7 @@ export const SITE_CONTENT = {
             text: 'Direct WhatsApp & phone coordination before departure, during hill transit, and throughout your stay.',
           },
         ],
-        quote: 'Our approach is simple: listen closely to how you like to travel, recommend only what we have experienced firsthand in the Northeast, and support you from your first enquiry until you return safely home.',
+        quote: 'Our approach is simple: listen closely to how you like to travel, suggest a route that fits your time and budget, say so when something will not work, and support you from your first enquiry until you return safely home.',
         quoteName: 'Travel Operations Desk',
         quoteRole: 'The Memorable Trip — Northeast India',
       },
@@ -134,13 +134,13 @@ export const SITE_CONTENT = {
     },
     destinationsPage: {
       eyebrow: 'Destination Portfolios',
-      heading: 'Discover Northeast India',
-      text: 'From the cloud-kissed canyons and living root bridges of Meghalaya to the mighty Brahmaputra wildlife corridors of Assam and the sacred Himalayan heights of Sikkim.',
+      heading: 'Northeast India Destinations',
+      text: 'Compare Meghalaya, Assam and Sikkim: when to go, how many days each needs, and what the permits and roads involve.',
     },
     itinerariesPage: {
       eyebrow: 'Inspiration Blueprints',
-      heading: 'Sample Northeast Itineraries',
-      text: 'Illustrative travel schedules designed to showcase the natural flow, driving durations, and iconic highlights of Northeast India. Use these blueprints as inspiration for your personalized journey.',
+      heading: 'Northeast India Itineraries and Tour Packages',
+      text: 'Day-by-day private routes of five, six and seven days, with realistic drives. Pick the closest one and we will adapt it to your dates, group and budget.',
       noteTitle: 'Note on Customization:',
       note: 'These sample itineraries are non-binding planning guides rather than fixed-package purchases. Your final itinerary, preferred hotels, transport vehicle, and quotation will be tailored specifically around your schedule and interests.',
     },
@@ -152,12 +152,12 @@ export const SITE_CONTENT = {
     },
     about: {
       eyebrow: 'About The Memorable Trip',
-      heading: 'Our Philosophy: Every Journey Is Personal',
-      text: 'We believe travel in Northeast India should never feel like an assembly-line tour. It should be an unhurried, deeply immersive encounter with living traditions, sacred landscapes, and warm indigenous communities.',
-      storyHeading: 'Why Northeast India?',
+      heading: 'Private Trips in Northeast India, Planned Around You',
+      text: 'The Memorable Trip plans private journeys in Meghalaya, Assam and Sikkim. You tell us your dates, group and budget; we suggest a route, explain the trade-offs and send a written quotation.',
+      storyHeading: 'Why We Plan Fewer Stops',
       story: [
-        "Northeast India is one of the world's great biodiversity hotspots and cultural tapestries. From the mist-draped living root bridges of Meghalaya's Khasi Hills to the prehistoric one-horned rhinoceroses thriving in Assam's Kaziranga floodplains, and the dramatic high-altitude monasteries guarding Sikkim's Kanchenjunga vistas — this region demands nuanced local understanding.",
-        'Standard tour packages often schedule excessive daily driving and superficial stopovers. At THE MEMORABLE TRIP, we design journeys around comfortable transit pacing, verified hill chauffeurs, vetted boutique accommodations, and genuine cultural respect.',
+        "Northeast India looks compact on a map, and that is where many plans go wrong. Guwahati to Shillong is about 100 km but takes around three hours, and Kaziranga to Shillong can take most of a day. Add fog, rain or a slow queue at a viewpoint and a packed schedule falls apart.",
+        'So we start with the roads and the season, then decide how many places fit. We would rather leave out a stop than have you see it from a car window. If your dates are too short for what you want, we will tell you before you pay for anything.',
       ],
       values: [
         {

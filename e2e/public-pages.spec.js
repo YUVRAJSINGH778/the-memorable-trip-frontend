@@ -2,16 +2,16 @@ import { test, expect } from './support';
 
 const PAGES = {
   '/': 'Discover Northeast India.',
-  '/destinations': 'Discover Northeast India',
+  '/destinations': 'Northeast India Destinations',
   '/destinations/meghalaya': 'Meghalaya',
   '/destinations/assam-guwahati': 'Assam & Guwahati',
   '/destinations/sikkim': 'Sikkim',
-  '/itineraries': 'Sample Northeast Itineraries',
+  '/itineraries': 'Northeast India Itineraries',
   '/itineraries/5-day-meghalaya-wonder': '5-Day Meghalaya',
   '/itineraries/6-day-assam-meghalaya-harmony': '6-Day Assam',
   '/itineraries/7-day-sikkim-himalayan-grandeur': '7-Day Sikkim',
   '/plan-trip': 'Plan Your Custom Northeast Journey',
-  '/about': 'Our Philosophy',
+  '/about': 'Private Trips in Northeast India',
   '/contact': 'Connect With Our Northeast Travel Specialists',
   '/privacy-policy': 'Privacy Policy',
   '/terms': 'Terms of Service',
@@ -73,4 +73,15 @@ test('modern browsers receive WebP photos and every photo is credited', async ({
   await credits.getByText('Photo credits').click();
   await expect(credits.getByRole('listitem')).toHaveCount(17);
   await expect(credits.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveCount(15);
+});
+
+test('destination pages answer planning questions and lead to an enquiry', async ({ page }) => {
+  await page.goto('/destinations/meghalaya');
+  await expect(page.getByRole('heading', { level: 2, name: 'How many days do you need in Meghalaya?' })).toBeVisible();
+  const question = page.getByRole('button', { name: 'When is the water at Dawki river clearest?' });
+  await expect(question).toHaveAttribute('aria-expanded', 'false');
+  await question.click();
+  await expect(page.getByText(/Usually from November to April/)).toBeVisible();
+  await page.getByRole('link', { name: 'Plan my Meghalaya trip' }).click();
+  await expect(page).toHaveURL(/\/plan-trip\?dest=meghalaya$/);
 });

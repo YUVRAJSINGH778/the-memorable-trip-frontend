@@ -2,6 +2,8 @@
  * Photographs used on the site, with the credit each licence requires.
  * The full licensing record is docs/image-attribution.md in the project workspace.
  */
+import SIZES from './photoSizes.json' with { type: 'json' };
+
 const CC_BY_SA_4 = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 const CC0 = { name: 'CC0 1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' };
 
@@ -13,6 +15,8 @@ const photo = (name, details) => ({
   srcSet: WIDTHS.map((width) => `/assets/destinations/${name}-${width}.webp ${width}w`).join(', '),
   srcSetType: 'image/webp',
   changes: CHANGES,
+  width: SIZES[name][0],
+  height: SIZES[name][1],
   ...details,
 });
 

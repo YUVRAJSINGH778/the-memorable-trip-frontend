@@ -18,7 +18,8 @@ export const DestinationImage = ({ src, alt, sizes, className, loading = 'lazy',
   return (
     <picture>
       {photo && <source type={photo.srcSetType} srcSet={photo.srcSet} sizes={sizes} />}
-      <img src={address} alt={photo?.alt ?? alt ?? ''} className={className} loading={loading} {...(priority ? { fetchpriority: 'high' } : {})} onError={showFallback} />
+      <img src={address} alt={photo?.alt ?? alt ?? ''} className={className} loading={loading} decoding={priority ? 'sync' : 'async'} {...(photo?.width ? { width: photo.width, height: photo.height } : {})}
+        {...(priority ? { fetchpriority: 'high' } : {})} onError={showFallback} />
     </picture>
   );
 };

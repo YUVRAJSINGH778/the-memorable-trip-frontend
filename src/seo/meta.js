@@ -1,3 +1,4 @@
+import { DESTINATION_PAGES, ITINERARY_PAGES } from '../data/pageSeo';
 import { guidePhoto, itineraryPhoto } from '../data/locationGallery';
 /**
  * Title, description, canonical address, sharing image and structured data of every public page.
@@ -17,6 +18,10 @@ export const clip = (text = '', max = 158) => {
   const cut = clean.slice(0, max - 1);
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s-]+$/, '')}…`;
 };
+
+/** Search results cut titles at about 60 characters, so the brand is added only where it fits. */
+export const TITLE_MAX = 60;
+export const withBrand = (title) => (title.includes(BRAND) || `${title} | ${BRAND}`.length > TITLE_MAX ? title : `${title} | ${BRAND}`);
 
 const page = (path, title, description, extra = {}) => ({
   path,
@@ -50,7 +55,7 @@ const faqPage = (faqs) => (faqs?.length
   : []);
 
 /** The business, as published on the website's contact page. */
-export const organization = (contact = {}) => ({
+export const organization = (contact = {}, social = {}) => ({
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
   '@id': `${SITE_URL}/#organization`,
@@ -61,6 +66,10 @@ export const organization = (contact = {}) => ({
   description: 'Custom, private trips across Northeast India: Meghalaya, Assam and Sikkim, planned around each traveller.',
   ...(contact.phoneDisplay ? { telephone: contact.phoneDisplay.replace(/\s+/g, '') } : {}),
   ...(contact.email ? { email: contact.email } : {}),
+  ...(contact.phoneDisplay
+    ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: contact.phoneDisplay.replace(/\s+/g, ''), areaServed: 'IN' } }
+    : {}),
+  ...(social.links?.length ? { sameAs: social.links.map((link) => link.url) } : {}),
   areaServed: ['Meghalaya', 'Assam', 'Sikkim', 'Northeast India'].map((name) => ({ '@type': 'Place', name })),
 });
 
@@ -73,41 +82,49 @@ const website = {
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
 
+/** Named as well as linked by @id, so a page that does not describe the whole business still says who it is. */
+const PUBLISHER = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: BRAND, url: `${SITE_URL}/`, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-icon.svg` } };
+
+/** Only a price that staff confirmed and published in the admin panel. */
+const offer = (price, url) => (price
+  ? { offers: { '@type': 'Offer', url, price: price.discountedAmount ?? price.amount, priceCurrency: price.currency } }
+  : {});
+
 /** Pages with fixed addresses. */
 export const staticMeta = (path, site = {}) => {
   const contact = site.sections?.contact;
   switch (path) {
     case '/':
-      return page('/', 'Northeast India Tour Packages & Custom Trips | The Memorable Trip',
-        'Plan a private Northeast India trip to Meghalaya, Assam or Sikkim. Explore sample itineraries and request a custom quote for your dates and budget.',
-        { jsonLd: [organization(contact), website, ...faqPage(site.faqs)] });
+      return page('/', 'The Memorable Trip: Northeast India Tour Packages',
+        'Private Northeast India tour packages for Meghalaya, Assam and Sikkim. See sample routes of 5 to 7 days and request a written quote for your dates.',
+        { jsonLd: [organization(contact, site.sections?.social), website, ...faqPage(site.faqs)] });
     case '/destinations':
-      return page(path, 'Northeast India Destinations: Meghalaya, Assam & Sikkim | The Memorable Trip',
-        'Explore Meghalaya, Assam and Sikkim: when to go, how long to stay, the highlights and practical tips, with sample itineraries you can tailor.',
+      return page(path, 'Northeast India Destinations: Meghalaya, Assam & Sikkim',
+        'Compare Meghalaya, Assam and Sikkim: best months, how many days each needs, permits, drive times and sample routes for a private trip.',
         { jsonLd: [crumbs([['Home', '/'], ['Destinations', '/destinations']])] });
     case '/itineraries':
-      return page(path, 'Sample Northeast India Itineraries & Tour Packages | The Memorable Trip',
-        'Day-by-day sample itineraries for Meghalaya, Assam and Sikkim, from 5 to 7 days. Use one as a starting point and we will tailor it to your dates and pace.',
+      return page(path, 'Northeast India Itineraries: 5, 6 & 7-Day Private Trips',
+        'Day-by-day Northeast India itineraries: 5 days in Meghalaya, 6 days in Assam and Meghalaya, or 7 days in Sikkim. Adapt one to your dates and budget.',
         { jsonLd: [crumbs([['Home', '/'], ['Sample Itineraries', '/itineraries']])] });
     case '/plan-trip':
       return page(path, 'Plan a Custom Northeast India Trip | The Memorable Trip',
-        'Plan your Northeast India trip in six short steps. Share your dates, group size and budget to receive a personalised itinerary proposal, with no payment.',
+        'Tell us your dates, group size and budget in six short steps and get a day-by-day Northeast India itinerary with a written quote. Enquiries cost nothing.',
         { jsonLd: [crumbs([['Home', '/'], ['Plan Your Trip', '/plan-trip']])] });
     case '/about':
-      return page(path, 'About Us: Northeast India Travel Specialists | The Memorable Trip',
-        'We plan unhurried, private journeys across Meghalaya, Assam and Sikkim with local drivers, guides and hand-picked stays. Meet the team behind The Memorable Trip.',
-        { jsonLd: [crumbs([['Home', '/'], ['About Us', '/about']])] });
+      return page(path, 'About The Memorable Trip: Northeast India Trip Planners',
+        'How The Memorable Trip plans private journeys in Meghalaya, Assam and Sikkim, what your quotation includes and what to check before you pay anyone.',
+        { jsonLd: [organization(contact, site.sections?.social), crumbs([['Home', '/'], ['About Us', '/about']])] });
     case '/contact':
       return page(path, 'Contact The Memorable Trip: Northeast India Trip Planning',
-        `Call, WhatsApp or write to us to plan your Northeast India trip.${contact?.operatingHours ? ` ${contact.operatingHours.replace(/\s+/g, ' ')}.` : ''}`,
-        { jsonLd: [crumbs([['Home', '/'], ['Contact', '/contact']])] });
+        'Call, WhatsApp or message The Memorable Trip about a private trip to Meghalaya, Assam or Sikkim. See our hours and what details to send for a quote.',
+        { jsonLd: [organization(contact, site.sections?.social), crumbs([['Home', '/'], ['Contact', '/contact']])] });
     case '/review':
       return page(path, 'Share Your Trip Review | The Memorable Trip',
         'Travelled with The Memorable Trip? Share your experience using your trip reference.', { noindex: true });
     case '/privacy-policy':
-      return page(path, 'Privacy Policy | The Memorable Trip', 'How The Memorable Trip collects, uses and protects the details you share when planning a trip.');
+      return page(path, 'Privacy Policy | The Memorable Trip', 'How The Memorable Trip collects, uses and protects the details you share when planning a trip, and how to ask for them to be removed.');
     case '/terms':
-      return page(path, 'Terms of Service | The Memorable Trip', 'The terms that apply to trip planning, quotations and bookings with The Memorable Trip.');
+      return page(path, 'Terms of Service | The Memorable Trip', 'The terms for trip enquiries, quotations, permits, weather changes, bookings and cancellations with The Memorable Trip.');
     default:
       return page(path, 'Page Not Found | The Memorable Trip', 'This page could not be found. Explore our Northeast India destinations and sample itineraries instead.',
         { noindex: true, canonical: null });
@@ -116,10 +133,11 @@ export const staticMeta = (path, site = {}) => {
 
 export const destinationMeta = (destination) => {
   const path = `/destinations/${destination.slug}`;
-  const description = [destination.shortDescription, destination.bestTimeToVisit && `Best time: ${destination.bestTimeToVisit.split('(')[0].trim()}.`]
-    .filter(Boolean).join(' ');
-  const concise = `Plan a custom ${destination.name} trip. Explore highlights, best travel seasons and sample itineraries, then request a personalised quote.`;
-  return page(path, `${destination.name} Tour Packages & Travel Guide | ${BRAND}`, description.length > 0 && description.length <= 158 ? description : destination.shortDescription?.length > 50 && destination.shortDescription.length <= 158 ? destination.shortDescription : concise, {
+  const copy = DESTINATION_PAGES[destination.slug];
+  const title = copy?.title ?? withBrand(`${destination.name} Tour Packages & Travel Guide`);
+  const description = copy?.description ?? (destination.shortDescription?.length > 50 && destination.shortDescription.length <= 158 ? destination.shortDescription
+    : `Plan a custom ${destination.name} trip. Explore highlights, best travel seasons and sample itineraries, then request a personalised quote.`);
+  return page(path, title, description, {
     image: absolute(destination.heroImage || destination.cardImage),
     jsonLd: [
       {
@@ -141,7 +159,8 @@ export const destinationMeta = (destination) => {
 
 export const itineraryMeta = (itinerary) => {
   const path = `/itineraries/${itinerary.slug}`;
-  return page(path, `${itinerary.title} | ${BRAND}`, itinerary.summary, {
+  const copy = ITINERARY_PAGES[itinerary.slug];
+  return page(path, copy?.title ?? withBrand(itinerary.title), copy?.description ?? itinerary.summary, {
     image: absolute(itineraryPhoto(itinerary)),
     jsonLd: [
       {
@@ -152,7 +171,8 @@ export const itineraryMeta = (itinerary) => {
         url: `${SITE_URL}${path}`,
         image: absolute(itineraryPhoto(itinerary)),
         ...(itinerary.targetAudience ? { touristType: itinerary.targetAudience } : {}),
-        provider: { '@id': `${SITE_URL}/#organization` },
+        provider: PUBLISHER,
+        ...offer(itinerary.price, `${SITE_URL}${path}`),
         ...(itinerary.days?.length
           ? {
             itinerary: {
@@ -160,7 +180,8 @@ export const itineraryMeta = (itinerary) => {
               itemListElement: itinerary.days.map((day, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
-                item: { '@type': 'TouristAttraction', name: day.title, description: clip(day.description, 300) },
+                name: `Day ${day.dayNumber ?? index + 1}: ${day.title}`,
+                description: clip(day.description, 300),
               })),
             },
           }
@@ -172,8 +193,8 @@ export const itineraryMeta = (itinerary) => {
 };
 
 /** The list of guides. Without published guides it is kept out of search results. */
-export const guidesIndexMeta = (guides = []) => page('/guides', 'Northeast India Travel Guides: Meghalaya, Assam & Sikkim | The Memorable Trip',
-  'Practical travel guides for Meghalaya, Assam and Sikkim: when to go, how to get there, permits, and what to expect, from the team that plans trips there.',
+export const guidesIndexMeta = (guides = []) => page('/guides', 'Northeast India Travel Guides: Permits, Seasons & Routes',
+  'Practical Northeast India guides: Sikkim permits for 2027, best months, Kaziranga safaris, root bridge treks, Dawki boating and how to reach Shillong.',
   {
     noindex: guides.length === 0,
     jsonLd: [
@@ -190,7 +211,7 @@ export const guidesIndexMeta = (guides = []) => page('/guides', 'Northeast India
 
 export const guideMeta = (guide) => {
   const path = `/guides/${guide.slug}`;
-  const title = guide.seoTitle ? `${guide.seoTitle}${guide.seoTitle.includes(BRAND) ? '' : ` | ${BRAND}`}` : `${guide.title} | ${BRAND}`;
+  const title = withBrand(guide.seoTitle || guide.title);
   const image = absolute(guidePhoto(guide).src);
   const team = !guide.author || guide.author === 'The Memorable Trip team';
   return page(path, title, guide.seoDescription || guide.summary, {
@@ -208,8 +229,8 @@ export const guideMeta = (guide) => {
         image: [image],
         ...(guide.publishedAt ? { datePublished: guide.publishedAt } : {}),
         ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}),
-        author: team ? { '@id': `${SITE_URL}/#organization` } : { '@type': 'Person', name: guide.author },
-        publisher: { '@id': `${SITE_URL}/#organization` },
+        author: team ? PUBLISHER : { '@type': 'Person', name: guide.author },
+        publisher: PUBLISHER,
         mainEntityOfPage: `${SITE_URL}${path}`,
         ...(guide.destinations?.length ? { about: guide.destinations.map((d) => ({ '@type': 'TouristDestination', name: d.name, url: `${SITE_URL}/destinations/${d.slug}` })) } : {}),
       },

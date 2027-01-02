@@ -5,6 +5,9 @@ import enquiryService from '../services/enquiryService';
 import { buildWhatsAppUrl, getGeneralTripMessage, getEnquiryFallbackMessage } from '../utils/whatsapp';
 import { saveDraft, loadDraft, clearDraft } from '../utils/enquiryDraft';
 import EnquiryFailure from '../components/enquiries/EnquiryFailure';
+import ContentSections from '../components/common/ContentSections';
+import { CONTACT_SECTIONS } from '../data/pageSeo';
+import SendingNotice from '../components/enquiries/SendingNotice';
 import SpamTrap from '../components/enquiries/SpamTrap';
 import { useSite } from '../services/siteContent';
 
@@ -23,6 +26,8 @@ export const ContactPage = () => {
   }, [keepDraft, formData]);
   const [status, setStatus] = useState({ submitting: false, success: false, error: null, reference: null });
 
+  useEffect(() => { enquiryService.wakeServer(); }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
@@ -31,6 +36,8 @@ export const ContactPage = () => {
     }
 
     setStatus(prev => ({ ...prev, submitting: true }));
+    // Kept from the moment of sending, so a reload while waiting loses nothing
+    setKeepDraft(true);
     try {
       const saved = await enquiryService.submitEnquiry({
         customerName: formData.name,
@@ -48,11 +55,16 @@ export const ContactPage = () => {
       trackLead(window.location.pathname);
       setFormData(EMPTY_FORM);
     } catch (err) {
-      setKeepDraft(true);
       setStatus({ submitting: false, success: false, error: err.message });
     }
   };
 
+  const fallbackText = getEnquiryFallbackMessage([
+    ['Name', formData.name],
+    ['Phone', formData.phone],
+    ['Email', formData.email],
+    ['Message', formData.message],
+  ]);
   const whatsappUrl = buildWhatsAppUrl(getGeneralTripMessage());
 
   return (
@@ -148,24 +160,20 @@ export const ContactPage = () => {
               </p>
             </div>
           ) : (
-            <form onInput={start} onSubmit={handleSubmit} className="space-y-4">
+            <form onInput={() => { start(); enquiryService.wakeServer(); }} aria-busy={status.submitting} onSubmit={handleSubmit} className="space-y-4">
               {status.error && (
                 <EnquiryFailure
                   message={status.error}
-                  enquiryText={getEnquiryFallbackMessage([
-                    ['Name', formData.name],
-                    ['Phone', formData.phone],
-                    ['Email', formData.email],
-                    ['Message', formData.message],
-                  ])}
+                  enquiryText={fallbackText}
                   onRetry={handleSubmit}
                   isRetrying={status.submitting}
                 />
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Your Name *</label>
+                <label className="block text-xs font-semibold text-charcoal mb-1" htmlFor="contact-name">Your Name *</label>
                 <input
+                  id="contact-name"
                   type="text"
                   required
                   placeholder="e.g. Priya Roy"
@@ -177,8 +185,9 @@ export const ContactPage = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-charcoal mb-1">Email Address *</label>
+                  <label className="block text-xs font-semibold text-charcoal mb-1" htmlFor="contact-email">Email Address *</label>
                   <input
+                  id="contact-email"
                     type="email"
                     required
                     placeholder="name@example.com"
@@ -189,8 +198,9 @@ export const ContactPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-charcoal mb-1">Phone Number (Optional)</label>
+                  <label className="block text-xs font-semibold text-charcoal mb-1" htmlFor="contact-phone">Phone Number (Optional)</label>
                   <input
+                  id="contact-phone"
                     type="tel"
                     placeholder="+91 98765 43210"
                     value={formData.phone}
@@ -201,8 +211,9 @@ export const ContactPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-charcoal mb-1">Your Message or Query *</label>
+                <label className="block text-xs font-semibold text-charcoal mb-1" htmlFor="contact-message">Your Message or Query *</label>
                 <textarea
+                  id="contact-message"
                   rows={4}
                   maxLength={1000}
                   required
@@ -215,10 +226,12 @@ export const ContactPage = () => {
 
               <SpamTrap value={formData.website} onChange={(website) => setFormData({ ...formData, website })} />
 
+              {status.submitting && <SendingNotice enquiryText={fallbackText} />}
+
               <button
                 type="submit"
                 disabled={status.submitting}
-                className="w-full py-3 px-6 rounded-xl bg-forest hover:bg-forest-dark text-ivory text-xs uppercase tracking-wider font-bold shadow-md transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 px-6 rounded-xl bg-forest hover:bg-forest-dark text-ivory text-xs uppercase tracking-wider font-bold shadow-md transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <Send size={14} />
                 <span>{status.submitting ? 'Sending...' : 'Send Message'}</span>
@@ -227,6 +240,8 @@ export const ContactPage = () => {
           )}
         </div>
       </div>
+
+      <div className="grid md:grid-cols-2 gap-12"><ContentSections sections={CONTACT_SECTIONS} /></div>
     </div>
   );
 };
