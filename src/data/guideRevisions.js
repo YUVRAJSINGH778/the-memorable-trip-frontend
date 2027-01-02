@@ -39,8 +39,8 @@ export const GUIDE_REVISIONS = {
     readingMinutes: 4,
   },
   'best-time-to-visit-meghalaya': {
-    seoDescription: 'Best months for Meghalaya: October to March for walks and clear water at Dawki, June to September for waterfalls, and what to pack for each season.',
-    readingMinutes: 4,
+    seoDescription: 'Best time to visit Meghalaya, with average rain for every month in Sohra: November to February for clear water and walks, monsoon for waterfalls.',
+    readingMinutes: 6,
   },
   'northeast-india-itinerary-ideas': {
     title: 'Northeast India Trip Itinerary: 5, 7 and 10-Day Routes',

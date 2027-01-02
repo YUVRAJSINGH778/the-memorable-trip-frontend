@@ -71,7 +71,7 @@ export const TRIP_PAGES = [
         'Carry photo ID for every adult, because hotels have to register their guests. Bring enough regular medicine for two extra days: pharmacies are easy to find in Shillong and scarce in the villages further south.',
       ] },
       { heading: 'Best months for an easy trip', blocks: [
-        'Choose October, November, March or early April. Steps are mostly dry and the cold is mild. December and January have clear air but early sunsets. Avoid June to September with anyone who is unsteady on wet stone. Our guide to the [best time to visit Meghalaya](/guides/best-time-to-visit-meghalaya) compares the months.',
+        'Choose November first: it is dry, and the cold is still mild. December to February is drier still, with cold evenings and early sunsets. October and March are warmer, but Sohra averages more than 300 mm of rain in each, so keep a spare day. Avoid April to September with anyone who is unsteady on wet stone. Our guide to the [best time to visit Meghalaya](/guides/best-time-to-visit-meghalaya) gives the average rain for each month.',
       ] },
     ],
     faqs: [
@@ -121,7 +121,7 @@ export const TRIP_PAGES = [
         ] },
       ] },
       { heading: 'When should families go?', blocks: [
-        'The October and December school breaks have the best weather and the highest hotel prices. March is the quieter alternative. Summer holidays fall in the rain: May can still work, but June and July often mean a muddy river and no boats.',
+        'The October and December school breaks have the best weather and the highest hotel prices. Early March is the quieter alternative, with some rain in Sohra. Summer holidays fall in the rain: May can still work, but June and July often mean a muddy river and no boats.',
         'See what moves the price in our [Meghalaya trip cost guide](/trips/meghalaya-trip-cost).',
       ] },
     ],
@@ -268,7 +268,7 @@ export const TRIP_PAGES = [
         { table: { head: ['Months', 'Kaziranga', 'Meghalaya'], rows: [
           ['October', 'Opens in stages, range by range', 'Green, with full waterfalls'],
           ['November to February', 'Main season; cold mornings', 'Dry trails and the clearest river'],
-          ['March to April', 'Good sightings in short, dry grass', 'Warmer, with afternoon showers'],
+          ['March to April', 'Good sightings in short, dry grass', 'Warmer; Sohra gets heavy rain in April'],
           ['May to September', 'Closed during the monsoon', 'Heavy rain'],
         ] } },
         'Season dates are announced each year. Our [Kaziranga safari guide](/guides/kaziranga-national-park-safari-guide) covers ranges and time slots.',
