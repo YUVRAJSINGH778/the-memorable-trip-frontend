@@ -16,6 +16,8 @@ import OfferList from '../components/common/OfferList';
 import FaqList from '../components/common/FaqList';
 import ReviewList from '../components/common/ReviewList';
 import PackagePrice from '../components/common/PackagePrice';
+import { TripCards } from './TripsPage';
+import { HOME_TRIPS, tripPage } from '../data/tripPages';
 import { GuideCards } from './GuidePage';
 import TravelSearch from '../components/common/TravelSearch';
 import JourneyCatalog from '../components/common/JourneyCatalog';
@@ -107,6 +109,15 @@ export const HomePage = () => {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="below-fold max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" aria-labelledby="trip-types-heading">
+        <div className="max-w-3xl space-y-3">
+          <h2 id="trip-types-heading" className="text-3xl sm:text-4xl font-serif font-bold text-forest-dark">Meghalaya trips by who is travelling</h2>
+          <p className="text-base text-charcoal/80 leading-relaxed">Parents, children, couples and friends need different routes. Each plan below says what to skip.</p>
+        </div>
+        <TripCards trips={HOME_TRIPS.map(tripPage)} headingLevel="h3" />
+        <p><Link to="/trips" className="inline-block py-1 font-semibold text-forest underline">Compare all trip types, including Kaziranga and North Sikkim</Link></p>
       </section>
 
       {/* 2. THE THREE EXPERIENCES (HYBRID MODEL) */}

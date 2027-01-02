@@ -7,7 +7,6 @@ import { itineraryPhoto } from '../data/locationGallery';
 import DestinationImage from '../components/common/DestinationImage';
 import { prerendered } from '../services/prerendered';
 import { useSite } from '../services/siteContent';
-import { TripCards } from './TripsPage';
 import { TRIP_PAGES } from '../data/tripPages';
 import PackagePrice from '../components/common/PackagePrice';
 
@@ -107,7 +106,10 @@ export const ItinerariesPage = () => {
 
       <section className="space-y-6">
         <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark">Find a trip by who is travelling</h2>
-        <TripCards trips={TRIP_PAGES} headingLevel="h3" />
+        <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3 text-base">
+          {TRIP_PAGES.map((trip) => <li key={trip.slug}><Link to={`/trips/${trip.slug}`} className="inline-block py-1 text-forest font-medium underline hover:text-gold-text">{trip.name}</Link></li>)}
+        </ul>
+        <p><Link to="/trips" className="inline-block py-1 font-semibold text-forest underline">Compare all trip types</Link></p>
       </section>
     </div>
   );
