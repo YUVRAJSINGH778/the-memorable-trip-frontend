@@ -7,6 +7,8 @@ import { itineraryPhoto } from '../data/locationGallery';
 import DestinationImage from '../components/common/DestinationImage';
 import { prerendered } from '../services/prerendered';
 import { useSite } from '../services/siteContent';
+import { TripCards } from './TripsPage';
+import { TRIP_PAGES } from '../data/tripPages';
 import PackagePrice from '../components/common/PackagePrice';
 
 export const ItinerariesPage = () => {
@@ -102,6 +104,11 @@ export const ItinerariesPage = () => {
           ); })}
         </div>
       )}
+
+      <section className="space-y-6">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark">Find a trip by who is travelling</h2>
+        <TripCards trips={TRIP_PAGES} headingLevel="h3" />
+      </section>
     </div>
   );
 };

@@ -19,9 +19,12 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import GuidesPage from './pages/GuidesPage';
 import GuideDetailPage from './pages/GuideDetailPage';
+import TripsPage from './pages/TripsPage';
+import TripDetailPage from './pages/TripDetailPage';
+import { tripPage } from './data/tripPages';
 import NotFoundPage from './pages/NotFoundPage';
 import ConsentBanner from './analytics/ConsentBanner';
-import { staticMeta } from './seo/meta';
+import { staticMeta, tripMeta } from './seo/meta';
 import { useDocumentMeta } from './seo/useDocumentMeta';
 
 function ScrollToTop() {
@@ -38,11 +41,12 @@ function RouteMeta() {
   const site = useSite();
   const path = pathname.replace(/\/+$/, '') || '/';
   const detail = /^\/(destinations|itineraries|guides)\/[^/]+$/.test(path) || path === '/guides';
-  useDocumentMeta(detail ? null : staticMeta(KNOWN.has(path) ? path : '*', site));
+  const trip = path.startsWith('/trips/') ? tripPage(path.slice(7)) : null;
+  useDocumentMeta(detail ? null : trip ? tripMeta(trip) : staticMeta(KNOWN.has(path) ? path : '*', site));
   return null;
 }
 
-const KNOWN = new Set(['/', '/destinations', '/itineraries', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms']);
+const KNOWN = new Set(['/', '/destinations', '/itineraries', '/trips', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms']);
 
 const PublicLayout = () => (
   <div className="flex flex-col min-h-screen">
@@ -72,6 +76,8 @@ export const SiteRoutes = () => {
           <Route path="destinations/:slug" element={<DestinationDetailPage />} />
           <Route path="itineraries" element={<ItinerariesPage />} />
           <Route path="itineraries/:slug" element={<ItineraryDetailPage />} />
+          <Route path="trips" element={<TripsPage />} />
+          <Route path="trips/:slug" element={<TripDetailPage />} />
           <Route path="guides" element={<GuidesPage />} />
           <Route path="guides/:slug" element={<GuideDetailPage />} />
           <Route path="plan-trip" element={<PlanTripPage />} />

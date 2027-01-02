@@ -18,10 +18,11 @@ export function render(url, data) {
   );
 }
 
-export { staticMeta, destinationMeta, itineraryMeta, guideMeta, guidesIndexMeta, headTags, SITE_URL } from './seo/meta';
+export { staticMeta, destinationMeta, itineraryMeta, guideMeta, guidesIndexMeta, tripMeta, headTags, SITE_URL } from './seo/meta';
 export { mergeSite } from './services/siteContent';
 export { reviseDestination, reviseItinerary, REVISED_AT } from './data/contentRevisions';
 export { reviseGuide } from './data/guideBodies';
 export { relatedTo, guidesFor } from './pages/DestinationDetailPage';
+export { TRIP_PAGES, TRIPS_UPDATED } from './data/tripPages';
 export { SITE_CONTENT } from './data/siteContent.js';
 export { DESTINATIONS_DATA, SAMPLE_ITINERARIES_DATA } from './data/mockData';

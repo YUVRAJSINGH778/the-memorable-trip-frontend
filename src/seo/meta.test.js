@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { clip, destinationMeta, headTags, itineraryMeta, staticMeta } from './meta';
+import { clip, destinationMeta, headTags, itineraryMeta, staticMeta, tripMeta } from './meta';
 import { DESTINATIONS_DATA, SAMPLE_ITINERARIES_DATA } from '../data/mockData';
+import { TRIP_PAGES, tripPage } from '../data/tripPages';
 import { SITE_CONTENT } from '../data/siteContent';
 
-const PATHS = ['/', '/destinations', '/itineraries', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms'];
+const PATHS = ['/', '/destinations', '/itineraries', '/trips', '/plan-trip', '/about', '/contact', '/review', '/privacy-policy', '/terms'];
 
 describe('page metadata', () => {
-  const all = [...PATHS.map((path) => staticMeta(path, SITE_CONTENT)), ...DESTINATIONS_DATA.map(destinationMeta), ...SAMPLE_ITINERARIES_DATA.map(itineraryMeta)];
+  const all = [...PATHS.map((path) => staticMeta(path, SITE_CONTENT)), ...DESTINATIONS_DATA.map(destinationMeta), ...SAMPLE_ITINERARIES_DATA.map(itineraryMeta), ...TRIP_PAGES.map(tripMeta)];
 
   it('gives every page its own title and description', () => {
     expect(new Set(all.map((meta) => meta.title)).size).toBe(all.length);
@@ -50,6 +51,20 @@ describe('page metadata', () => {
   it('adds an offer only for a price that staff published', () => {
     const [trip] = itineraryMeta({ ...SAMPLE_ITINERARIES_DATA[0], price: { amount: 30000, discountedAmount: null, currency: 'INR' } }).jsonLd;
     expect(trip.offers).toMatchObject({ price: 30000, priceCurrency: 'INR' });
+  });
+
+  it('keeps every trip page complete and linked to real pages', () => {
+    TRIP_PAGES.forEach((trip) => {
+      expect(trip.related.every((slug) => slug !== trip.slug && tripPage(slug))).toBe(true);
+      expect(DESTINATIONS_DATA.some((d) => d.slug === trip.dest)).toBe(true);
+      expect(SAMPLE_ITINERARIES_DATA.some((i) => i.slug === trip.itinerary)).toBe(true);
+      expect(trip.faqs.length).toBeGreaterThan(1);
+      // Assam and Sikkim require tour operators to register: no offer on those pages until that is confirmed
+      if (trip.dest !== 'meghalaya') {
+        expect(trip.info).toBe(true);
+        expect(`${trip.title} ${trip.description} ${trip.heading}`).not.toMatch(/package|private|quote/i);
+      }
+    });
   });
 
   it('escapes text inside the head', () => {

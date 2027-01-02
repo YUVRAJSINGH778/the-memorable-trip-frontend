@@ -1,4 +1,5 @@
 import { DESTINATION_PAGES, ITINERARY_PAGES } from '../data/pageSeo';
+import { TRIP_PAGES, TRIPS_UPDATED, tripPhoto } from '../data/tripPages';
 import { guidePhoto, itineraryPhoto } from '../data/locationGallery';
 /**
  * Title, description, canonical address, sharing image and structured data of every public page.
@@ -110,6 +111,11 @@ export const staticMeta = (path, site = {}) => {
       return page(path, 'Northeast India Itineraries: 5, 6 & 7-Day Private Trips',
         'Day-by-day Northeast India itineraries: 5 days in Meghalaya, 6 days in Assam and Meghalaya, or 7 days in Sikkim. Adapt one to your dates and budget.',
         { jsonLd: [crumbs([['Home', '/'], ['Sample Itineraries', '/itineraries']])] });
+    case '/trips':
+      return page(path, 'Northeast India Trip Ideas: Family, Couple & Wildlife',
+        'Northeast India trip ideas by who is travelling: parents, kids or couples, plus day-by-day routes for Kaziranga, North Sikkim and Assam with Meghalaya.',
+        { jsonLd: [crumbs([['Home', '/'], ['Trips', '/trips']]),
+          { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: TRIP_PAGES.map((trip, index) => ({ '@type': 'ListItem', position: index + 1, url: `${SITE_URL}/trips/${trip.slug}`, name: trip.heading })) }] });
     case '/plan-trip':
       return page(path, 'Plan a Custom Northeast India Trip | The Memorable Trip',
         'Tell us your dates, group size and budget in six short steps and get a day-by-day Northeast India itinerary with a written quote. Enquiries cost nothing.',
@@ -192,6 +198,22 @@ export const itineraryMeta = (itinerary) => {
           : {}),
       },
       crumbs([['Home', '/'], ['Sample Itineraries', '/itineraries'], [itinerary.title, path]]),
+    ],
+  });
+};
+
+/** A landing page for one kind of trip. It describes a service, and never a price we have not published. */
+export const tripMeta = (trip) => {
+  const path = `/trips/${trip.slug}`;
+  return page(path, trip.title, trip.description, {
+    image: absolute(tripPhoto(trip)),
+    jsonLd: [
+      {
+        '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}${path}`, url: `${SITE_URL}${path}`, name: trip.heading, description: trip.description,
+        dateModified: TRIPS_UPDATED, primaryImageOfPage: absolute(tripPhoto(trip)), publisher: PUBLISHER, isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      crumbs([['Home', '/'], ['Trips', '/trips'], [trip.heading, path]]),
+      ...faqPage(trip.faqs),
     ],
   });
 };
