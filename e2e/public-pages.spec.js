@@ -15,6 +15,8 @@ const PAGES = {
   '/trips/meghalaya-trip-cost': 'Meghalaya Trip Cost',
   '/trips/assam-meghalaya-7-days': 'Assam and Meghalaya in 7 Days',
   '/trips/north-sikkim-itinerary-7-days': 'North Sikkim Itinerary for 7 Days',
+  '/trips/meghalaya-4-days': 'Meghalaya Itinerary for 4 Days',
+  '/trips/meghalaya-with-friends': 'Meghalaya Trip With Friends',
   '/trips/no-such-trip': 'Path Not Found',
   '/plan-trip': 'Plan Your Custom Northeast Journey',
   '/about': 'Private Trips in Northeast India',
