@@ -36,7 +36,7 @@ export const DESTINATION_PAGES = {
         'See the [5-day Meghalaya itinerary from Guwahati](/itineraries/5-day-meghalaya-wonder), or add wildlife with the [6-day Assam and Meghalaya route](/itineraries/6-day-assam-meghalaya-harmony).',
       ] },
       { heading: 'When should you visit Meghalaya?', blocks: [
-        'October to April is easiest for walking, driving and the river at Dawki. June to September has the fullest waterfalls, with heavy rain, mist and slippery steps.',
+        'November to February is driest for walking, driving and the river at Dawki. October and March are milder but bring more rain to Sohra. June to September has the fullest waterfalls, with heavy rain, mist and slippery steps.',
         { table: { head: ['Months', 'What to expect', 'Plan around'], rows: [
           ['October to November', 'Green hills, flowing waterfalls, fewer wet days', 'Diwali and Durga Puja demand'],
           ['December to February', 'Dry and cold; clear river water', 'Warm layers and early sunsets'],
@@ -199,7 +199,7 @@ export const ITINERARY_PAGES = {
         ] } },
       ] },
       { heading: 'When is the best time for Assam and Meghalaya together?', blocks: [
-        'November to April suits both. Kaziranga is open, the hill trails are mostly dry, and the Umngot River at Dawki is clearest in the colder months. October has fuller waterfalls, but the park opens range by range. From May to September the park is usually closed and Meghalaya gets its heaviest rain.',
+        'November to early March suits both. Kaziranga is open, the hill trails are at their driest, and the Umngot River at Dawki is clearest in the colder months. Rain builds quickly in Sohra from late March; see the [monthly rain averages](/guides/best-time-to-visit-meghalaya). October has fuller waterfalls, but the park opens range by range. From May to September the park is usually closed and Meghalaya gets its heaviest rain.',
       ] },
       { heading: 'Should you visit Kaziranga or Meghalaya first?', blocks: [
         'Kaziranga first. If fog or a full slot costs you a safari on day 2, you can still try for another before you leave. It also puts the six-hour drive in the middle of the trip and leaves about 100 km for the last day.',
