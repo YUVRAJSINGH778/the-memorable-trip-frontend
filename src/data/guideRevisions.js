@@ -26,8 +26,10 @@ export const GUIDE_REVISIONS = {
     readingMinutes: 4,
   },
   'dawki-shnongpdeng-mawlynnong-guide': {
-    seoDescription: 'Shillong to Dawki day trip: distance, best months for clear water, reported boat prices, Shnongpdeng or Dawki, and adding Mawlynnong.',
-    readingMinutes: 5,
+    title: 'Dawki River Guide: Best Time, Boating and Shnongpdeng',
+    seoTitle: 'Dawki River Guide: Best Time, Boating and Shnongpdeng',
+    seoDescription: 'Best time to visit Dawki river for clear water, month by month, plus boat prices, the Shillong day trip, Shnongpdeng or Dawki, and Mawlynnong.',
+    readingMinutes: 6,
   },
   'cherrapunji-sohra-living-root-bridges-guide': {
     seoDescription: 'Nongriat double-decker root bridge trek: 3,000 to 3,500 steps, how long it takes, who should skip it, easier bridges and what else to see in Sohra.',
@@ -35,17 +37,17 @@ export const GUIDE_REVISIONS = {
   },
   'how-to-reach-shillong-and-meghalaya': {
     seoTitle: 'How to Reach Shillong From Guwahati: Road, Rail & Air',
-    seoDescription: 'Guwahati to Shillong is about 100 km and three hours by road. Compare flights, trains, shared taxis and private cars, with drives on to Sohra and Dawki.',
-    readingMinutes: 4,
+    seoDescription: 'Guwahati to Shillong is about 100 km and 3 hours by road. Compare bus, shared taxi, car and flights, and see the nearest railway station to Shillong.',
+    readingMinutes: 6,
   },
   'best-time-to-visit-meghalaya': {
     seoDescription: 'Best time to visit Meghalaya, with average rain for every month in Sohra: November to February for clear water and walks, monsoon for waterfalls.',
     readingMinutes: 6,
   },
   'northeast-india-itinerary-ideas': {
-    title: 'Northeast India Trip Itinerary: 5, 7 and 10-Day Routes',
-    seoTitle: 'Northeast India Trip Itinerary: 5, 7 and 10-Day Routes',
-    seoDescription: 'North East India trip itinerary for 5, 7 or 10 days, with night stops: Meghalaya, Kaziranga with Meghalaya, or Sikkim. See what fits and what to skip.',
+    title: 'North East India Trip Itinerary: 5, 7, 10 and 14 Days',
+    seoTitle: 'North East India Trip Itinerary: 5, 7, 10 and 14 Days',
+    seoDescription: 'North East India trip itinerary for 5, 7, 10 or 14 days, with night stops: Meghalaya, Kaziranga with Meghalaya, or Sikkim. See what fits and what to skip.',
     readingMinutes: 5,
   },
   'what-to-pack-for-northeast-india': {

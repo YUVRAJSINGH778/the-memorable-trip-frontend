@@ -4,7 +4,7 @@ const PAGES = {
   '/': 'Discover Northeast India.',
   '/destinations': 'Northeast India Destinations',
   '/destinations/meghalaya': 'Meghalaya',
-  '/destinations/assam-guwahati': 'Assam & Guwahati',
+  '/destinations/assam-guwahati': 'Assam Travel Guide',
   '/destinations/sikkim': 'Sikkim',
   '/itineraries': 'Northeast India Itineraries',
   '/itineraries/5-day-meghalaya-wonder': '5-Day Meghalaya',
@@ -93,3 +93,11 @@ test('destination pages answer planning questions and lead to an enquiry', async
   await page.getByRole('link', { name: 'Plan my Meghalaya trip' }).click();
   await expect(page).toHaveURL(/\/plan-trip\?dest=meghalaya$/);
 });
+
+for (const address of ['/destinations/assam-guwahati', '/destinations/sikkim', '/itineraries/6-day-assam-meghalaya-harmony', '/itineraries/7-day-sikkim-himalayan-grandeur']) {
+  test(`${address} is travel information, not an offer`, async ({ page }) => {
+    await page.goto(address);
+    await expect(page.getByText('This page is for planning and is not an offer.')).toBeVisible();
+    await expect(page.locator('main')).not.toContainText(/get a quote|what your quotation can include|tour packages|custom itinerary for/i);
+  });
+}

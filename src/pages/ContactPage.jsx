@@ -124,7 +124,7 @@ export const ContactPage = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs text-ivory/60 block">Operations Center</span>
+                  <span className="text-xs text-ivory/60 block">What we do</span>
                   <span className="text-sm">{contact.operationsCenter}</span>
                 </div>
               </div>
