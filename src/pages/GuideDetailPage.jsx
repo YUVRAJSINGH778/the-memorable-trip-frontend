@@ -6,6 +6,7 @@ import { prerendered } from '../services/prerendered';
 import DestinationImage from '../components/common/DestinationImage';
 import { PhotoCredit } from '../components/common/PhotoCredits';
 import { guidePhoto } from '../data/locationGallery';
+import { tripPhoto, tripsForGuide } from '../data/tripPages';
 import GuideCard from '../components/common/GuideCard';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { track } from '../analytics/analytics';
@@ -122,7 +123,7 @@ export const GuideDetailPage = () => {
         </aside>
       </div>
 
-      {(guide.destinations?.length > 0 || guide.packages?.length > 0) && (
+      {(guide.destinations?.length > 0 || guide.packages?.length > 0 || tripsForGuide(slug).length > 0) && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16" aria-labelledby="guide-places">
           <h2 id="guide-places" className="text-2xl font-serif font-bold text-forest-dark mb-6">Destinations and sample trips</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -145,6 +146,17 @@ export const GuideDetailPage = () => {
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-gold-text font-bold">Sample itinerary{p.suggestedDuration ? ` · ${p.suggestedDuration}` : ''}</p>
                   <p className="font-serif font-bold text-forest-dark group-hover:text-forest-light leading-snug">{p.title}</p>
+                </div>
+              </Link>
+            ))}
+            {tripsForGuide(slug).map((trip) => (
+              <Link key={`t-${trip.slug}`} to={`/trips/${trip.slug}`} className="group flex items-center gap-4 bg-white rounded-2xl border border-neutral-border p-4 shadow-soft hover:border-gold">
+                <div className="h-16 w-16 shrink-0 rounded-xl overflow-hidden bg-forest-dark">
+                  <DestinationImage src={tripPhoto(trip)} alt="" sizes="64px" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-gold-text font-bold">Trip plan</p>
+                  <p className="font-serif font-bold text-forest-dark group-hover:text-forest-light leading-snug">{trip.name}</p>
                 </div>
               </Link>
             ))}

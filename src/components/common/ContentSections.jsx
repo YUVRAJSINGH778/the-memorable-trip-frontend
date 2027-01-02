@@ -31,8 +31,8 @@ const Table = ({ table, label }) => (
         {table.rows.map((row) => (
           <tr key={row[0]} className="border-t border-neutral-border align-top">
             {row.map((cell, i) => (i === 0
-              ? <th key={i} scope="row" className="px-3 sm:px-4 py-3 font-semibold text-forest-dark">{cell}</th>
-              : <td key={i} className="px-3 sm:px-4 py-3">{cell}</td>))}
+              ? <th key={i} scope="row" className="px-3 sm:px-4 py-3 font-semibold text-forest-dark"><RichText text={cell} /></th>
+              : <td key={i} className="px-3 sm:px-4 py-3"><RichText text={cell} /></td>))}
           </tr>
         ))}
       </tbody>

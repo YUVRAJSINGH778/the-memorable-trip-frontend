@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import ContentSections from '../components/common/ContentSections';
 import DestinationImage from '../components/common/DestinationImage';
-import { TRIP_PAGES, tripPhoto } from '../data/tripPages';
+import { TRIP_HUB_SECTIONS, TRIP_PAGES, tripPhoto } from '../data/tripPages';
 import { Compass } from 'lucide-react';
 
 /** One card for each kind of trip. */
@@ -30,7 +31,11 @@ export const TripsPage = () => (
         To compare regions first, see our <Link to="/destinations" className="text-forest font-medium underline">Northeast India destinations</Link>.
       </p>
     </div>
-    <TripCards trips={TRIP_PAGES} />
+    <ContentSections sections={TRIP_HUB_SECTIONS} />
+    <section className="space-y-6">
+      <h2 className="text-2xl sm:text-3xl font-serif font-bold text-forest-dark">All trip pages</h2>
+      <TripCards trips={TRIP_PAGES} headingLevel="h3" />
+    </section>
     <p>
       <Link to="/plan-trip" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-forest-dark font-bold text-sm">
         <Compass size={16} aria-hidden="true" /> Plan a different trip

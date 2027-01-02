@@ -490,5 +490,55 @@ export const TRIP_PAGES = [
   },
 ];
 
+/** The comparison shown on /trips. Every figure repeats what the linked page explains. */
+export const TRIP_HUB_SECTIONS = [
+  { heading: 'Which trip fits you?', blocks: [
+    { table: { head: ['Your trip', 'Days', 'Hardest part', 'Leave out'], rows: [
+      ['[With parents](/trips/meghalaya-with-parents)', '5', 'Steps at Elephant Falls, which you can cut short', 'The Nongriat trek and the long Dawki day'],
+      ['[With kids](/trips/meghalaya-family-tour)', '6', 'The drive from Sohra to the river', 'Nongriat, unless they are teenagers'],
+      ['[Honeymoon](/trips/meghalaya-honeymoon)', '6', 'None, if you skip the trek', 'One-night stops'],
+      ['[With friends](/trips/meghalaya-with-friends)', '5', '3,000 to 3,500 steps each way at Nongriat', 'River plans in the monsoon'],
+      ['[A long weekend](/trips/meghalaya-4-days)', '4', 'Choosing between the trek and Dawki', 'Krang Suri and Kaziranga'],
+      ['[Rhinos only](/trips/kaziranga-from-guwahati)', '3', 'About 4.5 hours by road each way', 'One-night dashes'],
+      ['[Rhinos and hills](/trips/assam-meghalaya-7-days)', '7', 'About six hours from Kaziranga to Shillong', 'A safari on arrival day'],
+      ['[High valleys in Sikkim](/trips/north-sikkim-itinerary-7-days)', '7', 'Altitude, above 17,000 feet at Gurudongmar', 'Pelling'],
+    ] } },
+    'Not sure yet? Pick by the hardest part, not by the sights. A route that one person in the group cannot manage is the wrong route for everyone.',
+  ] },
+  { heading: 'Where does each trip start?', blocks: [
+    'Fly to Guwahati for Meghalaya and Kaziranga, and to Bagdogra for Sikkim. Shillong is about three hours from Guwahati by road, and Gangtok about 4.5 hours from Bagdogra. That is why Sikkim and Meghalaya do not belong in the same week. Our [Northeast India itinerary guide](/guides/northeast-india-itinerary-ideas) shows how two weeks can join them.',
+  ] },
+  { heading: 'When should you go?', blocks: [
+    { table: { head: ['Months', 'Good choice', 'Think twice'], rows: [
+      ['October to November', 'Waterfalls in Meghalaya, clear views in Sikkim', 'The first half of October in Sohra, which is often still wet'],
+      ['December to February', 'The river at Dawki, Kaziranga safaris', 'Gurudongmar Lake, often closed by snow'],
+      ['March to April', 'Flowers in Sikkim, wildlife in short grass', 'Sohra in April, with almost 800 mm of rain on average'],
+      ['May to September', 'Full waterfalls, if you can change plans', 'Kaziranga, which closes, and mountain roads in Sikkim'],
+    ] } },
+    'For rain and temperature month by month, read the [best time to visit Meghalaya](/guides/best-time-to-visit-meghalaya) or the [best time to visit Sikkim](/guides/best-time-to-visit-sikkim).',
+  ] },
+  { heading: 'What will it cost?', blocks: [
+    'For Meghalaya, the number of people in the car matters as much as the hotel. We collected published price ranges, with their sources, in [what a Meghalaya trip costs](/trips/meghalaya-trip-cost). The Assam and Sikkim pages are planning information only: ask any operator there for a registration certificate before you pay.',
+  ] },
+];
+
+/** The trips shown on the homepage. */
+export const HOME_TRIPS = ['meghalaya-with-parents', 'meghalaya-family-tour', 'meghalaya-honeymoon', 'meghalaya-with-friends', 'meghalaya-4-days', 'meghalaya-trip-cost'];
+
+/** The trips that follow on from each guide. */
+const GUIDE_TRIPS = {
+  'sikkim-permits-explained': ['north-sikkim-itinerary-7-days'],
+  'best-time-to-visit-sikkim': ['north-sikkim-itinerary-7-days'],
+  'gangtok-travel-guide': ['north-sikkim-itinerary-7-days'],
+  'kaziranga-national-park-safari-guide': ['kaziranga-from-guwahati', 'assam-meghalaya-7-days'],
+  'dawki-shnongpdeng-mawlynnong-guide': ['meghalaya-honeymoon', 'meghalaya-with-friends'],
+  'cherrapunji-sohra-living-root-bridges-guide': ['meghalaya-with-friends', 'meghalaya-with-parents'],
+  'how-to-reach-shillong-and-meghalaya': ['meghalaya-4-days', 'meghalaya-trip-cost'],
+  'best-time-to-visit-meghalaya': ['meghalaya-family-tour', 'meghalaya-honeymoon'],
+  'northeast-india-itinerary-ideas': ['assam-meghalaya-7-days', 'meghalaya-4-days'],
+  'what-to-pack-for-northeast-india': ['meghalaya-with-friends', 'kaziranga-from-guwahati'],
+};
+export const tripsForGuide = (slug) => (GUIDE_TRIPS[slug] ?? []).map(tripPage);
+
 export const tripPage = (slug) => TRIP_PAGES.find((trip) => trip.slug === slug) ?? null;
 export const tripPhoto = (trip) => `/assets/destinations/${trip.photo}.jpg`;

@@ -44,7 +44,7 @@ ${table(['Vehicle', 'Gangtok and Pakyong', 'Mangan (North Sikkim)'], [
   ])}
 <p>Private motorcycles are listed at ₹750, plus ₹350 for a pillion rider. Ask whether your trip price includes these fees.</p>
 <h2>How many days should you allow?</h2>
-<p>Tsomgo Lake is a day trip from Gangtok. Permits for North Sikkim are reported to cover a minimum of three days, so a one-night dash to Gurudongmar is not realistic. Our <a href="/itineraries/7-day-sikkim-himalayan-grandeur">7-day Sikkim itinerary</a> includes Tsomgo but not North Sikkim. The <a href="/destinations/sikkim">Sikkim trip page</a> compares route lengths.</p>
+<p>Tsomgo Lake is a day trip from Gangtok. Permits for North Sikkim are reported to cover a minimum of three days, so a one-night dash to Gurudongmar is not realistic. Our <a href="/trips/north-sikkim-itinerary-7-days">North Sikkim itinerary</a> gives the north three nights. The <a href="/itineraries/7-day-sikkim-himalayan-grandeur">7-day Sikkim itinerary</a> includes Tsomgo but not North Sikkim. The <a href="/destinations/sikkim">Sikkim trip page</a> compares route lengths.</p>
 <h2>Check before you travel</h2>
 <p>We last checked the reports above on 2 January 2027. The final word is the Sikkim Tourism Department's ${ext('https://www.sikkimtourism.gov.in/pap', 'protected area permit page')}. To plan around the rules, <a href="/plan-trip?dest=sikkim">send us your dates, nationality and the places you want to see</a>.</p>`,
   },
@@ -75,7 +75,12 @@ ${table(['Vehicle', 'Gangtok and Pakyong', 'Mangan (North Sikkim)'], [
     ])}<p>One warning: recent visitors report muddy spells caused by roadworks upstream, even in the dry season. Ask for a photo taken that week.</p><h2>Dawki or Shnongpdeng?</h2><p>Choose Dawki for a short boat ride on a day trip. Choose Shnongpdeng, 7 to 8 km away, if you want to camp, swim or spend a night by the river.</p>`,
   },
   'cherrapunji-sohra-living-root-bridges-guide': {
-    afterIntro: `<h2>How hard is the Nongriat double-decker root bridge trek?</h2><p>It is hard on the knees going down and hard on the lungs coming up. Expect roughly 3,000 to 3,500 steps each way. Trip reports put the descent at 1.5 to 2.5 hours and the climb back at 2.5 to 4 hours, so start early and keep the whole day free.</p><h2>Is Nongriat suitable for parents or seniors?</h2><p>Only if they climb stairs regularly and comfortably. There is no road to the bridge and no shortcut out if someone gets tired. For most parents and young children, the single-level bridge near Mawlynnong is the better choice. Our <a href="/trips/meghalaya-with-parents">Meghalaya route for parents</a> lists the walking at each sight. Walkers who want more time can stay overnight in a village homestay and climb back in the cool of the morning.</p>`,
+    afterIntro: `<h2>How hard is the Nongriat double-decker root bridge trek?</h2><p>It is hard on the knees going down and hard on the lungs coming up. Expect roughly 3,000 to 3,500 steps each way. Trip reports put the descent at 1.5 to 2.5 hours and the climb back at 2.5 to 4 hours, so start early and keep the whole day free.</p><h2>Is Nongriat suitable for parents or seniors?</h2><p>Only if they climb stairs regularly and comfortably. There is no road to the bridge and no shortcut out if someone gets tired. For most parents and young children, the single-level bridge near Mawlynnong is the better choice. Our <a href="/trips/meghalaya-with-parents">Meghalaya route for parents</a> lists the walking at each sight. Walkers who want more time can stay overnight in a village homestay and climb back in the cool of the morning.</p><h2>How long does the Nongriat trek take?</h2><p>Keep a whole day. This plan uses the slower end of those trip reports, so most healthy walkers will finish with time in hand.</p>${table(['Time', 'Where you are', 'Why'], [
+      ['7:00 am', 'Start from Tyrna', 'Cool steps, and daylight to spare'],
+      ['By 9:30 am', 'Double-decker bridge', 'Before most day visitors'],
+      ['11:00 am', 'Start back after food and rest', 'The climb is the hard half'],
+      ['By 3:00 pm', 'Back at Tyrna', 'Daylight left, even in December'],
+    ])}<p>Not at the bridge by 10:30? Shorten the rest stop, and do not go on beyond Nongriat. A <a href="/trips/meghalaya-with-friends">5-day plan for friends</a> puts an easy river day after the trek. With only a long weekend, <a href="/trips/meghalaya-4-days">choose between the trek and Dawki</a>.</p>`,
     replace: [['Consider a local guide and ask about current conditions at the start of the route.', 'Take a local guide. Some recent reports say a registered guide is now compulsory in East Khasi Hills, so ask at the start of the route.']],
   },
   'how-to-reach-shillong-and-meghalaya': {
@@ -91,7 +96,7 @@ ${table(['Vehicle', 'Gangtok and Pakyong', 'Mangan (North Sikkim)'], [
       ['December to February', 'Thin', 'Usually clearest', 'Good; cold mornings'],
       ['March to May', 'Building', 'Good until the rain builds', 'Wet steps more often; check the day before'],
       ['June to September', 'Fullest', 'Often high and muddy', 'Slippery; best avoided'],
-    ])}<h2>How much does it rain in Sohra each month?</h2><p>More than most itineraries admit, and far more than in Shillong. Sohra (Cherrapunji) already gets heavy rain in March and April, so "October to April is dry" is only half true.</p>${table(['Month', 'Sohra, average rain', 'Average high and low'], [
+    ])}<p>Going mainly for the boats? See the <a href="/guides/dawki-shnongpdeng-mawlynnong-guide">best time to visit Dawki river</a>, month by month.</p><h2>How much does it rain in Sohra each month?</h2><p>More than most itineraries admit, and far more than in Shillong. Sohra (Cherrapunji) already gets heavy rain in March and April, so "October to April is dry" is only half true.</p>${table(['Month', 'Sohra, average rain', 'Average high and low'], [
       ['January', '16 mm', '17°C and 7°C'], ['February', '54 mm', '19°C and 9°C'], ['March', '364 mm', '21°C and 12°C'], ['April', '792 mm', '23°C and 14°C'],
       ['May', '1,297 mm', '23°C and 16°C'], ['June', '2,608 mm', '23°C and 18°C'], ['July', '2,665 mm', '23°C and 18°C'], ['August', '1,769 mm', '24°C and 18°C'],
       ['September', '1,090 mm', '24°C and 18°C'], ['October', '461 mm', '24°C and 15°C'], ['November', '49 mm', '22°C and 11°C'], ['December', '10 mm', '19°C and 8°C'],
@@ -115,7 +120,12 @@ ${table(['Vehicle', 'Gangtok and Pakyong', 'Mangan (North Sikkim)'], [
       ['<a href="/destinations/meghalaya">Meghalaya</a>', 'Shoes with grip, rain jacket, dry bag for your phone, cash'],
       ['<a href="/destinations/assam-guwahati">Kaziranga and Guwahati</a>', 'Muted clothes, binoculars, a scarf for dust, a warm jacket for morning safaris'],
       ['<a href="/destinations/sikkim">Sikkim</a>', 'Thermal layers, gloves, sunglasses, original voter ID, driving licence or passport, photographs'],
-    ])}`,
+    ])}<h2>What should you wear in Meghalaya, month by month?</h2><p>Dress for Sohra, because it is the wettest stop on most routes. The temperatures are long-term averages; the <a href="/guides/best-time-to-visit-meghalaya">Meghalaya season guide</a> has the rain for each month.</p>${table(['Months', 'Sohra, high and low', 'Wear'], [
+      ['December to February', '17 to 19°C by day, 7 to 9°C at night', 'Fleece, warm jacket, socks for the evening; a light rain layer'],
+      ['March to May', '21 to 23°C by day, 12 to 16°C at night', 'T-shirts, one sweater, a proper rain jacket'],
+      ['June to September', '23 to 24°C by day, 18°C at night', 'Quick-drying clothes, sandals with grip, two sets for wet days'],
+      ['October to November', '22 to 24°C by day, 11 to 15°C at night', 'T-shirts, a sweater, a rain jacket in October'],
+    ])}<h2>What do you need for the Nongriat root bridge trek?</h2><ul><li>Shoes you have already worn in, with a firm grip on wet stone.</li><li>A small backpack, so both hands are free on the steps.</li><li>Water, a snack, cash and a charged phone in a dry bag.</li><li>A spare T-shirt and socks for the drive back.</li></ul><p>The <a href="/guides/cherrapunji-sohra-living-root-bridges-guide">root bridge guide</a> explains how hard the climb is.</p>`,
   },
 };
 
